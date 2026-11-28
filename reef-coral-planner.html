@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Peter Ede">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Plan where each coral goes in your tank. Drag corals onto a front view, see your light zones, and get warnings for the wrong light or too little space.">
+<meta name="theme-color" content="#eaf6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08162b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b2540'/%3E%3Cg%20stroke='%23ff6fae'%20stroke-width='6'%20stroke-linecap='round'%20fill='none'%3E%3Cpath%20d='M32%2054V30M32%2040L18%2026M32%2036L46%2020M18%2026V16M46%2020V12'/%3E%3C/g%3E%3C/svg%3E">
+<title>Reef Coral Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf6f8;--sf:#fff;--tx:#0b2540;--mu:#51708f;--ac:#d6226f;--ln:#c4dce3;--art:#0a1d38;--onac:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#08162b;--sf:#0f2444;--tx:#e6f1ff;--mu:#8fa8c7;--ac:#ff6fae;--ln:#1d3a63;--art:#050f20;--onac:#08162b;color-scheme:dark}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.5 Figtree,system-ui,sans-serif;min-height:100%}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--ln)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1{font:800 26px/1.1 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 10px;letter-spacing:-.01em}
+h1 span{color:var(--ac)}
+input[type=search]{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+main{max-width:900px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden;padding:0;text-align:left;color:var(--tx);cursor:pointer;font:inherit;display:block;width:100%}
+.card svg{display:block;width:100%;height:auto;background:var(--art)}
+.card .t{padding:9px 11px 11px}
+.card b{font:600 15px/1.25 "Bricolage Grotesque",Figtree,sans-serif;display:block}
+.card i{font-size:12.5px;color:var(--mu)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--ln);margin-top:6px;color:var(--mu)}
+.empty{color:var(--mu);text-align:center;padding:40px 0}
+dialog{width:min(560px,100%);max-height:92%;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;padding:0;background:var(--sf);color:var(--tx);overflow:auto}
+@media(min-width:640px){dialog{margin:auto;border-radius:20px}}
+dialog::backdrop{background:rgba(2,10,24,.6)}
+dialog svg{display:block;width:100%;height:auto;background:var(--art)}
+.in{padding:16px 18px 24px}
+.in h2{font:800 24px/1.15 "Bricolage Grotesque",Figtree,sans-serif;margin:0}
+.in .sci{color:var(--mu);font-style:italic;margin:2px 0 12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}
+dt{color:var(--mu);font-weight:600}dd{margin:0}
+.tip{border-left:4px solid var(--ac);padding:2px 0 2px 12px;margin:0 0 16px}
+.row{display:flex;gap:10px}
+.btn{flex:1;padding:11px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:600 15px Figtree,sans-serif;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.cph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--art)}.pho{display:flex;gap:8px;margin:0 0 12px}.pho .btn{padding:8px 10px;font-size:14px}.pho input{display:none}
+.wrap{position:relative}.own{position:absolute;top:8px;right:8px;z-index:1;display:flex;padding:6px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);cursor:pointer}.own input,.ownrow input{width:22px;height:22px;margin:0;accent-color:var(--ac);cursor:pointer}.ownrow{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-weight:600;cursor:pointer}
+.ph p.cn{color:var(--tx);font-size:14px;margin:0 0 12px}.cp{margin:0 0 12px}.cp b{display:block}.cp span{color:var(--mu);font-size:13px}.cp div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cp em{font-style:normal;font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--ln)}.cp em.o{border-color:var(--ac);color:var(--ac);font-weight:600}
+[hidden]{display:none!important}.lt{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin:0 0 14px}.lt summary{padding:12px 14px;cursor:pointer;font-weight:600}.lt summary span{color:var(--ac)}.lb{padding:0 14px 14px;display:grid;gap:10px}.lb label{display:grid;gap:4px;font-weight:600;font-size:14px}.lb select,.lb input[type=number]{padding:9px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}.lb input[type=range]{accent-color:var(--ac)}.lb p{margin:0;color:var(--mu);font-size:13px}.lb select:focus-visible,.lb input:focus-visible,.lt summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.dm{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(72px,24vw,150px),1fr));gap:10px}.dm label{min-width:0;font-size:13px}.dm input,.lb select{width:100%;min-width:0;box-sizing:border-box}.dm input[type=number]{-moz-appearance:textfield;appearance:textfield;text-align:center;padding-left:6px;padding-right:6px}.dm input::-webkit-outer-spin-button,.dm input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.lb select{text-overflow:ellipsis}
+#lchart{color:var(--tx)}#lchart svg{width:100%;height:auto;display:block}.ch{font-weight:600;margin:4px 0 6px}.lg{display:grid;gap:4px;font-size:13px;margin-top:8px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}#lchart p{margin:8px 0 0;color:var(--mu);font-size:13px}
+.lb textarea{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:12px/1.4 ui-monospace,monospace;resize:vertical}.lb .row .btn{min-width:0}
+.ph{margin:0 0 16px}.ph h3{font:800 17px "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 6px}.ph .w{overflow-x:auto}.ph table{width:100%;border-collapse:collapse;font-size:14px}.ph th,.ph td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ln)}.ph th{color:var(--mu);font-weight:600}.ph td:nth-child(2){font-weight:600}.ph p{color:var(--mu);font-size:13px;margin:8px 0 0}
+.vl{margin:2px 0 8px}.vt{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--ln);background:var(--bg);border-radius:99px;padding:2px 3px 2px 12px;margin:0 6px 6px 0;font-size:14px}.vx{border:0;background:none;color:var(--mu);font:600 18px/1 Figtree,sans-serif;cursor:pointer;padding:3px 9px;border-radius:99px}.vnone{color:var(--mu);font-size:13px}
+.vadd{display:flex;gap:8px}.vadd input{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}.vadd .btn{flex:none;padding:9px 18px}.vadd input:focus-visible,.vx:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.vcount{display:block;font-size:12px;color:var(--mu);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+
+.mu{color:var(--mu);font-size:13px;margin:0 0 8px}
+.rps{margin:0 0 12px}.rpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 10px}
+.rpg label,.ovl{display:grid;gap:4px;font-weight:600;font-size:14px}.ovl{display:flex;align-items:center;gap:10px;margin:8px 0 0}.ovl input{flex:1}
+.rpg input,.rpg select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;min-width:0}
+.rps .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.rps .row .btn{flex:1 1 140px}
+#tank{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:8px;margin:0 0 8px}
+#svg{display:block;width:100%;height:auto;max-height:70vh;color:var(--tx);touch-action:pan-y;user-select:none}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu);margin:0 0 14px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#detail{margin:0 0 12px}#list .w{margin:0 0 12px}
+td.ok{color:var(--ok,#17703f);font-weight:700}td.warn{color:var(--high,#b5540a);font-weight:700}td.bad{color:var(--bad,#a8281b);font-weight:700}
+main{max-width:900px;margin:0 auto;padding:16px}
+header{position:static}
+#bt{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:13px/1.4 ui-monospace,Consolas,monospace;margin:6px 0}
+.lb .row{display:flex;flex-wrap:wrap;gap:8px}.lb .row .btn{flex:1 1 140px}
+</style>
+</head>
+<body>
+<!--reef-nav--><style>.rnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--ln)}.rnav a{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:600 14px/1.3 Figtree,system-ui,sans-serif;text-decoration:none}.rnav a:hover{border-color:var(--ac)}.rnav a[aria-current=page]{background:var(--ac);border-color:var(--ac);color:#fff}.rnav a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}</style><nav class="rnav" aria-label="Reef Tools"><a href="index.html">Home</a><a href="reef-water-tracker.html">Water Tracker</a><a href="reef-water-chemistry.html">Water Chemistry</a><a href="reef-coral-guide.html">Coral Guide</a><a href="reef-coral-planner.html" aria-current="page">Coral Planner</a><a href="reef-fish-guide.html">Fish Guide</a><a href="reef-invert-guide.html">Invert Guide</a><a href="how-to-use.html">How to use</a></nav><script>(function(){var c=document.querySelector(".rnav [aria-current]");if(c&&c.scrollIntoView)c.scrollIntoView({inline:"center",block:"nearest"})})()</script><!--/reef-nav-->
+
+<header>
+<h1>Reef <span>Coral</span> Planner</h1>
+<p class="mu" id="src"></p>
+</header>
+<main>
+<section class="rps" aria-label="Tank and lighting">
+<div class="rpg">
+<label>Tank length (cm)<input id="len" type="number" min="20" max="400" step="1"></label>
+<label>Water depth (cm)<input id="dep" type="number" min="15" max="150" step="1"></label>
+<label>Number of lights<input id="nl" type="number" min="1" max="8" step="1"></label>
+<label>Light height above water (cm)<input id="hh" type="number" min="5" max="80" step="1"></label>
+<label>Light<select id="lsel"></select></label>
+<label id="pw">Intensity (%)<input id="pct" type="number" min="5" max="100" step="5"></label>
+<label id="mw">Surface PAR from your meter<input id="par" type="number" min="20" max="2000" step="10"></label>
+</div>
+<div class="row"><button class="btn" id="usegd" type="button">Use Coral Guide settings</button><label class="btn" style="text-align:center;cursor:pointer">Add tank photo<input type="file" id="bgf" accept="image/*" hidden></label><button class="btn" id="bgr" type="button">Remove photo</button></div>
+<label class="ovl">Light overlay <input type="range" id="ov" min="0" max="100" aria-label="Light overlay strength"></label>
+</section>
+<div id="tank"><svg id="svg" role="img" aria-label="Front view of the tank with light zones and corals"></svg></div>
+<div class="leg" id="leg"></div>
+<section class="rps">
+<div class="rpg"><label>Coral<select id="addsel"></select></label></div>
+<div class="row"><button class="btn p" id="add" type="button">Add coral</button><button class="btn" id="addown" type="button">Add my corals</button></div>
+<div class="row"><button class="btn" id="sug" type="button">Suggest positions</button><button class="btn" id="undo" type="button">Undo</button><button class="btn" id="clr" type="button">Clear tank</button></div>
+<p class="mu" id="msg" role="status"></p>
+</section>
+<section class="ph" id="detail"></section>
+<section id="list"></section>
+<details class="lt"><summary>My saved data</summary><div class="lb"><p class="mu">Your layout and settings stay in this browser. Copy a backup to keep a safe copy or move it to another device. Photos are not part of the backup.</p><textarea id="bt" rows="3" aria-label="Backup text" placeholder="Paste a backup here, then select Restore backup."></textarea><div class="row"><button class="btn" id="bc" type="button">Copy backup</button><button class="btn" id="br" type="button">Restore backup</button></div><p class="mu" id="bm" role="status"></p></div></details>
+<p class="mu">This is a front view, so it can’t show how far a coral sits from the glass. Light and spacing are estimates. They assume clear water, light that fades about 0.8% per cm, and a typical beam spread from your lights. Treat the result as a starting point, then watch your corals for pale or brown colour and move them if needed.</p>
+</main>
+<footer>General guidance only. Always acclimate new corals slowly.<br><!--reef-contact--><span class="rcon">Questions or feedback? <button type="button" class="rmail">Email Peter</button> · <button type="button" class="rcopy">Copy address</button> <span class="rst" role="status" aria-live="polite"></span></span><style>.rcon button{background:none;border:0;padding:0;margin:0;color:var(--ac);font:600 13px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}.rcon button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.rcon .rst{margin-left:6px}</style><script>(function(){var r=function(x){return x.split("").reverse().join("")},A=function(){return r("ede.retep")+"@"+r("moc.liamg")},b=document.querySelector(".rcon");if(!b)return;b.querySelector(".rmail").addEventListener("click",function(){var t=document.createElement("a");t.href="mailto:"+A()+"?subject="+encodeURIComponent("Reef Tools");document.body.appendChild(t);t.click();t.remove()});b.querySelector(".rcopy").addEventListener("click",function(){var s=b.querySelector(".rst"),d=function(m){s.textContent=m;setTimeout(function(){s.textContent=""},2500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(A()).then(function(){d("Address copied.")},function(){d("Could not copy.")});else d("Could not copy.")})})()</script><noscript> (Turn on JavaScript to show the contact options.)</noscript><!--/reef-contact--><br>© 2026 Peter Ede</footer>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var C=[
+["Green star polyps","Briareum / Pachyclavularia","Soft","mat","#19c37d","#c8ff5a","Beginner","Low–Medium","Medium","Photosynthetic; optional fine foods","Peaceful, but spreads fast","Rockwork or a frag plug on its own island","Grows over anything it touches. Give it a bare rock to encrust."],
+["Zoanthids","Zoanthus spp.","Soft","mat","#ff7a1a","#2ee6d6","Beginner","Medium","Low–Medium","Photosynthetic; occasional meaty foods","Semi-aggressive; some zoanthids can carry palytoxin","Mid to low rockwork, away from other coral","Some zoanthids, especially Palythoa, can carry palytoxin. Wear gloves and eye protection when handling or fragging, keep cuts covered, and keep your hands away from your face. Never boil, scrape or burn dry colonies."],
+["Mushroom coral","Discosoma / Rhodactis","Soft","mush","#7a3cff","#ff4fa3","Beginner","Low","Low","Photosynthetic; accepts small foods","Peaceful; can reproduce quickly","Low-flow shaded spots on the rockwork","Fading colour usually means too much light. Move it lower."],
+["Toadstool leather","Sarcophyton","Soft","leather","#c9a26b","#f2e2b5","Beginner","Medium","Medium","Photosynthetic","Releases chemicals; keep space around it","Mid to upper rockwork","It sheds a waxy film every few weeks. This is normal."],
+["Kenya tree","Capnella","Soft","tree","#d7a98c","#ffd9bf","Beginner","Low–Medium","Medium–High","Photosynthetic","Peaceful; drops branches that root","Anywhere with good flow","Easy to share: a dropped branch can be glued to a plug."],
+["Xenia","Xenia / Anthelia","Soft","tent","#e8e0ff","#9fb5ff","Intermediate","Medium","Medium","Photosynthetic","Peaceful, but can overrun a tank","Isolated rock or its own corner","Pulsing is a fun feature. Keep it contained."],
+["Hammer coral","Euphyllia ancora","LPS","tent","#2fe0b8","#ffe14a","Beginner","Medium","Medium","Photosynthetic; feed meaty foods weekly","Sweeper tentacles sting neighbours","Sandbed or low rock with 10 cm spacing","Move it carefully by the base. Handling the tentacles can tear them."],
+["Torch coral","Euphyllia glabrescens","LPS","tent","#7cff6e","#ff9de0","Intermediate","Medium","Medium","Photosynthetic; target feed weekly","Aggressive sweeper tentacles","Sandbed or low rock, away from others","Use extra spacing; Euphyllia species sting one another."],
+["Frogspawn","Euphyllia divisa","LPS","bubble","#47d7ff","#d0ff5e","Beginner","Medium","Medium","Photosynthetic; occasional meaty foods","Aggressive; long sweepers","Mid rockwork or sandbed","Tentacles retracting often points to poor water quality."],
+["Acan lord","Acanthastrea lordhowensis","LPS","brain","#ff3d4f","#31d9ff","Beginner","Low–Medium","Low–Medium","Photosynthetic; likes target feeding","Semi-aggressive","Lower rockwork or sandbed","Acans love food. Target feed twice a week for best colour."],
+["Duncan coral","Duncanopsammia axifuga","LPS","tent","#c8b3ff","#fff3a8","Beginner","Low–Medium","Low–Medium","Needs regular feeding","Peaceful","Mid rockwork, low flow","Feed with mysis or similar so polyps stay full."],
+["Bubble coral","Plerogyra sinuosa","LPS","bubble","#9dffd0","#ffffff","Intermediate","Low–Medium","Low","Photosynthetic; occasional foods","Semi-aggressive sweepers at night","Low rock or sandbed, gentle flow","Never place in strong flow. The bubbles tear easily."],
+["Candy cane","Caulastrea furcata","LPS","tent","#32e6a8","#ff7ab8","Beginner","Medium","Medium","Photosynthetic; feed lightly","Peaceful","Mid rockwork","Forgiving and hardy, a good first stony coral."],
+["Blastomussa","Blastomussa wellsi","LPS","brain","#ff5eb0","#47e8ff","Beginner","Low–Medium","Low–Medium","Photosynthetic; accepts small foods","Peaceful","Shaded, low rock","Colourful in dimmer parts of the tank."],
+["Lobophyllia","Lobophyllia hemprichii","LPS","brain","#ff8a2b","#27d98c","Beginner","Low–Medium","Low","Photosynthetic; target feed regularly","Semi-aggressive; large flesh","Sandbed or low rock","Heavy; support its weight so it cannot topple onto neighbours."],
+["Acropora (table/tenuis)","Acropora tenuis","SPS","branch","#ff4fa8","#3be0ff","Advanced","High","High","Photosynthetic; takes fine foods","Semi-aggressive","Upper rockwork, strong random flow","Needs stable alkalinity, calcium and magnesium. Test regularly."],
+["Montipora capricornis","Montipora capricornis","SPS","plate","#a24bff","#4dffb0","Intermediate","Medium–High","Medium–High","Photosynthetic","Peaceful","Mid to upper rock; allow room to spread","A good first SPS. Plate edges show growth as a bright rim."],
+["Pink stylophora","Stylophora pistillata","SPS","branch","#ff7ec0","#ffe3f2","Intermediate","High","High","Photosynthetic","Peaceful","Upper rockwork","Stable parameters matter more than anything else."],
+["Birdsnest","Seriatopora hystrix","SPS","branch","#ffd24a","#ff4fa0","Intermediate","Medium–High","Medium–High","Photosynthetic","Peaceful","Upper to mid rockwork","The most forgiving branching SPS for stepping up from LPS."],
+["Montipora digitata","Montipora digitata","SPS","branch","#30e0a0","#e9ff6a","Intermediate","Medium–High","Medium–High","Photosynthetic","Peaceful","Upper rockwork","Fast grower. Fragging is simple with a bone cutter."],
+["Goniopora (flowerpot)","Goniopora spp.","LPS","tent","#e8574c","#9dffb0","Advanced","Medium","Low–Medium","Needs frequent target feeding of small foods such as phytoplankton","Semi-aggressive; long polyps sting nearby corals","Sandbed or low rock, gentle flow","Often declines in captivity. Buy only fully open, healthy colonies and feed it regularly. Receding flesh or brown jelly means act quickly."],
+["Sinularia (finger leather)","Sinularia spp.","Soft","leather","#cdb98a","#fff0c0","Beginner","Medium–High","Medium–High","Photosynthetic","Releases chemicals; keep space from neighbours","Mid to upper rockwork","Grows quickly and sheds a waxy film every few weeks, which is normal. Run activated carbon and prune it before it shades other corals."],
+["Clove polyp","Clavularia spp.","Soft","mat","#b48cff","#e9ff6a","Beginner","Low–Medium","Medium","Photosynthetic; accepts fine foods","Peaceful, but spreads over rock","Lower to mid rockwork on its own patch","Spreads as a mat across rock. Keep it away from corals you don’t want covered, and trim runners to control it."],
+["Colt coral","Cladiella spp.","Soft","leather","#e8c9a0","#fff2d6","Beginner","Medium","Medium–High","Photosynthetic","Releases chemicals; keep space from neighbours","Mid to upper rockwork","Grows fast and closes up for a few days while it sheds a waxy film, which is normal. Run activated carbon and prune it before it shades other corals."],
+["Ricordea","Ricordea florida / yuma","Soft","mush","#2fd6a0","#ff7a3d","Beginner","Low–Medium","Low–Medium","Photosynthetic; accepts small foods","Peaceful; spreads slowly","Low to mid rockwork in gentle flow","Slow growing and best left in one spot. Strong flow or very bright light makes it shrink or detach, so keep it low in the tank. Frag it by cutting through the base."],
+["Broccoli coral (Nephthea)","Nephthea spp.","Soft","tree","#d9a0e8","#ffe6a8","Advanced","Medium–High","High","Needs regular feeding with phytoplankton or other fine foods","Releases chemicals; keep space from neighbours","Upper rockwork with strong, even flow","Looks like a small bushy tree. It often declines if underfed, so choose a firm, fully extended colony and feed fine foods often. Run activated carbon."],
+["Gorgonian (photosynthetic)","Pseudopterogorgia / Eunicea / Muricea spp.","Soft","fan","#b06ad8","#ffd36e","Intermediate","Medium","High","Photosynthetic; accepts fine foods","Peaceful","Upper to mid rockwork in strong, even flow","Buy only photosynthetic species, because non-photosynthetic sea fans are very hard to feed and usually starve. Mount it firmly with open space around it, and keep it under water when you move it."],
+["Devil’s hand leather","Lobophytum spp.","Soft","leather","#c4a57a","#fbe9bf","Beginner","Medium","Medium","Photosynthetic","Releases chemicals; keep space from neighbours","Mid rockwork on a stable base","Hardy and fairly fast growing. It may stay closed for a few days while it sheds a waxy film. Run activated carbon and keep it away from SPS."],
+["Elegance coral","Catalaphyllia jardinei","LPS","tent","#3fe0a5","#e86fff","Intermediate","Low–Medium","Low–Medium","Photosynthetic; feed meaty foods weekly","Semi-aggressive; long sweeper tentacles","Sandbed or low rock, away from other corals","Easily damaged, so place it where it can’t be knocked or blasted by flow, and never lift it by the tentacles. Wilting or receding tissue is an early warning sign."],
+["Plate coral (Fungia)","Fungia spp.","LPS","mush","#8fe04a","#ff6a3d","Beginner","Low–Medium","Low–Medium","Photosynthetic; feed meaty foods weekly","Semi-aggressive; can sting neighbours and may move","Sandbed, away from the rock edges","A free-living coral that sits on sand and can slide around, stinging whatever it touches. Support the whole plate when you lift it, and keep it away from pump intakes and overflows."],
+["Open brain coral","Trachyphyllia geoffroyi / Wellsophyllia","LPS","brain","#ff4fa3","#8cff5e","Intermediate","Low–Medium","Low","Photosynthetic; target feed meaty foods weekly","Semi-aggressive; sweeper tentacles at night","Sandbed or low rock","Its fleshy tissue tears easily on sharp rock, so place it on sand in gentle flow and check the underside now and then. Lift it from underneath, never by the tissue."],
+["Favia / Favites (moon coral)","Favia / Favites spp.","LPS","brain","#4fe08a","#ff7a45","Beginner","Medium","Medium","Photosynthetic; target feed lightly","Semi-aggressive; sweeper tentacles at night","Mid rockwork with a gap to neighbours","Hardy and slow growing. Short sweepers come out at night, so leave a clear gap. Good water quality and moderate light are usually all it needs."],
+["Scolymia","Scolymia spp.","LPS","brain","#ff8f2a","#3ff0c8","Intermediate","Low–Medium","Low","Photosynthetic; target feed meaty foods weekly","Semi-aggressive; sweeper tentacles at night","Sandbed or low rock","A single large, fleshy polyp that does best in gentle flow and low to moderate light. It benefits from regular target feeding."],
+["Galaxea (starburst)","Galaxea fascicularis","LPS","tent","#7dff4a","#4fd5ff","Beginner","Medium","Medium–High","Photosynthetic; occasional meaty foods","Aggressive; very long sweeper tentacles","Mid to upper rockwork, well away from other corals","Its sweeper tentacles can reach about 15 cm (6 in) at night and sting anything they touch. It grows quickly, so leave room and trim colonies that spread."],
+["Alveopora (daisy coral)","Alveopora spp.","LPS","tent","#f4c14a","#ff5fa0","Intermediate","Medium","Medium","Photosynthetic; feed fine foods several times a week","Mild; long polyps can touch neighbours","Sandbed or low rock, gentle flow","Related to Goniopora but usually hardier. Its long polyps sway in the flow, so give it room. Closed polyps for several days mean you should check water quality and feeding."],
+["Chalice coral","Echinophyllia / Oxypora / Mycedium spp.","LPS","plate","#c13cff","#ffe14a","Intermediate","Low–Medium","Low–Medium","Photosynthetic; occasional meaty foods","Semi-aggressive; can sting neighbours","Mid to lower rockwork, gentle to moderate flow","Grows as a spreading plate or scroll. Too much light fades the colour, so keep it low to mid in the tank, with a gap so it can spread without touching neighbours."],
+["Yellow scroll (Turbinaria)","Turbinaria reniformis / peltata","LPS","plate","#d8d03a","#7cffb2","Intermediate","Medium","Medium","Photosynthetic; accepts fine foods","Peaceful, but shades neighbours as it grows","Mid rockwork with room to spread","Grows in wide scrolls or plates. Once placed it prefers to be left alone. Keep the area below it clear, or it will shade corals that need light."],
+["Acropora (millepora)","Acropora millepora","SPS","branch","#35e0ff","#ff4fb0","Advanced","High","High","Photosynthetic; takes fine foods","Semi-aggressive","Upper rockwork","Colourful and fast growing, but very sensitive to swings in alkalinity and temperature. Start with a small frag and dip new colonies to catch pests. Quick tissue loss means test your water at once."],
+["Pocillopora (cauliflower coral)","Pocillopora damicornis","SPS","branch","#ff9fd0","#fff5a8","Intermediate","Medium–High","High","Photosynthetic; takes fine foods","Semi-aggressive","Upper to mid rockwork","Compact, bushy colonies that are usually hardier than Acropora. Needs strong flow and stable water. It grows quickly and can crowd neighbours."],
+["Montipora (encrusting / plating)","Montipora spp.","SPS","plate","#5a6bff","#ffb347","Intermediate","Medium","Medium–High","Photosynthetic","Peaceful","Mid to upper rockwork","Often the most forgiving SPS to start with. It grows as a thin sheet or plate and can spread across rock, so keep it trimmed back from neighbours."],
+["Porites (finger / branching)","Porites spp.","SPS","branch","#e8c84a","#c47bff","Intermediate","Medium–High","Medium–High","Photosynthetic; accepts fine foods","Peaceful","Mid to upper rockwork","Slow, steady growth on a thick skeleton. Often easier than Acropora but sensitive to rapid changes. Bleaching or tissue loss on one branch can spread, so act early."],
+["Palythoa (button polyps)","Palythoa spp.","Soft","mat","#a9794a","#e8f5b0","Beginner","Medium","Medium","Photosynthetic; occasional meaty foods","Semi-aggressive; can overgrow neighbours","Mid to low rockwork on its own patch","Palythoa can carry palytoxin, a very potent toxin. Wear gloves and eye protection when handling or fragging, keep cuts covered and your hands away from your face, and wash up afterwards. Never boil, scrape or burn dry colonies. Seek medical help if you feel unwell after handling it or it gets in your eyes."]
+];
+var PP=[[50,150],[75,200],[40,100],[75,150],[50,150],[75,150],[75,150],[75,150],[75,150],[75,150],[75,150],[50,100],[75,150],[50,100],[75,150],[250,450],[150,300],[200,400],[200,350],[150,300],[75,150],[75,200],[50,150],[75,200],[50,100],[100,250],[75,200],[75,200],[50,100],[50,150],[50,100],[75,150],[50,100],[75,200],[75,150],[50,125],[75,200],[250,450],[150,350],[100,250],[100,300],[75,200]];
+var CL="SSSLLSEEEAPEPPAKKKKKALSLSLPLEAAAAEAAPKKKKS".split("");
+var D={EE:10,EA:10,EP:10,EK:10,ES:10,EL:12,AA:8,AP:6,AK:8,AS:6,AL:8,PP:3,PK:4,PS:5,PL:8,KK:5,KS:6,KL:10,SS:6,SL:8,LL:8};
+var LT=[["Kessil A80 Tuna Blue (nano)",230],["Kessil A160WE Tuna Sun",450],["AquaIllumination Prime 16 HD",400],["AquaIllumination Hydra 32",600],["EcoTech Radion XR15 G6",500],["Red Sea ReefLED 90",350],["Orphek Atlantik V4",550],["Fluval Marine 3.0",100],["VIPARSPECTRA 165W (budget)",250],["NICREW / hygger (budget, 30–65W)",130],["Custom: I have a PAR meter",0]];
+var HT=[[15,20,0],[20,30,0],[20,25,1],[20,30,1],[15,30,0],[20,30,0],[20,30,0],[5,15,0],[25,40,0],[10,20,0]];
+var N={E:"Sweeper tentacles can reach about 10 cm (4 in) at night, and further for bubble coral. Keep a clear gap from other corals. Colonies of the same species can touch, but different Euphyllia can sting each other.",A:"Acans and Lobophyllia extend sweeper tentacles overnight. Leave a gap of 6–8 cm (2–3 in) from neighbours.",P:"A peaceful coral. It sits happily close to other peaceful corals and most SPS.",K:"SPS need room to grow and strong flow. Keep clear of leathers, sweepers and aggressive LPS.",S:"This coral spreads over rock and neighbours. Give it its own patch of rock with a bare gap around it.",L:"Leathers and tree corals release chemicals into the water. Run activated carbon and keep them away from SPS."};
+var K=.008,CUST=LT.length-1;
+var S={len:122,dep:61,n:2,H:24,li:CUST,pct:100,par:300,lx:null,placed:[],ov:55,gd:true,bg:null};
+var own={},undo=null,sel=-1,drag=null,db=null,GL=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+// ---------- Coral Guide settings ----------
+function readGuide(){try{var g=JSON.parse(localStorage.getItem('reefdata')||'null');return g&&typeof g==='object'?g:null}catch(e){return null}}
+function applyGuide(){GL=readGuide();own={};
+ if(GL){if(GL.own)for(var k in GL.own)if(GL.own[k])own[k]=1;
+  if(GL.L){var L=GL.L;if(L.len>0)S.len=+L.len;if(L.cm>0)S.dep=+L.cm;S.n=Math.max(1,+L.n||1);S.pct=+L.pct||100;S.par=+L.par||300;S.li=(L.i>=0&&L.i<LT.length)?+L.i:CUST;S.H=defaultH();S.lx=null}}
+}
+function defaultH(){if(S.li>=0&&S.li<HT.length){var h=HT[S.li];return Math.round((h[0]+h[1])/2)}return 24}
+function save(){try{localStorage.setItem('reef-plan',JSON.stringify({gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.lx,ov:S.ov,placed:S.placed}))}catch(e){}}
+function loadPlan(){var p=null;try{p=JSON.parse(localStorage.getItem('reef-plan')||'null')}catch(e){}
+ applyGuide();
+ if(p){S.placed=Array.isArray(p.placed)?p.placed.filter(function(c){return c&&C[c.j]&&isFinite(c.x)&&isFinite(c.d)}):[];if(isFinite(p.ov))S.ov=+p.ov;
+  if(p.gd===false){S.gd=false;['len','dep','n','H','li','pct','par'].forEach(function(k){if(isFinite(p[k]))S[k]=+p[k]});S.lx=Array.isArray(p.lx)?p.lx:null}}
+ clampAll()}
+function clampAll(){S.len=Math.min(400,Math.max(20,S.len));S.dep=Math.min(150,Math.max(15,S.dep));S.n=Math.min(8,Math.max(1,Math.round(S.n)));S.H=Math.min(80,Math.max(5,S.H));
+ if(S.lx&&S.lx.length!==S.n)S.lx=null;
+ S.placed.forEach(function(c){c.x=Math.min(S.len,Math.max(0,c.x));c.d=Math.min(S.dep,Math.max(0,c.d))})}
+// ---------- light model ----------
+function lxs(){if(S.lx&&S.lx.length===S.n)return S.lx;var a=[];for(var i=0;i<S.n;i++)a.push(S.len*(i+.5)/S.n);return a}
+function rawAt(x,d,L){var s=.55*(S.H+d)+10,t=0;for(var i=0;i<L.length;i++){var z=(x-L[i])/s;t+=Math.exp(-z*z)}return t*Math.exp(-K*d)}
+var SC=1;
+function rescale(){var L=lxs();if(S.li>=0&&S.li<CUST){SC=LT[S.li][1]*S.pct/100;return}
+ var pk=0;for(var x=0;x<=S.len;x+=2)pk=Math.max(pk,rawAt(x,0,L));SC=pk>0?S.par/pk:1}
+function parAt(x,d){return SC*rawAt(x,d,lxs())}
+// ---------- coral checks ----------
+function stat(j,p){var r=PP[j],lo=r[0],hi=r[1];
+ if(p<lo*.75)return{k:'bad',t:'Too dim'};if(p<lo)return{k:'warn',t:'A little dim'};
+ if(p>hi*1.33)return{k:'bad',t:'Too bright'};if(p>hi)return{k:'warn',t:'A little bright'};return{k:'ok',t:'Good light'}}
+function need(a,b){var x=CL[a]+CL[b];return D[x]||D[CL[b]+CL[a]]||5}
+function neigh(k){var c=S.placed[k],out=[];S.placed.forEach(function(o,m){if(m===k)return;var dist=Math.hypot(c.x-o.x,c.d-o.d),r=need(c.j,o.j);if(dist<r)out.push({n:C[o.j][0],dist:dist,r:r})});return out}
+function depthRange(j,x){var lo=PP[j][0],hi=PP[j][1],a=null,b=null;for(var d=0;d<=S.dep;d++){var p=parAt(x,d);if(p>=lo&&p<=hi){if(a===null)a=d;b=d}}return a===null?null:[a,b]}
+function bestSpot(j,skip){var lo=PP[j][0],hi=PP[j][1],mid=Math.sqrt(lo*hi),best=null,m=5;
+ for(var x=m;x<=S.len-m;x+=3)for(var d=m;d<=S.dep-m;d+=3){var p=parAt(x,d),c=Math.abs(Math.log(Math.max(p,1)/mid));
+  S.placed.forEach(function(o,q){if(q===skip)return;var dist=Math.hypot(x-o.x,d-o.d),r=need(j,o.j);if(dist<r)c+=2+(r-dist)/r*3});
+  if(!best||c<best.c)best={x:x,d:d,c:c,p:p}}
+ return best}
+// ---------- drawing ----------
+var W=0,H0=0;
+function heatColour(p){return p<50?['#3b4a6b',.5]:p<150?['#2f9e8f',.8]:p<250?['#d9a21b',.85]:p<450?['#d6226f',.85]:['#8a1fa8',.9]}
+function initSvg(){var s=$('svg'),top=-(S.H+12),h=S.dep-top;
+ var pad=Math.max(8,S.len/14);s.setAttribute('viewBox',(-pad)+' '+top+' '+(S.len+2*pad)+' '+h);
+ var fs=Math.max(2.2,S.len/48);
+ s.innerHTML='<defs><clipPath id="tc"><rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'"/></clipPath></defs>'
+ +'<rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'" fill="#0b2a52" opacity=".55"/>'
+ +(S.bg?'<image href="'+S.bg+'" x="0" y="0" width="'+S.len+'" height="'+S.dep+'" preserveAspectRatio="none"/>':'')
+ +'<g id="hz" clip-path="url(#tc)"></g>'
+ +'<rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'" fill="none" stroke="currentColor" stroke-width="'+(fs/6)+'" opacity=".7"/>'
+ +'<line x1="0" y1="0" x2="'+S.len+'" y2="0" stroke="currentColor" stroke-width="'+(fs/3)+'"/>'
+ +'<g id="lz"></g><g id="cz"></g>';
+ s.style.setProperty('--fs',fs)}
+function drawHeat(){var g=$('hz');if(!g)return;rescale();var cs=Math.max(1.5,S.len/80),w=Math.ceil(S.len/cs),h=Math.ceil(S.dep/cs),cv=document.createElement('canvas'),op=S.ov/100,x,y;cv.width=w;cv.height=h;var cx=cv.getContext('2d');
+ for(x=0;x<w;x++)for(y=0;y<h;y++){var c=heatColour(parAt((x+.5)*cs,(y+.5)*cs));cx.globalAlpha=c[1]*op*.7;cx.fillStyle=c[0];cx.fillRect(x,y,1,1)}
+ g.innerHTML='<image href="'+cv.toDataURL()+'" x="0" y="0" width="'+(w*cs)+'" height="'+(h*cs)+'" preserveAspectRatio="none"/>';drawLights()}
+function drawLights(){var g=$('lz');if(!g)return;var fs=+$('svg').style.getPropertyValue('--fs')||3,L=lxs(),o='';
+ L.forEach(function(x,i){var w=Math.max(8,S.len/9);o+='<line x1="'+x+'" y1="'+(-S.H+3)+'" x2="'+x+'" y2="0" stroke="#f5c542" stroke-width="'+(fs/5)+'" stroke-dasharray="'+(fs/2)+' '+(fs/2)+'" opacity=".8"/>'
+ +'<rect data-l="'+i+'" x="'+(x-w/2)+'" y="'+(-S.H-2)+'" width="'+w+'" height="'+(fs*1.3)+'" rx="'+(fs/3)+'" fill="#f5c542" stroke="#8a6a00" stroke-width="'+(fs/8)+'" style="cursor:ew-resize;touch-action:none"/>'
+ +'<text x="'+x+'" y="'+(-S.H-4)+'" font-size="'+fs+'" text-anchor="middle" fill="currentColor">Light '+(i+1)+'</text>'});
+ g.innerHTML=o}
+function drawCorals(){var g=$('cz');if(!g)return;var fs=+$('svg').style.getPropertyValue('--fs')||3,r=Math.max(2.6,S.len/34),o='';
+ S.placed.forEach(function(c,k){var cc=C[c.j],p=parAt(c.x,c.d),st=stat(c.j,p),col=st.k==='ok'?'#2fb37a':st.k==='warn'?'#e0a21b':'#d6362a',bad=neigh(k).length>0;
+ o+='<g data-k="'+k+'" style="cursor:grab;touch-action:none"><circle cx="'+c.x+'" cy="'+c.d+'" r="'+r+'" fill="'+cc[4]+'" stroke="'+col+'" stroke-width="'+(r*.28)+'"'+(bad?' stroke-dasharray="'+(r*.5)+' '+(r*.3)+'"':'')+'/>'
+ +(k===sel?'<circle cx="'+c.x+'" cy="'+c.d+'" r="'+(r*1.45)+'" fill="none" stroke="currentColor" stroke-width="'+(r*.12)+'"/>':'')
+ +'<text x="'+c.x+'" y="'+(c.d+r+fs*1.1)+'" font-size="'+fs+'" text-anchor="middle" fill="currentColor" stroke="#0b2a52" stroke-width="'+(fs/6)+'" paint-order="stroke" style="pointer-events:none">'+esc(cc[0].split(' ').slice(0,2).join(' '))+'</text></g>'});
+ g.innerHTML=o}
+function drawLegend(){$('leg').innerHTML=[['#3b4a6b','Under 50 PAR'],['#2f9e8f','50–150: soft and LPS'],['#d9a21b','150–250: Montipora and bright LPS'],['#d6226f','250–450: Acropora and SPS'],['#8a1fa8','Over 450']].map(function(a){return '<span><i style="background:'+a[0]+'"></i>'+a[1]+'</span>'}).join('')+'<span>Ring: green good, amber slightly off, red wrong. Dashed ring: too close to a neighbour.</span>'}
+function render(){clampAll();rescale();initSvg();drawHeat();drawCorals();drawLegend();showDetail();showList();fields()}
+// ---------- panels ----------
+function advice(k){var c=S.placed[k],j=c.j,p=parAt(c.x,c.d),st=stat(j,p),r=PP[j],t='';
+ if(st.k==='ok')t='Light here is about '+Math.round(p)+' PAR, inside this coral’s range of '+r[0]+'–'+r[1]+'.';
+ else{t='Light here is about '+Math.round(p)+' PAR, but it needs '+r[0]+'–'+r[1]+'. ';var dr=depthRange(j,c.x);
+  if(dr)t+='At this spot along the tank, try '+dr[0]+'–'+dr[1]+' cm below the surface.';
+  else{var b=bestSpot(j,k);t+='No depth here suits it. Try about '+Math.round(b.x)+' cm from the left and '+Math.round(b.d)+' cm down.'}}
+ return t}
+function showDetail(){var el=$('detail');if(sel<0||!S.placed[sel]){el.innerHTML='<h3>Selected coral</h3><p>Add a coral, then drag it into place. Select a coral to see advice for that spot.</p>';return}
+ var c=S.placed[sel],cc=C[c.j],p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(sel);
+ var h='<h3>'+esc(cc[0])+'</h3><p class="sci">'+esc(cc[1])+' · '+esc(cc[2])+'</p><dl><dt>Position</dt><dd>'+Math.round(c.x)+' cm from the left, '+Math.round(c.d)+' cm down</dd><dt>Light here</dt><dd>about '+Math.round(p)+' PAR ('+st.t.toLowerCase()+')</dd><dt>Needs</dt><dd>'+PP[c.j][0]+'–'+PP[c.j][1]+' PAR</dd><dt>Flow</dt><dd>'+esc(cc[8])+'</dd></dl><p>'+advice(sel)+'</p>';
+ if(nb.length)h+='<p><b>Too close:</b> '+nb.map(function(n){return esc(n.n)+' ('+Math.round(n.dist)+' cm away, keep '+n.r+' cm or more)'}).join('; ')+'.</p>';
+ h+='<p class="mu">'+esc(N[CL[c.j]]||'')+'</p><div class="row"><button class="btn" id="rm" type="button">Remove this coral</button></div>';
+ el.innerHTML=h;$('rm').onclick=function(){S.placed.splice(sel,1);sel=-1;save();render()}}
+function showList(){var el=$('list');if(!S.placed.length){el.innerHTML='';return}
+ var h='<div class="w"><table><tr><th>Coral</th><th>Depth</th><th>From left</th><th>PAR</th><th>Status</th></tr>';
+ S.placed.forEach(function(c,k){var p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(k).length;h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+Math.round(c.d)+' cm</td><td>'+Math.round(c.x)+' cm</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb?', crowded':'')+'</td></tr>'});
+ el.innerHTML=h+'</table></div>'}
+function fields(){$('len').value=S.len;$('dep').value=S.dep;$('nl').value=S.n;$('hh').value=S.H;$('lsel').value=S.li;$('pct').value=S.pct;$('par').value=S.par;$('ov').value=S.ov;
+ var cu=S.li<0||S.li>=CUST;$('pw').style.display=cu?'none':'';$('mw').style.display=cu?'':'none';
+ $('src').textContent=S.gd?(GL&&GL.L?'Tank size and lighting come from your Coral Guide. Change any box to override them.':'No saved Coral Guide settings found, so these are defaults. Change any box to set your own.'):'Using your own settings. Select “Use Coral Guide settings” to go back to the Guide’s.'}
+// ---------- events ----------
+function setup(){var o='';LT.forEach(function(l,i){o+='<option value="'+i+'">'+esc(l[0])+'</option>'});$('lsel').innerHTML=o}
+function fillAdd(){var o='<optgroup label="Corals you own (from the Guide)">',oo='',po='';C.forEach(function(c,j){var t='<option value="'+j+'">'+esc(c[0])+' ('+c[2]+')</option>';if(own[j])oo+=t;else po+=t});
+ $('addsel').innerHTML=(oo?o+oo+'</optgroup>':'')+'<optgroup label="All corals">'+po+'</optgroup>'}
+function edited(k,v){S.gd=false;S[k]=v;if(k==='li')S.H=defaultH();if(k==='n'||k==='len')S.lx=null;save();render()}
+['len','dep','nl','hh','pct','par'].forEach(function(id){$(id).addEventListener('change',function(){var v=parseFloat(this.value);if(!isFinite(v))return;var map={len:'len',dep:'dep',nl:'n',hh:'H',pct:'pct',par:'par'};edited(map[id],v)})});
+$('lsel').addEventListener('change',function(){edited('li',+this.value)});
+$('ov').addEventListener('input',function(){S.ov=+this.value;save();drawHeat()});
+$('usegd').onclick=function(){S.gd=true;applyGuide();save();render();fillAdd()};
+$('add').onclick=function(){var j=+$('addsel').value;pushUndo();var b=bestSpot(j,-1);S.placed.push({j:j,x:b.x,d:b.d});sel=S.placed.length-1;save();render();msg('Added '+C[j][0]+' at a spot that suits its light. Drag it to your rockwork.')};
+$('addown').onclick=function(){var ks=Object.keys(own).map(Number);if(!ks.length){msg('No owned corals found. Tick “I own this coral” in the Coral Guide, or add corals from the list.');return}
+ pushUndo();var n=0;ks.forEach(function(j){if(S.placed.some(function(c){return c.j===j}))return;var b=bestSpot(j,-1);S.placed.push({j:j,x:b.x,d:b.d});n++});save();render();msg(n?'Added '+n+' of your corals at spots that suit their light.':'All your corals are already on the tank.')};
+$('sug').onclick=function(){if(!S.placed.length){msg('Add some corals first.');return}pushUndo();var order=S.placed.map(function(c,k){return k}).sort(function(a,b){return PP[S.placed[b].j][1]-PP[S.placed[a].j][1]});
+ var keep=S.placed.slice();S.placed=[];order.forEach(function(k){var j=keep[k].j,b=bestSpot(j,-1);S.placed.push({j:j,x:b.x,d:b.d})});sel=-1;save();render();msg('Suggested positions are a starting point. Corals sit on rock, so drag each to the nearest rock at a similar depth.')};
+$('undo').onclick=function(){if(!undo){msg('Nothing to undo.');return}S.placed=undo;undo=null;sel=-1;save();render();msg('Undone.')};
+$('clr').onclick=function(){if(!S.placed.length)return;pushUndo();S.placed=[];sel=-1;save();render();msg('Tank cleared. Select Undo to bring it back.')};
+function pushUndo(){undo=JSON.parse(JSON.stringify(S.placed))}
+function msg(t){$('msg').textContent=t}
+$('list').addEventListener('click',function(e){var r=e.target.closest('tr[data-k]');if(r){sel=+r.getAttribute('data-k');drawCorals();showDetail()}});
+// dragging
+function toSvg(e){var s=$('svg'),pt=s.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var m=s.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:0,y:0}}
+$('svg').addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest('[data-k]'),l=e.target.closest&&e.target.closest('[data-l]');
+ if(g){var k=+g.getAttribute('data-k');sel=k;pushUndo();drag={t:'c',k:k};e.preventDefault();drawCorals();showDetail()}
+ else if(l){drag={t:'l',i:+l.getAttribute('data-l')};if(!S.lx)S.lx=lxs().slice();e.preventDefault()}});
+window.addEventListener('pointermove',function(e){if(!drag)return;var p=toSvg(e);
+ if(drag.t==='c'){var c=S.placed[drag.k];c.x=Math.min(S.len,Math.max(0,p.x));c.d=Math.min(S.dep,Math.max(0,p.y));drawCorals();showDetail();showList()}
+ else{S.lx[drag.i]=Math.min(S.len,Math.max(0,p.x));S.gd=false;if(!drag.raf)drag.raf=requestAnimationFrame(function(){if(drag){drag.raf=0;drawHeat();drawCorals();showDetail();showList()}})}});
+window.addEventListener('pointerup',function(){if(!drag)return;var wasL=drag.t==='l';drag=null;save();if(wasL){fields();render()}});
+// ---------- backup and restore ----------
+function snapshot(){return{app:'reef-coral-planner',version:1,settings:{gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.gd?null:S.lx,ov:S.ov},corals:S.placed.map(function(c){return{name:C[c.j][0],x:+(+c.x).toFixed(1),d:+(+c.d).toFixed(1)}})}}
+function bmsg(t){$('bm').textContent=t}
+$('bc').onclick=function(){var t=JSON.stringify(snapshot()),x=$('bt');x.value=t;x.select();
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){bmsg('Backup copied. Paste it somewhere safe.')},function(){bmsg('Copy the text in the box and keep it somewhere safe.')});else bmsg('Copy the text in the box and keep it somewhere safe.')};
+$('br').onclick=function(){var o;try{o=JSON.parse($('bt').value)}catch(e){bmsg('That is not a Reef Coral Planner backup.');return}
+ if(!o||typeof o!=='object'||!Array.isArray(o.corals)){bmsg('No planner layout was found in that backup.');return}
+ var idx={};C.forEach(function(c,j){idx[c[0]]=j});var placed=[],skip=0;
+ o.corals.forEach(function(c){var j=c&&typeof c.name==='string'?idx[c.name]:undefined,x=parseFloat(c&&c.x),d=parseFloat(c&&c.d);if(j===undefined||!isFinite(x)||!isFinite(d)){skip++;return}placed.push({j:j,x:x,d:d})});
+ if(!placed.length&&o.corals.length){bmsg('None of the corals in that backup were recognised.');return}
+ pushUndo();var st=o.settings;
+ if(st&&st.gd===false){S.gd=false;['len','dep','n','H','li','pct','par'].forEach(function(k){var v=parseFloat(st[k]);if(isFinite(v))S[k]=v});
+  S.lx=Array.isArray(st.lx)&&st.lx.every(function(v){return isFinite(parseFloat(v))})?st.lx.map(parseFloat):null}
+ else{S.gd=true;applyGuide()}
+ if(st&&isFinite(parseFloat(st.ov)))S.ov=Math.min(100,Math.max(0,parseFloat(st.ov)));
+ S.placed=placed;sel=-1;save();render();fillAdd();
+ bmsg('Restored '+placed.length+(placed.length===1?' coral':' corals')+' and your settings.'+(skip?' Skipped '+skip+' that could not be read.':'')+' Select Undo above to bring back your previous layout.')};
+// photo (IndexedDB)
+function dbOpen(){return new Promise(function(r){try{var q=indexedDB.open('reef-planner',1);q.onupgradeneeded=function(){q.result.createObjectStore('b')};q.onsuccess=function(){db=q.result;r()};q.onerror=function(){r()}}catch(e){r()}})}
+function dbGet(){return new Promise(function(r){if(!db)return r(null);try{var q=db.transaction('b').objectStore('b').get('bg');q.onsuccess=function(){r(q.result||null)};q.onerror=function(){r(null)}}catch(e){r(null)}})}
+function dbSet(v){return new Promise(function(r){if(!db)return r(false);try{var tx=db.transaction('b','readwrite'),s=tx.objectStore('b');if(v)s.put(v,'bg');else s.delete('bg');tx.oncomplete=function(){r(true)};tx.onerror=tx.onabort=function(){r(false)}}catch(e){r(false)}})}
+function shrink(file){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=function(){URL.revokeObjectURL(u);rej()};im.src=u})}
+$('bgf').addEventListener('change',function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){S.bg=d;return dbSet(d)}).then(function(){render();msg('Photo added. It is stretched to fit the tank, so use a straight-on front photo and match the length and depth boxes to your tank.')}).catch(function(){msg('Couldn’t use that photo. Try a different image.')});this.value=''});
+$('bgr').onclick=function(){S.bg=null;dbSet(null);render();msg('Photo removed.')};
+// start
+setup();loadPlan();fillAdd();render();
+dbOpen().then(dbGet).then(function(d){if(d){S.bg=d;render()}});
+})();
+</script>
+</body>
+</html>
