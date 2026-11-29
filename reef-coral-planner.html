@@ -179,14 +179,14 @@ function applyGuide(){GL=readGuide();own={};
   if(GL.L){var L=GL.L;if(L.len>0)S.len=+L.len;if(L.cm>0)S.dep=+L.cm;S.n=Math.max(1,+L.n||1);S.pct=+L.pct||100;S.par=+L.par||300;S.li=(L.i>=0&&L.i<LT.length)?+L.i:CUST;S.H=defaultH();S.lx=null}}
 }
 function defaultH(){if(S.li>=0&&S.li<HT.length){var h=HT[S.li];return Math.round((h[0]+h[1])/2)}return 24}
-function save(){try{localStorage.setItem('reef-plan',JSON.stringify({gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.lx,ov:S.ov,placed:S.placed}))}catch(e){}}
+function save(){clampAll();try{localStorage.setItem('reef-plan',JSON.stringify({gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.lx,ov:S.ov,placed:S.placed}))}catch(e){}}
 function loadPlan(){var p=null;try{p=JSON.parse(localStorage.getItem('reef-plan')||'null')}catch(e){}
  applyGuide();
  if(p){S.placed=Array.isArray(p.placed)?p.placed.filter(function(c){return c&&C[c.j]&&isFinite(c.x)&&isFinite(c.d)}):[];if(isFinite(p.ov))S.ov=+p.ov;
   if(p.gd===false){S.gd=false;['len','dep','n','H','li','pct','par'].forEach(function(k){if(isFinite(p[k]))S[k]=+p[k]});S.lx=Array.isArray(p.lx)?p.lx:null}}
  clampAll()}
-function clampAll(){S.len=Math.min(400,Math.max(20,S.len));S.dep=Math.min(150,Math.max(15,S.dep));S.n=Math.min(8,Math.max(1,Math.round(S.n)));S.H=Math.min(80,Math.max(5,S.H));
- if(S.lx&&S.lx.length!==S.n)S.lx=null;
+function clampAll(){var cl=function(v,a,b){return Math.min(b,Math.max(a,v))};S.len=cl(S.len,20,400);S.dep=cl(S.dep,15,150);S.n=cl(Math.round(S.n),1,8);S.H=cl(S.H,5,80);S.pct=cl(S.pct,5,100);S.par=cl(S.par,20,2000);S.ov=cl(S.ov,0,100);S.li=(S.li>=0&&S.li<=CUST)?Math.round(S.li):CUST;
+ if(S.lx&&S.lx.length!==S.n)S.lx=null;if(S.lx)S.lx=S.lx.map(function(v){return cl(v,0,S.len)});
  S.placed.forEach(function(c){c.x=Math.min(S.len,Math.max(0,c.x));c.d=Math.min(S.dep,Math.max(0,c.d))})}
 // ---------- light model ----------
 function lxs(){if(S.lx&&S.lx.length===S.n)return S.lx;var a=[];for(var i=0;i<S.n;i++)a.push(S.len*(i+.5)/S.n);return a}
