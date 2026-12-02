@@ -99,6 +99,7 @@ header{position:static}
 <label id="mw">Surface PAR from your meter<input id="par" type="number" min="20" max="2000" step="10"></label>
 </div>
 <div class="row"><button class="btn" id="usegd" type="button">Use Coral Guide settings</button><label class="btn" style="text-align:center;cursor:pointer">Add tank photo<input type="file" id="bgf" accept="image/*" hidden></label><button class="btn" id="bgr" type="button">Remove photo</button></div>
+<p class="mu" id="bgh"><b>Tank photo tip:</b> crop your photo to exactly the aquarium before adding it, from the inside of the left glass to the inside of the right glass, and from the water surface down to the sand or base. The photo is stretched to fit your tank’s length and depth, so any extra border or lights in the picture will throw the corals and light zones out of line.</p>
 <label class="ovl">Light overlay <input type="range" id="ov" min="0" max="100" aria-label="Light overlay strength"></label>
 </section>
 <div id="tank"><svg id="svg" role="img" aria-label="Front view of the tank with light zones and corals"></svg></div>
@@ -307,7 +308,7 @@ function dbOpen(){return new Promise(function(r){try{var q=indexedDB.open('reef-
 function dbGet(){return new Promise(function(r){if(!db)return r(null);try{var q=db.transaction('b').objectStore('b').get('bg');q.onsuccess=function(){r(q.result||null)};q.onerror=function(){r(null)}}catch(e){r(null)}})}
 function dbSet(v){return new Promise(function(r){if(!db)return r(false);try{var tx=db.transaction('b','readwrite'),s=tx.objectStore('b');if(v)s.put(v,'bg');else s.delete('bg');tx.oncomplete=function(){r(true)};tx.onerror=tx.onabort=function(){r(false)}}catch(e){r(false)}})}
 function shrink(file){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=function(){URL.revokeObjectURL(u);rej()};im.src=u})}
-$('bgf').addEventListener('change',function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){S.bg=d;return dbSet(d)}).then(function(){render();msg('Photo added. It is stretched to fit the tank, so use a straight-on front photo and match the length and depth boxes to your tank.')}).catch(function(){msg('Couldn’t use that photo. Try a different image.')});this.value=''});
+$('bgf').addEventListener('change',function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){S.bg=d;return dbSet(d)}).then(function(){render();msg('Photo added. It is stretched to fit the tank area, so it should be a straight-on front photo cropped to exactly the aquarium (inside of the glass, water surface to base). If the corals or lights look out of line, crop it more closely and add it again, and check the length and depth boxes match your tank.')}).catch(function(){msg('Couldn’t use that photo. Try a different image.')});this.value=''});
 $('bgr').onclick=function(){S.bg=null;dbSet(null);render();msg('Photo removed.')};
 // start
 setup();loadPlan();fillAdd();render();
