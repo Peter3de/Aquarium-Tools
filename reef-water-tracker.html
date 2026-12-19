@@ -176,7 +176,7 @@ function update(){
  if(val.sal!=null)val.sal=toP(val.sal);
  P.forEach(p=>{const x=val[p.k],r=R[GP][p.k],b=$('b_'+p.k),inp=$('i_'+p.k);
   if(x==null||isNaN(x)){b.textContent='';b.className='badge';inp.classList.remove('xt');return}
-  const s=x<r[0]?'low':x>r[1]?'high':'ok',ex=s!=='ok'&&(x<r[2]||x>r[3]);
+  const q=v=>p.k==='sal'?+sf(v):v,xv=q(x),s=xv<q(r[0])?'low':xv>q(r[1])?'high':'ok',ex=s!=='ok'&&(xv<q(r[2])||xv>q(r[3]));
   inp.classList.toggle('xt',ex);
   b.textContent=s==='ok'?'In range':(ex?'Very ':'')+(s==='low'?'low':'high');
   b.className='badge '+(s==='ok'?'ok':ex?'ext':s);
