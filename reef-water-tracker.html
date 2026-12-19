@@ -99,8 +99,8 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 
 <div class="ph"><h3>What to do, in order of priority</h3><div id="out"></div></div>
 
+<div class="ph" id="gp"><h3>Trends</h3><div class="chips" id="gr" style="margin:0 0 8px"></div><p class="mu" style="margin:0 0 6px">Charts to show. Temperature, pH and salinity change slowly, so they start hidden. Tap a name to show or hide it.</p><div class="chips" id="gt" style="margin:0 0 8px"></div><div class="gg" id="gc"></div><p class="mu">Each dot is one saved reading. Dates are the day you entered them, so the graph is not shifted by time zone.</p></div>
 
-<div class="ph" id="gp"><h3>Trends</h3><div class="chips" id="gr" style="margin:0 0 8px"></div><div class="gg" id="gc"></div><p class="mu">Each dot is one saved reading. Dates are the day you entered them, so the graph is not shifted by time zone.</p></div>
 <details class="lt"><summary>My log</summary><div class="lb"><div class="scroll" id="log"></div>
 <div class="bk" id="bkwrap"><button class="btn" id="bk" type="button">Download backup</button><button class="btn" id="bkc" type="button">Copy backup</button><button class="btn" id="rs" type="button">Restore backup</button><button class="btn" id="csv" type="button">Export CSV</button></div>
 <input id="rsf" type="file" accept=".json,application/json" hidden>
@@ -111,6 +111,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <footer>Guidelines only. Dose amounts are the pure-chemical equivalents; for commercial products follow the label. Change parameters slowly, retest after each adjustment, and confirm odd readings with a second test kit. SG and ppt are converted at about 25 °C (1.025 SG is roughly 34 ppt).<br><!--reef-contact--><span class="rcon">Questions or feedback? <button type="button" class="rmail">Email Peter</button> · <button type="button" class="rcopy">Copy address</button> <span class="rst" role="status" aria-live="polite"></span></span><style>.rcon button{background:none;border:0;padding:0;margin:0;color:var(--ac);font:600 13px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}.rcon button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.rcon .rst{margin-left:6px}</style><script>(function(){var r=function(x){return x.split("").reverse().join("")},A=function(){return r("ede.retep")+"@"+r("moc.liamg")},b=document.querySelector(".rcon");if(!b)return;b.querySelector(".rmail").addEventListener("click",function(){var t=document.createElement("a");t.href="mailto:"+A()+"?subject="+encodeURIComponent("Reef Tools");document.body.appendChild(t);t.click();t.remove()});b.querySelector(".rcopy").addEventListener("click",function(){var s=b.querySelector(".rst"),d=function(m){s.textContent=m;setTimeout(function(){s.textContent=""},2500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(A()).then(function(){d("Address copied.")},function(){d("Could not copy.")});else d("Could not copy.")})})()</script><noscript> (Turn on JavaScript to show the contact options.)</noscript><!--/reef-contact--><br>© 2026 Peter Ede</footer>
 <script>
 const $=id=>document.getElementById(id);
+const localDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const GURL='reef-coral-guide.html';
 const K=.00074,s2p=g=>(g-1)/K;
 const P=[{k:'sal',n:'Salinity',u:'ppt'},{k:'temp',n:'Temperature',u:'°C',s:.1},{k:'ph',n:'pH',u:'',s:.01},{k:'alk',n:'Alkalinity',u:'dKH',s:.1},{k:'ca',n:'Calcium',u:'ppm',s:1},{k:'mg',n:'Magnesium',u:'ppm',s:5},{k:'no3',n:'Nitrate',u:'ppm',s:.5},{k:'po4',n:'Phosphate',u:'ppm',s:.01},{k:'nh3',n:'Ammonia',u:'ppm',s:.01},{k:'no2',n:'Nitrite',u:'ppm',s:.01}];
@@ -138,7 +139,6 @@ const f=g=>g>=1000?(g/1000).toFixed(2)+' kg':g>=10?g.toFixed(0)+' g':g.toFixed(1
 $('chips').innerHTML=G.map(g=>`<button class="chip" type="button" data-g="${g[0]}" aria-pressed="false">${g[1]}</button>`).join('')+'<a class="chip" id="gl" data-x target="_blank" rel="noopener">Coral Guide</a>';
 $('pre').innerHTML='<option value="-1">Custom size</option>'+TK.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
 $('rows').innerHTML=P.map(p=>`<tr><td>${p.n}</td><td>${p.k==='sal'?'<span class="sr"><input type="number" step="0.1" id="i_sal" aria-label="Salinity"><select id="su" aria-label="Salinity unit"><option value="ppt">ppt</option><option value="sg">SG</option></select></span>':`<span class="sr"><input type="number" step="${p.s}" id="i_${p.k}" aria-label="${p.n}">${p.u?'<span class="mu">'+p.u+'</span>':''}</span>`}</td><td id="ri_${p.k}"></td><td id="rt_${p.k}"></td><td><span class="badge" id="b_${p.k}"></span></td></tr>`).join('');
-const localDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 $('dt').value=localDay();
 
 function showDims(){['L','W','H'].forEach((id,i)=>$(id).value=D[i])}
@@ -179,10 +179,11 @@ function update(){
  $('tsum').textContent=V.toFixed(0)+' L, '+G.find(g=>g[0]===GP)[1];
  P.forEach(p=>{const e=$('i_'+p.k).value;val[p.k]=e===''?null:parseFloat(e)});
  if(val.sal!=null)val.sal=toP(val.sal);
- P.forEach(p=>{let x=val[p.k],r=R[GP][p.k];const b=$('b_'+p.k),inp=$('i_'+p.k);
-  if(p.k==='sal'&&SU==='sg'){const sn=q=>s2p(+(1+q*K).toFixed(3));if(x!=null&&!isNaN(x))x=sn(x);r=[sn(r[0]),sn(r[1]),sn(r[2]),sn(r[3])]}
+ P.forEach(p=>{const x=val[p.k],r=R[GP][p.k],b=$('b_'+p.k),inp=$('i_'+p.k);
   if(x==null||isNaN(x)){b.textContent='';b.className='badge';inp.classList.remove('xt');return}
-  const s=x<r[0]?'low':x>r[1]?'high':'ok',ex=s!=='ok'&&(x<r[2]||x>r[3]);
+  // In SG mode, compare salinity as 3-decimal SG values so 1.025 and 1.026 are not misread as Low or High.
+  const sg=p.k==='sal'&&SU==='sg',xc=sg?+(1+x*K).toFixed(3):x,rc=sg?r.map(v=>+(1+v*K).toFixed(3)):r;
+  const s=xc<rc[0]?'low':xc>rc[1]?'high':'ok',ex=s!=='ok'&&(xc<rc[2]||xc>rc[3]);
   inp.classList.toggle('xt',ex);
   b.textContent=s==='ok'?'In range':(ex?'Very ':'')+(s==='low'?'low':'high');
   b.className='badge '+(s==='ok'?'ok':ex?'ext':s);
@@ -203,8 +204,13 @@ function update(){
 let GR=90;
 const GRS=[[30,'1 month'],[90,'3 months'],[365,'1 year'],[0,'All']];
 const GK=['sal','temp','ph','alk','ca','mg','no3','po4'];
+const GDEF={sal:false,temp:false,ph:false,alk:true,ca:true,mg:true,no3:true,po4:true};
 const PANELS={graphs:['Trends graphs',()=>$('gp')],tools:['Backup and CSV tools',()=>$('bkwrap')]};
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+let GS={};
+try{GS=JSON.parse(localStorage.getItem('reef-charts')||'null')||{}}catch(e){GS={}}
+if(typeof GS!=='object'||GS===null)GS={};
+GK.forEach(k=>{if(typeof GS[k]!=='boolean')GS[k]=GDEF[k]});
 let VW={};
 try{VW=JSON.parse(localStorage.getItem('reef-view')||'null')||{}}catch(e){VW={}}
 if(typeof VW!=='object'||VW===null)VW={};
@@ -233,11 +239,13 @@ function gchart(p,rows){
     +'</svg><p class="mu">Green band: ideal '+f(bl)+'–'+f(bh)+'. '+pts.length+(pts.length===1?' reading':' readings')+'.</p></div>';
 }
 function drawGraphs(){
-  const g=$('gc'),rb=$('gr');if(!g||!rb)return;
+  const g=$('gc'),rb=$('gr'),tb=$('gt');if(!g||!rb||!tb)return;
   rb.innerHTML=GRS.map(x=>'<button class="chip" type="button" data-r="'+x[0]+'" aria-pressed="'+(x[0]===GR)+'">'+x[1]+'</button>').join('');
+  tb.innerHTML=GK.map(k=>'<button class="chip" type="button" data-c="'+k+'" aria-pressed="'+GS[k]+'">'+P.find(p=>p.k===k).n+'</button>').join('');
   const cut=GR?localDay(new Date(Date.now()-GR*864e5)):'0000-00-00';
   const rows=LOG.filter(e=>e&&e.v&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&e.d>=cut);
-  g.innerHTML=GK.map(k=>gchart(P.find(p=>p.k===k),rows)).join('');
+  const on=GK.filter(k=>GS[k]);
+  g.innerHTML=on.length?on.map(k=>gchart(P.find(p=>p.k===k),rows)).join(''):'<p class="mu">All charts are hidden. Tap a name above to show one.</p>';
 }
 function applyView(){Object.keys(PANELS).forEach(k=>{const el=PANELS[k][1]();if(el)el.hidden=!VW[k]})}
 function buildView(){$('pn').innerHTML='<button class="chip" type="button" data-p="simple">Simple</button><button class="chip" type="button" data-p="full">Full</button>'+Object.keys(PANELS).map(k=>'<label class="chip" style="cursor:pointer"><input type="checkbox" data-k="'+k+'"'+(VW[k]?' checked':'')+' style="width:auto;margin:0 6px 0 0">'+PANELS[k][0]+'</label>').join('')}
@@ -247,6 +255,7 @@ $('pn').onclick=e=>{const t=e.target,d=t.dataset||{};
   try{localStorage.setItem('reef-view',JSON.stringify(VW))}catch(x){}
   buildView();applyView();drawGraphs()};
 $('gr').onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r==null)return;GR=+r;drawGraphs()};
+$('gt').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;GS[c]=!GS[c];try{localStorage.setItem('reef-charts',JSON.stringify(GS))}catch(x){}drawGraphs()};
 buildView();applyView();
 function renderLog(){
  if(!LOG.length){$('log').innerHTML='<p class="mu">No saved readings yet. Fill in your results and select Save to log.</p>';return}
