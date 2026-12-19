@@ -68,19 +68,21 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 .lg i{font-style:normal;font-weight:400;font-size:11px;color:var(--mu);white-space:nowrap}
 @media (min-width:720px){.lg{grid-template-columns:repeat(10,minmax(0,1fr))}}
 [hidden]{display:none!important}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.gb{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:8px 10px}
+.gb svg{display:block;width:100%;height:auto;color:var(--tx)}
+.gb b{font-size:14px}
+.gb .mu{margin:4px 0 0}
 </style></head><body>
 <!--reef-nav--><style>.rnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--ln)}.rnav a{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:600 14px/1.3 Figtree,system-ui,sans-serif;text-decoration:none}.rnav a:hover{border-color:var(--ac)}.rnav a[aria-current=page]{background:var(--ac);border-color:var(--ac);color:#fff}.rnav a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}</style><nav class="rnav" aria-label="Reef Tools"><a href="index.html">Home</a><a href="reef-water-tracker.html" aria-current="page">Water Tracker</a><a href="reef-water-chemistry.html">Water Chemistry</a><a href="reef-coral-guide.html">Coral Guide</a><a href="reef-coral-planner.html">Coral Planner</a><a href="reef-fish-guide.html">Fish Guide</a><a href="reef-invert-guide.html">Invert Guide</a><a href="how-to-use.html">How to use</a></nav><script>(function(){var c=document.querySelector(".rnav [aria-current]");if(c&&c.scrollIntoView)c.scrollIntoView({inline:"center",block:"nearest"})})()</script><!--/reef-nav-->
-
-
-
-
-
 
 <header>
 <h1>Reef <span>Water</span> Tracker</h1>
 <div class="chips" id="chips" role="group" aria-label="Coral group"></div>
 </header>
 <main>
+<div class="pn" id="pn" role="group" aria-label="Panels to show"></div>
 <details class="lt" id="tk" open><summary>My tank: <span id="tsum"></span></summary><div class="lb">
 <label>Tank size<select id="pre"></select></label>
 <div class="dm"><label>Length (cm)<input id="L" type="number" min="20" max="300"></label><label>Width (cm)<input id="W" type="number" min="20" max="200"></label><label>Depth (cm)<input id="H" type="number" min="20" max="120"></label></div>
@@ -97,8 +99,10 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 
 <div class="ph"><h3>What to do, in order of priority</h3><div id="out"></div></div>
 
+
+<div class="ph" id="gp"><h3>Trends</h3><div class="chips" id="gr" style="margin:0 0 8px"></div><div class="gg" id="gc"></div><p class="mu">Each dot is one saved reading. Dates are the day you entered them, so the graph is not shifted by time zone.</p></div>
 <details class="lt"><summary>My log</summary><div class="lb"><div class="scroll" id="log"></div>
-<div class="bk"><button class="btn" id="bk" type="button">Download backup</button><button class="btn" id="bkc" type="button">Copy backup</button><button class="btn" id="rs" type="button">Restore backup</button><button class="btn" id="csv" type="button">Export CSV</button></div>
+<div class="bk" id="bkwrap"><button class="btn" id="bk" type="button">Download backup</button><button class="btn" id="bkc" type="button">Copy backup</button><button class="btn" id="rs" type="button">Restore backup</button><button class="btn" id="csv" type="button">Export CSV</button></div>
 <input id="rsf" type="file" accept=".json,application/json" hidden>
 <textarea id="bkt" hidden aria-label="Backup text" placeholder="Paste a backup here, then select Restore backup."></textarea>
 <p class="mu" id="bkm" role="status" style="margin:0 0 8px"></p>
@@ -134,7 +138,8 @@ const f=g=>g>=1000?(g/1000).toFixed(2)+' kg':g>=10?g.toFixed(0)+' g':g.toFixed(1
 $('chips').innerHTML=G.map(g=>`<button class="chip" type="button" data-g="${g[0]}" aria-pressed="false">${g[1]}</button>`).join('')+'<a class="chip" id="gl" data-x target="_blank" rel="noopener">Coral Guide</a>';
 $('pre').innerHTML='<option value="-1">Custom size</option>'+TK.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
 $('rows').innerHTML=P.map(p=>`<tr><td>${p.n}</td><td>${p.k==='sal'?'<span class="sr"><input type="number" step="0.1" id="i_sal" aria-label="Salinity"><select id="su" aria-label="Salinity unit"><option value="ppt">ppt</option><option value="sg">SG</option></select></span>':`<span class="sr"><input type="number" step="${p.s}" id="i_${p.k}" aria-label="${p.n}">${p.u?'<span class="mu">'+p.u+'</span>':''}</span>`}</td><td id="ri_${p.k}"></td><td id="rt_${p.k}"></td><td><span class="badge" id="b_${p.k}"></span></td></tr>`).join('');
-$('dt').value=new Date().toISOString().slice(0,10);
+const localDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('dt').value=localDay();
 
 function showDims(){['L','W','H'].forEach((id,i)=>$(id).value=D[i])}
 function syncPre(){let t=-1;TK.forEach((x,n)=>{if(x[1]==D[0]&&x[2]==D[1]&&x[3]==D[2])t=n});$('pre').value=t}
@@ -174,9 +179,10 @@ function update(){
  $('tsum').textContent=V.toFixed(0)+' L, '+G.find(g=>g[0]===GP)[1];
  P.forEach(p=>{const e=$('i_'+p.k).value;val[p.k]=e===''?null:parseFloat(e)});
  if(val.sal!=null)val.sal=toP(val.sal);
- P.forEach(p=>{const x=val[p.k],r=R[GP][p.k],b=$('b_'+p.k),inp=$('i_'+p.k);
+ P.forEach(p=>{let x=val[p.k],r=R[GP][p.k];const b=$('b_'+p.k),inp=$('i_'+p.k);
+  if(p.k==='sal'&&SU==='sg'){const sn=q=>s2p(+(1+q*K).toFixed(3));if(x!=null&&!isNaN(x))x=sn(x);r=[sn(r[0]),sn(r[1]),sn(r[2]),sn(r[3])]}
   if(x==null||isNaN(x)){b.textContent='';b.className='badge';inp.classList.remove('xt');return}
-  const q=v=>p.k==='sal'?+sf(v):v,xv=q(x),s=xv<q(r[0])?'low':xv>q(r[1])?'high':'ok',ex=s!=='ok'&&(xv<q(r[2])||xv>q(r[3]));
+  const s=x<r[0]?'low':x>r[1]?'high':'ok',ex=s!=='ok'&&(x<r[2]||x>r[3]);
   inp.classList.toggle('xt',ex);
   b.textContent=s==='ok'?'In range':(ex?'Very ':'')+(s==='low'?'low':'high');
   b.className='badge '+(s==='ok'?'ok':ex?'ext':s);
@@ -191,8 +197,57 @@ function update(){
   if(mt.length)h+='<h3 style="margin-top:16px">How often to dose</h3>'+mt.map(m=>`<div class="rec"><p>${m}</p></div>`).join('');
   else if(['alk','ca','mg'].some(k=>val[k]!=null))h+='<p class="mu">Save this reading, then test again in 3 to 7 days. Once there are two entries, I’ll estimate your daily consumption and a maintenance dose.</p>';
   h+='<p class="mu" style="margin-top:10px">Suggested testing: temperature daily; salinity, alkalinity, calcium and nitrate weekly; magnesium and phosphate every two weeks; ammonia and nitrite after any livestock loss or new additions.</p>'}
- $('out').innerHTML=h;saveTank()}
+ $('out').innerHTML=h;saveTank();drawGraphs()}
 
+// ---- Trends graphs and Simple/Full panels ----
+let GR=90;
+const GRS=[[30,'1 month'],[90,'3 months'],[365,'1 year'],[0,'All']];
+const GK=['sal','temp','ph','alk','ca','mg','no3','po4'];
+const PANELS={graphs:['Trends graphs',()=>$('gp')],tools:['Backup and CSV tools',()=>$('bkwrap')]};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+let VW={};
+try{VW=JSON.parse(localStorage.getItem('reef-view')||'null')||{}}catch(e){VW={}}
+if(typeof VW!=='object'||VW===null)VW={};
+Object.keys(PANELS).forEach(k=>{if(typeof VW[k]!=='boolean')VW[k]=LOG.length>0});
+function gchart(p,rows){
+  const cv=x=>p.k==='sal'&&SU==='sg'?1+x*K:x,r=R[GP][p.k],W=300,H=120,ml=40,mr=8,mt=8,mb=20;
+  const dec=p.k==='sal'?(SU==='sg'?3:1):(p.k==='ph'||p.k==='po4')?2:(p.k==='ca'||p.k==='mg')?0:1;
+  const f=v=>v.toFixed(dec);
+  const u=p.k==='sal'?(SU==='sg'?' SG':' ppt'):(p.u?' '+p.u:'');
+  const head='<b>'+p.n+u+'</b>';
+  const pts=rows.filter(e=>e.v[p.k]!=null&&!isNaN(e.v[p.k])).map(e=>({t:pd(e.d),y:cv(e.v[p.k]),d:e.d})).sort((a,b)=>a.t-b.t);
+  if(!pts.length)return '<div class="gb">'+head+'<p class="mu">No readings in this period.</p></div>';
+  const t0=pts[0].t,t1=pts[pts.length-1].t,bl=cv(r[0]),bh=cv(r[1]);
+  let lo=Math.min(bl,...pts.map(q=>q.y)),hi=Math.max(bh,...pts.map(q=>q.y));
+  const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;
+  const X=t=>ml+(W-ml-mr)*(t1===t0?.5:(t-t0)/(t1-t0)),Y=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo));
+  const dots=pts.map(q=>'<circle cx="'+X(q.t).toFixed(1)+'" cy="'+Y(q.y).toFixed(1)+'" r="3.2" fill="var(--ac)"><title>'+q.d+': '+f(q.y)+u+'</title></circle>').join('');
+  return '<div class="gb">'+head+'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+p.n+' over time">'
+    +'<rect x="'+ml+'" y="'+Y(bh).toFixed(1)+'" width="'+(W-ml-mr)+'" height="'+Math.max(0,Y(bl)-Y(bh)).toFixed(1)+'" fill="var(--ok)" opacity=".18"/>'
+    +'<rect x="'+ml+'" y="'+mt+'" width="'+(W-ml-mr)+'" height="'+(H-mt-mb)+'" fill="none" stroke="currentColor" opacity=".3"/>'
+    +'<text x="'+(ml-4)+'" y="'+(Y(bh)+3).toFixed(1)+'" font-size="10" text-anchor="end" fill="currentColor">'+f(bh)+'</text>'
+    +'<text x="'+(ml-4)+'" y="'+(Y(bl)+3).toFixed(1)+'" font-size="10" text-anchor="end" fill="currentColor">'+f(bl)+'</text>'
+    +dots
+    +'<text x="'+ml+'" y="'+(H-5)+'" font-size="10" fill="currentColor">'+pts[0].d+'</text>'
+    +'<text x="'+(W-mr)+'" y="'+(H-5)+'" font-size="10" text-anchor="end" fill="currentColor">'+pts[pts.length-1].d+'</text>'
+    +'</svg><p class="mu">Green band: ideal '+f(bl)+'–'+f(bh)+'. '+pts.length+(pts.length===1?' reading':' readings')+'.</p></div>';
+}
+function drawGraphs(){
+  const g=$('gc'),rb=$('gr');if(!g||!rb)return;
+  rb.innerHTML=GRS.map(x=>'<button class="chip" type="button" data-r="'+x[0]+'" aria-pressed="'+(x[0]===GR)+'">'+x[1]+'</button>').join('');
+  const cut=GR?localDay(new Date(Date.now()-GR*864e5)):'0000-00-00';
+  const rows=LOG.filter(e=>e&&e.v&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&e.d>=cut);
+  g.innerHTML=GK.map(k=>gchart(P.find(p=>p.k===k),rows)).join('');
+}
+function applyView(){Object.keys(PANELS).forEach(k=>{const el=PANELS[k][1]();if(el)el.hidden=!VW[k]})}
+function buildView(){$('pn').innerHTML='<button class="chip" type="button" data-p="simple">Simple</button><button class="chip" type="button" data-p="full">Full</button>'+Object.keys(PANELS).map(k=>'<label class="chip" style="cursor:pointer"><input type="checkbox" data-k="'+k+'"'+(VW[k]?' checked':'')+' style="width:auto;margin:0 6px 0 0">'+PANELS[k][0]+'</label>').join('')}
+$('pn').onclick=e=>{const t=e.target,d=t.dataset||{};
+  if(d.p){Object.keys(PANELS).forEach(k=>VW[k]=d.p==='full')}
+  else if(d.k){VW[d.k]=t.checked}else return;
+  try{localStorage.setItem('reef-view',JSON.stringify(VW))}catch(x){}
+  buildView();applyView();drawGraphs()};
+$('gr').onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r==null)return;GR=+r;drawGraphs()};
+buildView();applyView();
 function renderLog(){
  if(!LOG.length){$('log').innerHTML='<p class="mu">No saved readings yet. Fill in your results and select Save to log.</p>';return}
  const ab={sal:'Sal',temp:'Temp',ph:'pH',alk:'Alk',ca:'Ca',mg:'Mg',no3:'NO₃',po4:'PO₄',nh3:'NH₃',no2:'NO₂'};
@@ -211,7 +266,7 @@ $('su').onchange=()=>{const e=$('i_sal'),old=SU,v=parseFloat(e.value);SU=$('su')
 $('chips').onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){GP=g;ranges();update()}};
 ['sump','lit','dt',...P.map(p=>'i_'+p.k)].forEach(id=>$(id).oninput=update);
 $('save').onclick=()=>{const v={};P.forEach(p=>{const e=$('i_'+p.k).value;if(e!=='')v[p.k]=p.k==='sal'?+toP(parseFloat(e)).toFixed(1):parseFloat(e)});
- if(!Object.keys(v).length)return;LOG=LOG.filter(e=>e.d!==$('dt').value);LOG.push({d:$('dt').value,v});persist();renderLog();update()};
+ if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});persist();renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
 $('log').onclick=e=>{const d=e.target.dataset.d;if(d){LOG=LOG.filter(x=>x.d!==d);persist();renderLog();update()}};
 function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=p.k==='sal'?sf(v):v});$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
 loadTank();
