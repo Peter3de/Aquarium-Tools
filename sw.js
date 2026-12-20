@@ -1,4 +1,4 @@
-const CACHE = 'reef-tools-v3';
+const CACHE = 'reef-tools-v4';
 const CORE = [
   './',
   './index.html',
@@ -12,12 +12,14 @@ const CORE = [
   './how-to-use.html',
   './manifest.json',
   './pwa-register.js',
+  './reef-calculation-engine.js',
+  './reef-calculation-tests.js',
   './fonts/Figtree.ttf',
   './fonts/BricolageGrotesque.ttf',
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
   './reef-theme.css',
 ];
 
