@@ -1,31 +1,64 @@
-/* Desktop-only styling. Phones and narrow windows are unchanged. */
-@media (min-width:900px){
-  body{
-    background:
-      radial-gradient(1100px 520px at 12% -12%, color-mix(in srgb,var(--ac) 16%,transparent), transparent 62%),
-      radial-gradient(900px 480px at 100% 0%, color-mix(in srgb,var(--tx) 8%,transparent), transparent 60%),
-      var(--bg);
-  }
-  header{
-    position:static;
-    background:linear-gradient(180deg,#7fcde0 0%,#bfe6f0 100%);
-    border-bottom:1px solid #5fb4ca;
-    box-shadow:0 4px 16px rgba(11,37,64,.18);
-  }
-  h1{font-size:32px;letter-spacing:-.02em}
-  main{padding:24px 24px 32px}
-  .card,.lt,.ph,.grid>*{box-shadow:0 6px 18px rgba(11,37,64,.10)}
-  .card:hover{box-shadow:0 10px 24px rgba(11,37,64,.16);transform:translateY(-1px);transition:box-shadow .2s,transform .2s}
-  .btn:hover{border-color:var(--ac)}
-  .btn.p{box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
-  .chip[aria-pressed=true]{box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 35%,transparent)}
-}
+/* Reef Tools shared desktop theme.
+   Phone layouts are left unchanged: everything below applies only at 769px and wider. */
 
-/* Dark mode header on wide screens */
-@media (min-width:900px) and (prefers-color-scheme:dark){
-  header{
-    background:linear-gradient(180deg,#183a66 0%,#08162b 100%);
-    border-bottom:1px solid #1d3a63;
-    box-shadow:0 4px 18px rgba(0,0,0,.45);
+@media (min-width: 769px) {
+
+  body {
+    background: linear-gradient(160deg, #e8f4fb 0%, #d4ebf7 100%);
+    color: #0d2b45;
+  }
+
+  /* Page header: stronger blue gradient, not fixed to the top of the screen */
+  header {
+    position: static;
+    background: linear-gradient(135deg, #04284f 0%, #0a5aa6 55%, #1a8fd1 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(4, 40, 79, 0.35);
+  }
+
+  header h1,
+  header h2,
+  header a {
+    color: #ffffff;
+  }
+
+  /* Navigation strip: gradient on every page, including pages without a header */
+  .rnav {
+    position: static;
+    background: linear-gradient(135deg, #04284f 0%, #0a5aa6 55%, #1a8fd1 100%);
+    box-shadow: 0 3px 10px rgba(4, 40, 79, 0.3);
+  }
+
+  .rnav a {
+    color: #ffffff;
+  }
+
+  /* Pages without a <header> still get the navigation gradient, as a visual top bar */
+  body:not(:has(header)) .rnav {
+    border-radius: 0 0 12px 12px;
+  }
+
+  /* Cards and panels: a little more depth so they stand out from the background */
+  .card,
+  .panel,
+  section {
+    background: #ffffff;
+    border: 1px solid #b9dcef;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(10, 90, 166, 0.12);
+  }
+
+  /* Buttons: stronger blue for primary actions */
+  button,
+  .btn {
+    background: linear-gradient(135deg, #0a5aa6 0%, #1a8fd1 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+  }
+
+  button:hover,
+  .btn:hover {
+    filter: brightness(1.08);
   }
 }
