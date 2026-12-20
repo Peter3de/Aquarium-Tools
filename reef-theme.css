@@ -27,4 +27,8 @@
     border-bottom:1px solid #1d3a63;
     box-shadow:0 4px 18px rgba(0,0,0,.45);
   }
+/* Let the header scroll away on wide screens */
+@media (min-width:900px){
+  header{position:static}
+}
 }
