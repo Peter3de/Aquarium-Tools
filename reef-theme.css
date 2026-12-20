@@ -2,8 +2,7 @@
 
 @media (min-width: 769px) {
 
-  /* Navigation bar: applies on every page, including Home and How to use (which have no <header>).
-     "html body" raises specificity so it overrides the inline nav style on each page. */
+  /* Navigation strip: gradient on every page */
   html body .rnav {
     position: static !important;
     background: linear-gradient(90deg, #03214a 0%, #0a4f94 50%, #1a8fd1 100%) !important;
@@ -28,17 +27,11 @@
     color: #ffffff !important;
   }
 
-  /* Page header (Coral Guide, Planner, Tracker, Chemistry, Fish and Invert Guides): same gradient, not fixed */
+  /* Page headers: plain background on every page, no gradient */
   html body header {
     position: static !important;
-    background: linear-gradient(90deg, #03214a 0%, #0a4f94 50%, #1a8fd1 100%) !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(3, 33, 74, 0.35);
-  }
-
-  html body header h1,
-  html body header h2,
-  html body header a {
-    color: #ffffff !important;
+    background: var(--bg) !important;
+    color: var(--tx) !important;
+    box-shadow: none !important;
   }
 }
