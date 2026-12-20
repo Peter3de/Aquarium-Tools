@@ -1,8 +1,41 @@
-const CACHE = 'reef-tools-v1';
-const CORE = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'reef-tools-v2';
+const CORE = [
+  './',
+  './index.html',
+  './reef-water-tracker.html',
+  './reef-water-chemistry.html',
+  './reef-coral-guide.html',
+  './reef-coral-planner.html',
+  './reef-fish-guide.html',
+  './reef-invert-guide.html',
+  './reef-data-transfer.html',
+  './how-to-use.html',
+  './manifest.json',
+  './pwa-register.js',
+  './fonts/Figtree.ttf',
+  './fonts/BricolageGrotesque.ttf',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-512-maskable.png',
+  './apple-touch-icon.png'
+];
+
+async function precache() {
+  const cache = await caches.open(CACHE);
+  await Promise.all(CORE.map(async (url) => {
+    try {
+      const res = await fetch(url, { cache: 'reload' });
+      if (res.ok) await cache.put(url, res);
+    } catch (e) {
+      // A missing or unreachable file should not stop the others from caching.
+    }
+  }));
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(precache().then(() => self.skipWaiting()));
 });
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -10,6 +43,7 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim())
   );
 });
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -24,6 +58,8 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((r) => r || caches.match('./')))
+      .catch(() =>
+        caches.match(req).then((r) => r || caches.match('./index.html') || caches.match('./'))
+      )
   );
 });
