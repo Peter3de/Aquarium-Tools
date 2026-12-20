@@ -7,9 +7,9 @@
       var(--bg);
   }
   header{
-    background:linear-gradient(180deg,#cdeef5 0%,#eaf6f8 100%);
-    border-bottom:1px solid #9ccbd8;
-    box-shadow:0 4px 16px rgba(11,37,64,.14);
+    background:linear-gradient(180deg,#7fcde0 0%,#bfe6f0 100%);
+    border-bottom:1px solid #5fb4ca;
+    box-shadow:0 4px 16px rgba(11,37,64,.18);
   }
   h1{font-size:32px;letter-spacing:-.02em}
   main{padding:24px 24px 32px}
