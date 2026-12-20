@@ -7,14 +7,24 @@
       var(--bg);
   }
   header{
-    background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,var(--bg)),var(--bg));
-    box-shadow:0 2px 14px rgba(11,37,64,.10);
+    background:linear-gradient(180deg,#cdeef5 0%,#eaf6f8 100%);
+    border-bottom:1px solid #9ccbd8;
+    box-shadow:0 4px 16px rgba(11,37,64,.14);
   }
   h1{font-size:32px;letter-spacing:-.02em}
   main{padding:24px 24px 32px}
   .card,.lt,.ph,.grid>*{box-shadow:0 6px 18px rgba(11,37,64,.10)}
   .card:hover{box-shadow:0 10px 24px rgba(11,37,64,.16);transform:translateY(-1px);transition:box-shadow .2s,transform .2s}
-  .btn.p{box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
   .btn:hover{border-color:var(--ac)}
+  .btn.p{box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
   .chip[aria-pressed=true]{box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 35%,transparent)}
+}
+
+/* Dark mode header on wide screens */
+@media (min-width:900px) and (prefers-color-scheme:dark){
+  header{
+    background:linear-gradient(180deg,#183a66 0%,#08162b 100%);
+    border-bottom:1px solid #1d3a63;
+    box-shadow:0 4px 18px rgba(0,0,0,.45);
+  }
 }
