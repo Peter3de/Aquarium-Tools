@@ -20,7 +20,7 @@
   const max=maxChanges||10,steps=[];let value=current;
   if(![current,target,newWater,maxDaily,tolerance].every(Number.isFinite)||maxDaily<=0||tolerance<0)throw new Error('Invalid water-change inputs.');
   if(current<=target+tolerance)return Object.assign(steps,{reached:true,finalValue:current});
-  if(newWater>=target-tolerance||newWater>=current)return Object.assign(steps,{reached:false,finalValue:current,reason:'replacement-water-cannot-reach-target'});
+  if(newWater>target+tolerance||newWater>=current)return Object.assign(steps,{reached:false,finalValue:current,reason:'replacement-water-cannot-reach-target'});
   while(value-target>tolerance&&steps.length<max){const gradient=value-newWater,fraction=Math.min(.25,maxDaily/gradient,(value-target)/gradient);if(!(fraction>0))break;steps.push(fraction);value-=gradient*fraction}
   return Object.assign(steps,{reached:value-target<=tolerance,finalValue:value,reason:value-target>tolerance?'maximum-changes-reached':null});
  }
