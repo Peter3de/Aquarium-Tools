@@ -1,75 +1,111 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Download all your Reef Tools data in one file, or import it into this browser."><title>Move my Reef Tools data</title><style>:root{--bg:#eaf6f8;--sf:#fff;--tx:#0b2540;--mu:#51708f;--ac:#d6226f;--ln:#c4dce3;--ok:#17703f;--bad:#a8281b;--badbg:#fbe3df;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#08162b;--sf:#0f2444;--tx:#e6f1ff;--mu:#8fa8c7;--ac:#ff6fae;--ln:#1d3a63;--ok:#6fd89b;--bad:#ff8f80;--badbg:#401c18;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.5 system-ui,sans-serif}
-main{max-width:820px;margin:0 auto;padding:16px}h1{font:800 26px/1.15 system-ui,sans-serif;margin:8px 0 10px}h1 span{color:var(--ac)}h2{font:700 18px/1.25 system-ui,sans-serif;margin:0 0 8px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.btn{display:inline-block;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:600 15px system-ui,sans-serif;cursor:pointer;margin:4px 8px 4px 0}
-.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.mu{color:var(--mu);font-size:14px}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{background:var(--badbg);border:1px solid var(--bad);border-radius:12px;padding:8px 12px}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--mu)}
-ul{margin:6px 0;padding-left:20px}a{color:var(--ac)}</style></head><body><main><p><a href="index.html">&larr; Back to Reef Tools</a></p><h1>Move my <span>Reef Tools</span> data</h1><p>This page puts everything the Reef Tools pages have saved in this browser into one file: water readings and tank settings, Water Chemistry settings, Coral Guide selections and photos, your Coral Planner layout and tank photo, and owned fish and inverts with their photos. The file is made on this device. Nothing is uploaded.</p><p class="warn" id="filew" hidden>You opened this page from a file on your computer, so it can only see data saved for that file. Open it from the website address you normally use instead.</p><section class="card"><h2>1. Download all my data</h2><div id="sum"><p class="mu">Checking this browser…</p></div><p class="mu" id="oth"></p><button class="btn p" id="ex" type="button">Download all my data</button><p id="exm" role="status"></p><p class="mu">Each browser and device keeps its own data. If you use Reef Tools on more than one, for example a phone and a computer, download from each.</p></section><section class="card"><h2>2. Import a data file</h2><p>Use this to load your file into this browser, for example after Reef Tools moves to a new address. It replaces the Reef Tools data in this browser.</p><button class="btn" id="im" type="button">Choose a data file</button><input type="file" id="imf" accept=".json,application/json" hidden><div id="imp"></div><button class="btn p" id="go" type="button" hidden>Replace the data in this browser</button><p id="imm" role="status"></p></section></main><script>(function(){
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Move my Reef Tools data</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{--bg:#eaf6f8;--sf:#fff;--tx:#0b2540;--mu:#51708f;--ac:#d6226f;--ln:#c4dce3;--onac:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#08162b;--sf:#0f2444;--tx:#e6f1ff;--mu:#8fa8c7;--ac:#ff6fae;--ln:#1d3a63;--onac:#08162b;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 40px}
+h1{font:800 28px/1.15 "Bricolage Grotesque",Figtree,sans-serif;margin:8px 0 12px}
+h2{font:800 20px/1.2 "Bricolage Grotesque",Figtree,sans-serif;margin:26px 0 8px}
+a{color:var(--ac);font-weight:600}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.mu{color:var(--mu);font-size:14px}
+.btn{display:inline-block;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:600 15px Figtree,sans-serif;cursor:pointer;margin:6px 6px 0 0}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#msg{margin-top:10px;font-weight:600}
+</style></head><body><main>
+<p><a href="index.html">← Back to Reef Tools</a></p>
+<h1>Move my Reef Tools data</h1>
+<p>This page puts everything the Reef Tools pages have saved in this browser into one file: water readings and tank settings, Water Chemistry settings, Coral Guide selections and photos, your Coral Planner layout and tank photo, and owned fish and inverts with their photos. The file is made on this device. Nothing is uploaded.</p>
+
+<h2>1. Download all my data</h2>
+<div class="card">
+<button class="btn p" id="dl" type="button">Download all my data</button>
+<p class="mu" id="sum">Checking this browser…</p>
+<p class="mu">Each browser and device keeps its own data. If you use Reef Tools on more than one, for example a phone and a computer, download from each.</p>
+</div>
+
+<h2>2. Import a data file</h2>
+<div class="card">
+<p>Use this to load a file into this browser, for example after Reef Tools moves to a new address.</p>
+<p><b>A full file replaces all Reef Tools data in this browser.</b> Before it changes anything, the page downloads a safety copy of your current data. Close other Reef Tools tabs first, because open pages save when they close and can overwrite the import. Reload the Reef Tools pages afterwards.</p>
+<p class="mu">Older backups from the Water Tracker, Coral Guide, Fish Guide and Invert Guide can also be imported. These only add to or update that tool's data. Coral Planner backups are restored on the Coral Planner page with its own Restore backup button.</p>
+<button class="btn" id="imp" type="button">Choose a file to import</button>
+<input type="file" id="file" accept=".json,.html,application/json,text/html" hidden>
+</div>
+<p id="msg" role="status"></p>
+</main>
+<script>
+(function(){
 var $=function(i){return document.getElementById(i)};
-var LS=[['reef-log','Water Tracker: saved readings'],['reef-tank','Water Tracker: tank settings'],['rc-prod','Water Chemistry: chosen products'],['rc-vol','Water Chemistry: system litres'],['reefdata','Coral Guide: all selections'],['fav','Coral Guide: saved corals'],['own','Coral Guide: owned corals'],['vr','Coral Guide: varieties'],['lt','Coral Guide: lighting and tank size'],['cph','Coral Guide: photos'],['reef-plan','Coral Planner: layout and settings'],['fish-own','Fish Guide: owned fish'],['inv-own','Invert Guide: owned inverts']];
-var DBS=[{n:'coralprefs',s:'s',kp:null,label:'Coral Guide: second copy of selections'},{n:'reef-planner',s:'b',kp:null,label:'Coral Planner: tank photo'},{n:'reef-fish',s:'p',kp:'id',label:'Fish Guide: photos'},{n:'reef-inverts',s:'p',kp:'id',label:'Invert Guide: photos'}];
-var CORALS=["Green star polyps", "Zoanthids", "Mushroom coral", "Toadstool leather", "Kenya tree", "Xenia", "Hammer coral", "Torch coral", "Frogspawn", "Acan lord", "Duncan coral", "Bubble coral", "Candy cane", "Blastomussa", "Lobophyllia", "Acropora (table/tenuis)", "Montipora capricornis", "Pink stylophora", "Birdsnest", "Montipora digitata", "Goniopora (flowerpot)", "Sinularia (finger leather)", "Clove polyp", "Colt coral", "Ricordea", "Broccoli coral (Nephthea)", "Gorgonian (photosynthetic)", "Devil’s hand leather", "Elegance coral", "Plate coral (Fungia)", "Open brain coral", "Favia / Favites (moon coral)", "Scolymia", "Galaxea (starburst)", "Alveopora (daisy coral)", "Chalice coral", "Yellow scroll (Turbinaria)", "Acropora (millepora)", "Pocillopora (cauliflower coral)", "Montipora (encrusting / plating)", "Porites (finger / branching)", "Palythoa (button polyps)"],LIGHTS=["Kessil A80 Tuna Blue (nano)", "Kessil A160WE Tuna Sun", "AquaIllumination Prime 16 HD", "AquaIllumination Hydra 32", "EcoTech Radion XR15 G6", "Red Sea ReefLED 90", "Orphek Atlantik V4", "Fluval Marine 3.0", "VIPARSPECTRA 165W (budget)", "NICREW / hygger (budget, 30–65W)", "Custom: I have a PAR meter"],KNOWN={reeftest:1},PEND=null;LS.forEach(function(x){KNOWN[x[0]]=1});
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function size(n){return n<1024?n+' bytes':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB'}
-function today(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
-function isHandle(v){if(!v||typeof v!=='object')return false;if(typeof FileSystemHandle!=='undefined'&&v instanceof FileSystemHandle)return true;return typeof v.kind==='string'&&typeof v.getFile==='function'}
-function openExisting(n){return new Promise(function(res){var fresh=false,q;try{q=indexedDB.open(n)}catch(e){return res(null)}
- q.onupgradeneeded=function(){fresh=true;try{q.transaction.abort()}catch(e){}};
- q.onsuccess=function(){if(fresh){q.result.close();res(null)}else res(q.result)};
- q.onerror=function(e){if(e&&e.preventDefault)e.preventDefault();res(null)};q.onblocked=function(){res(null)}})}
-function readStore(db,s){return new Promise(function(res){try{if(!db.objectStoreNames.contains(s))return res([]);var out=[],c=db.transaction(s).objectStore(s).openCursor();
- c.onsuccess=function(){var cur=c.result;if(cur){if(!isHandle(cur.value))out.push({k:cur.key,v:cur.value});cur.continue()}else res(out)};c.onerror=function(){res(out)}}catch(e){res([])}})}
-function collect(){var out={format:'reef-tools-export',version:1,exported:new Date().toISOString(),from:location.href.split('#')[0].split('?')[0],localStorage:{},indexedDB:{},
- reference:{corals:CORALS,lights:LIGHTS,note:'The Coral Guide and Coral Planner store corals by their position in the corals list (0 is the first). The light setting i is a position in the lights list. Fish and inverts are stored by name.'}};
- LS.forEach(function(x){var v=lsGet(x[0]);if(v!==null)out.localStorage[x[0]]=v});
- var p=Promise.resolve();if(!window.indexedDB)return p.then(function(){return out});
- DBS.forEach(function(d){p=p.then(function(){return openExisting(d.n).then(function(db){if(!db)return;return readStore(db,d.s).then(function(rows){db.close();if(rows.length)out.indexedDB[d.n]={store:d.s,keyPath:d.kp,records:rows}})})})});
- return p.then(function(){return out})}
-function has(o){return Object.keys(o.localStorage).length+Object.keys(o.indexedDB).length>0}
-function parse(s){try{return JSON.parse(s)}catch(e){return null}}
-function cnt(o){if(!o||typeof o!=='object')return 0;return Object.keys(o).filter(function(k){return o[k]}).length}
-function detail(k,v){var o=parse(v);
- if(k==='reef-log')return Array.isArray(o)?o.length+' readings':'';
- if(k==='cph')return cnt(o)+' photos';
- if(k==='own'||k==='fav'||k==='fish-own'||k==='inv-own')return cnt(o)+' ticked';
- if(k==='vr')return cnt(o)+' corals with varieties';
- if(k==='reef-plan')return o&&Array.isArray(o.placed)?o.placed.length+' corals placed':'';
- return ''}
-function describe(o,box){box.innerHTML='';var ul=el('ul'),tot=0,n=0;
- LS.forEach(function(x){if(!Object.prototype.hasOwnProperty.call(o.localStorage,x[0]))return;var v=String(o.localStorage[x[0]]),d=detail(x[0],v);tot+=v.length;n++;ul.appendChild(el('li','',x[1]+(d?': '+d:'')+' ('+size(v.length)+')'))});
- DBS.forEach(function(d){var s=o.indexedDB[d.n];if(!s||!Array.isArray(s.records))return;var z=JSON.stringify(s.records).length;tot+=z;n++;var c=d.kp?': '+s.records.length+' photos':'';ul.appendChild(el('li','',d.label+c+' ('+size(z)+')'))});
- if(!n){box.appendChild(el('p','mu','No Reef Tools data was found in this browser.'));return 0}
- box.appendChild(ul);box.appendChild(el('p','mu','Total about '+size(tot)+'.'));return n}
-function save(name,o){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
-function others(){var n=0;try{for(var i=0;i<localStorage.length;i++)if(!KNOWN[localStorage.key(i)])n++}catch(e){}return n}
-function refresh(){collect().then(function(o){describe(o,$('sum'));var n=others();$('oth').textContent=n?'This web address also holds '+n+' other saved item'+(n>1?'s':'')+' that do not belong to Reef Tools. They are not included.':''})}
-if(location.protocol==='file:')$('filew').hidden=false;
-$('ex').onclick=function(){$('exm').textContent='Collecting your data…';collect().then(function(o){if(!has(o)){$('exm').textContent='There is nothing to export in this browser.';return}
- save('reef-tools-data-'+today()+'.json',o);$('exm').textContent='Downloaded reef-tools-data-'+today()+'.json. Keep it somewhere safe, such as cloud storage or email it to yourself.'}).catch(function(){$('exm').textContent='Something went wrong. Nothing was changed.'})};
-$('im').onclick=function(){$('imf').click()};
-$('imf').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var rd=new FileReader();rd.onload=function(){var o=parse(String(rd.result));PEND=null;$('go').hidden=true;
- if(!o||o.format!=='reef-tools-export'||o.version!==1||!o.localStorage||typeof o.localStorage!=='object'||!o.indexedDB||typeof o.indexedDB!=='object'){$('imp').innerHTML='';$('imm').textContent='That file is not a Reef Tools export.';return}
- $('imm').textContent='';var n=describe(o,$('imp'));$('imp').insertBefore(el('p','','Exported '+String(o.exported).slice(0,10)+' from '+String(o.from)+'. It contains:'),$('imp').firstChild);
- if(n){PEND=o;$('go').hidden=false}};rd.readAsText(f)};
-function openForWrite(d){return new Promise(function(res){var q;try{q=indexedDB.open(d.n)}catch(e){return res(null)}
- q.onupgradeneeded=function(){var db=q.result;if(!db.objectStoreNames.contains(d.s)){if(d.kp)db.createObjectStore(d.s,{keyPath:d.kp});else db.createObjectStore(d.s)}};
- q.onsuccess=function(){var db=q.result;if(!db.objectStoreNames.contains(d.s)){db.close();res(null)}else res(db)};q.onerror=function(){res(null)};q.onblocked=function(){res(null)}})}
-function writeStore(db,d,rows){return new Promise(function(res){try{var tx=db.transaction(d.s,'readwrite'),s=tx.objectStore(d.s);if(d.n!=='coralprefs')s.clear();
- rows.forEach(function(r){if(!r)return;if(d.kp){if(r.v&&typeof r.v==='object'&&r.v[d.kp]!=null)s.put(r.v)}else if(r.k!=null&&r.k!=='fh')s.put(r.v,r.k)});
- tx.oncomplete=function(){res(true)};tx.onerror=tx.onabort=function(){res(false)}}catch(e){res(false)}})}
-function writeAll(o){var errs=[],p=Promise.resolve();
- LS.forEach(function(x){if(!Object.prototype.hasOwnProperty.call(o.localStorage,x[0]))return;var v=o.localStorage[x[0]];if(typeof v!=='string'){errs.push(x[1]);return}try{localStorage.setItem(x[0],v)}catch(e){errs.push(x[1]+' (browser storage is full or blocked)')}});
- DBS.forEach(function(d){p=p.then(function(){var s=o.indexedDB[d.n];if(!s||!Array.isArray(s.records))return;if(!window.indexedDB){errs.push(d.label);return}
-  return openForWrite(d).then(function(db){if(!db){errs.push(d.label);return}return writeStore(db,d,s.records).then(function(ok){db.close();if(!ok)errs.push(d.label)})})})});
- return p.then(function(){return errs})}
-$('go').onclick=function(){if(!PEND)return;if(!confirm('This replaces the Reef Tools data in this browser with the data from the file. If this browser already has Reef Tools data, a safety copy downloads first. Continue?'))return;
- var o=PEND;$('imm').textContent='Importing…';
- collect().then(function(cur){if(has(cur))save('reef-tools-data-before-import-'+today()+'.json',cur);return writeAll(o)}).then(function(errs){PEND=null;$('go').hidden=true;refresh();
-  $('imm').textContent=errs.length?'Imported, except: '+errs.join('; ')+'.':'Imported. Open each tool to check your data. If a tool was already open in another tab, reload it.'}).catch(function(){$('imm').textContent='Something went wrong during the import.'})};
-refresh();
-})();</script></body></html>
+function MSG(t){$('msg').textContent=t}
+var LOCAL=['reef-log','reef-tank','rc-prod','rc-vol','fav','own','vr','lt','reefdata','cph','reef-plan','fish-own','inv-own'];
+var IDB=[{n:'coralprefs',s:'s',keys:['data']},{n:'reef-planner',s:'b',keys:['bg']},{n:'reef-fish',s:'p',keyed:true},{n:'reef-inverts',s:'p',keyed:true}];
+var SALT=['sal','temp','ph','alk','ca','mg','no3','po4','nh3','no2'];
+function ours(k){return LOCAL.indexOf(k)>=0||/^(reef-|rc-|fish-|inv-)/.test(k)}
+function stamp(){return new Date().toISOString().slice(0,10)}
+function req(r){return new Promise(function(res,rej){r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function txDone(t){return new Promise(function(res,rej){t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)};t.onabort=function(){rej(t.error)}})}
+function openDb(d){return new Promise(function(res,rej){var r=indexedDB.open(d.n,1);r.onupgradeneeded=function(){var db=r.result;if(!db.objectStoreNames.contains(d.s))db.createObjectStore(d.s,d.keyed?{keyPath:'id'}:undefined)};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function save(name,obj){var u=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1000)}
+function readLocal(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(ours(k))o[k]=localStorage.getItem(k)}return o}
+async function readIdb(){var o={};for(var d of IDB){var db=await openDb(d);try{if(d.keyed){o[d.n]={all:await req(db.transaction(d.s).objectStore(d.s).getAll())}}else{o[d.n]={};for(var k of d.keys){var v=await req(db.transaction(d.s).objectStore(d.s).get(k));if(v!==undefined)o[d.n][k]=v}}}finally{db.close()}}return o}
+async function makeExport(){return{app:'reef-tools-data',version:2,exported:new Date().toISOString(),local:readLocal(),idb:await readIdb()}}
+function count(x){var log=[],cph={};try{log=JSON.parse(x.local['reef-log']||'[]')}catch(e){}try{cph=JSON.parse(x.local.cph||'{}')}catch(e){}
+ var fish=(x.idb['reef-fish']||{}).all||[],inv=(x.idb['reef-inverts']||{}).all||[],bg=(x.idb['reef-planner']||{}).bg;
+ var pl=function(n,w){return n+' '+w+(n===1?'':'s')};
+ return [pl(log.length,'saved day'),pl(Object.keys(cph).length,'Coral Guide photo'),pl(fish.length,'fish photo'),pl(inv.length,'invert photo'),bg?'a Coral Planner tank photo':'no Coral Planner tank photo']}
+$('dl').onclick=async function(){try{var x=await makeExport();save('reef-tools-data-'+stamp()+'.json',x);MSG('Downloaded reef-tools-data-'+stamp()+'.json. Keep it somewhere safe.')}catch(e){MSG('Could not create the file: '+e.message)}};
+(async function(){try{var x=await makeExport();$('sum').textContent='This browser has: '+count(x).join(', ')+'.'}catch(e){$('sum').textContent='Could not check this browser’s data.'}})();
+function fromHtml(t){var doc=new DOMParser().parseFromString(t,'text/html'),e=doc.getElementById('emb');if(!e)return null;try{return JSON.parse(e.textContent)}catch(x){return null}}
+function mergeLog(list){var add=[];list.forEach(function(e){if(!e||typeof e.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.d)||!e.v||typeof e.v!=='object')return;var v={};SALT.forEach(function(k){var n=parseFloat(e.v[k]);if(isFinite(n))v[k]=n});if(Object.keys(v).length)add.push({d:e.d,v:v})});
+ if(!add.length){MSG('No readings were found in that file.');return}
+ var cur=[];try{cur=JSON.parse(localStorage.getItem('reef-log')||'[]')}catch(e){}
+ var ds={};add.forEach(function(e){ds[e.d]=1});
+ localStorage.setItem('reef-log',JSON.stringify(cur.filter(function(e){return !ds[e.d]}).concat(add)));
+ MSG('Imported '+add.length+' saved day(s) into the Water Tracker. Days with the same date were replaced.')}
+function mergeOwned(key,names,label){if(!Array.isArray(names)){MSG('No owned list was found in that file.');return}
+ var cur={};try{cur=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ var n=0;names.forEach(function(x){if(typeof x==='string'){cur[x]=1;n++}});
+ localStorage.setItem(key,JSON.stringify(cur));MSG('Imported '+n+' owned '+label+'. Reload the page to see them.')}
+function applyCoral(s){s.t=Date.now();localStorage.setItem('fav',JSON.stringify(s.fav||{}));localStorage.setItem('own',JSON.stringify(s.own||{}));localStorage.setItem('vr',JSON.stringify(s.vr||{}));if(s.L)localStorage.setItem('lt',JSON.stringify(s.L));localStorage.setItem('reefdata',JSON.stringify(s));MSG('Imported Coral Guide selections. This older file has no photos.')}
+async function importFull(o){
+ save('reef-tools-data-before-import-'+stamp()+'.json',await makeExport());
+ for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(ours(k))localStorage.removeItem(k)}
+ var skipped=0,L=o.local||{};
+ Object.keys(L).forEach(function(k){if(!ours(k)||typeof L[k]!=='string'){skipped++;return}try{localStorage.setItem(k,L[k])}catch(e){skipped++}});
+ var I=o.idb||{};
+ for(var d of IDB){var src=I[d.n];if(!src)continue;var db=await openDb(d);
+  try{var tx=db.transaction(d.s,'readwrite'),st=tx.objectStore(d.s);
+   if(d.keyed){st.clear();(src.all||[]).forEach(function(r){if(r&&r.id)st.put(r)})}
+   else{d.keys.forEach(function(q){if(src[q]!==undefined)st.put(src[q],q);else st.delete(q)})}
+   await txDone(tx)}
+  finally{db.close()}}
+ return skipped}
+async function handle(txt,name){
+ var o=/^\s*</.test(txt)?fromHtml(txt):null;
+ if(!o){try{o=JSON.parse(txt)}catch(e){}}
+ if(!o||typeof o!=='object'){MSG('That file is not a Reef Tools data file.');return}
+ try{
+  if(o.app==='reef-tools-data'){
+   if(!confirm('Replace all Reef Tools data in this browser with '+name+'? A safety copy of your current data will be downloaded first.'))return;
+   var sk=await importFull(o);
+   MSG('Imported '+name+'.'+(sk?' '+sk+' item(s) could not be saved, possibly because the browser is full.':'')+' Reload the Reef Tools pages to see your data.');
+  }
+  else if(Array.isArray(o)||o.app==='reef-water-tracker'||Array.isArray(o.log)) mergeLog(Array.isArray(o)?o:o.log);
+  else if(o.app==='reef-fish-guide') mergeOwned('fish-own',o.owned,'fish');
+  else if(o.app==='reef-invert-guide') mergeOwned('inv-own',o.owned,'inverts');
+  else if(o.app==='reef-coral-planner') MSG('This is a Coral Planner backup. Restore it on the Coral Planner page with its own Restore backup button.');
+  else if(o.fav!==undefined&&o.own!==undefined) applyCoral(o);
+  else MSG('That file was not recognised.');
+ }catch(e){MSG('Import failed: '+e.message+'. If a safety copy was downloaded, your data from before the attempt is in that file.')}
+}
+$('imp').onclick=function(){$('file').click()};
+$('file').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){handle(String(r.result),f.name)};r.readAsText(f)};
+})();
+</script></body></html>
