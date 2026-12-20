@@ -48,7 +48,8 @@ var LOCAL=['reef-log','reef-tank','rc-prod','rc-vol','fav','own','vr','lt','reef
 var IDB=[{n:'coralprefs',s:'s',keys:['data']},{n:'reef-planner',s:'b',keys:['bg']},{n:'reef-fish',s:'p',keyed:true},{n:'reef-inverts',s:'p',keyed:true}];
 var SALT=['sal','temp','ph','alk','ca','mg','no3','po4','nh3','no2'];
 function ours(k){return LOCAL.indexOf(k)>=0||/^(reef-|rc-|fish-|inv-)/.test(k)}
-function stamp(){return new Date().toISOString().slice(0,10)}
+function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function stamp(){return localDay()}
 function req(r){return new Promise(function(res,rej){r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
 function txDone(t){return new Promise(function(res,rej){t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)};t.onabort=function(){rej(t.error)}})}
 function openDb(d){return new Promise(function(res,rej){var r=indexedDB.open(d.n,1);r.onupgradeneeded=function(){var db=r.result;if(!db.objectStoreNames.contains(d.s))db.createObjectStore(d.s,d.keyed?{keyPath:'id'}:undefined)};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
