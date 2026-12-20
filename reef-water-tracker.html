@@ -86,17 +86,18 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <main>
 <div class="pn" id="pn" role="group" aria-label="Panels to show"></div>
 <details class="lt" id="tk" open><summary>My tank: <span id="tsum"></span></summary><div class="lb">
+<label>Units<select id="un"><option value="metric">Metric: °C, cm, litres, grams</option><option value="us">US: °F, inches, US gallons, ounces</option></select></label>
 <label>Tank size<select id="pre"></select></label>
-<div class="dm"><label>Length (cm)<input id="L" type="number" min="20" max="300"></label><label>Width (cm)<input id="W" type="number" min="20" max="200"></label><label>Depth (cm)<input id="H" type="number" min="20" max="120"></label></div>
-<div class="two"><label>Sump or extra water (litres)<input id="sump" type="number" min="0" value="0"></label><label>Or enter total litres (optional)<input id="lit" type="number" min="1" placeholder="Overrides the size above"></label></div>
+<div class="dm"><label>Length (<span id="uL">cm</span>)<input id="L" type="number" step="any"></label><label>Width (<span id="uW">cm</span>)<input id="W" type="number" step="any"></label><label>Depth (<span id="uH">cm</span>)<input id="H" type="number" step="any"></label></div>
+<div class="two"><label>Sump or extra water (<span id="uS">litres</span>)<input id="sump" type="number" min="0" step="any" value="0"></label><label>Or enter total volume in <span id="uT">litres</span> (optional)<input id="lit" type="number" min="0" step="any" placeholder="Overrides the size above"></label></div>
 <p class="vol" id="vol"></p>
-<p>Working volume is an estimate. It uses a flat 10% allowance for rock and sand and does not account for the water actually displaced by your rock, substrate and equipment. If you know your real system volume, enter it as total litres. Your tank settings are saved on this device. Choose the coral group above to match your tank. Ranges come from the Reef Coral Guide.</p></div></details>
+<p>Working volume is an estimate. It uses a flat 10% allowance for rock and sand and does not account for the water actually displaced by your rock, substrate and equipment. If you know your real system volume, enter it as total volume. Your tank settings are saved on this device. Choose the coral group above to match your tank. Ranges come from the Reef Coral Guide. Units only change what you see and type in; readings, backups and CSV exports are always stored in metric.</p></div></details>
 
 <div class="ph"><h3>Tank parameters</h3>
 <label class="mu" style="display:flex;gap:10px;align-items:center;margin:0 0 8px">Test date<input id="dt" type="date" style="width:auto"></label>
 <p class="mu" id="ln" style="margin:0 0 8px"></p>
 <div class="w"><table><tr><th>Parameter</th><th>Your reading</th><th>Ideal</th><th>Tolerated</th><th>Status</th></tr><tbody id="rows"></tbody></table></div>
-<p><span id="gn"></span>Ideal is where to aim. Tolerated is what the coral can survive for short periods, so a reading outside it is flagged as very low or very high. Stability matters more than hitting exact numbers: avoid swings in alkalinity of more than 1 dKH per day, and in temperature of more than 1 °C per day.</p>
+<p><span id="gn"></span>Ideal is where to aim. Tolerated is what the coral can survive for short periods, so a reading outside it is flagged as very low or very high. Stability matters more than hitting exact numbers: avoid swings in alkalinity of more than 1 dKH per day, and in temperature of more than <span id="dr">1 °C</span> per day.</p>
 <div class="row"><button class="btn p" id="save" type="button">Save to log</button></div></div>
 
 <div class="ph"><h3>What to do, in order of priority</h3><div id="out"></div></div>
@@ -129,25 +130,38 @@ const G=[['mixed','Mixed reef'],['soft','Soft corals'],['lps','LPS'],['sps','SPS
 const TK=[["30 × 30 × 30 cm nano cube",30,30,30],["45 × 45 × 45 cm cube",45,45,45],["60 × 45 × 45 cm",60,45,45],["90 × 45 × 45 cm",90,45,45],["120 × 50 × 50 cm",120,50,50],["4 × 2 × 2 ft (122 × 61 × 61 cm)",122,61,61],["5 × 2 × 2 ft (152 × 61 × 61 cm)",152,61,61],["6 × 2 × 2 ft (183 × 61 × 61 cm)",183,61,61],["6 × 3 × 2.5 ft (183 × 91 × 76 cm)",183,91,76],["8 × 3 × 2.5 ft (244 × 91 × 76 cm)",244,91,76]];
 const F={alk:.030,ca:.00367,mg:.00836},M={alk:1,ca:20,mg:50};
 const CH={alk:'sodium bicarbonate (food or lab grade)',ca:'calcium chloride dihydrate (food or lab grade)',mg:'magnesium chloride hexahydrate (food or lab grade)'};
+// ---- Units: stored values are always metric; these helpers convert only for display and typed input ----
+const GAL=3.785411784,INCH=2.54,OZ=28.3495,LB=453.592;
+let UNIT='metric';
+const isUS=()=>UNIT==='us';
+const inL=x=>isUS()?x*GAL:x, outL=x=>isUS()?x/GAL:x;
+const inCm=x=>isUS()?x*INCH:x, outCm=x=>isUS()?x/INCH:x;
+const inC=x=>isUS()?(x-32)*5/9:x;
+const tnum=c=>String(+(isUS()?c*9/5+32:c).toFixed(1));
+const TD=()=>isUS()?'1.8 °F':'1 °C';
+const vs=L=>{if(isUS()){const g=L/GAL;return (g>=10?Math.round(g):g.toFixed(1))+' US gal'}return (L>=10?Math.round(L):L.toFixed(1))+' L'};
 let D=[122,61,61],LOG=[],SU='ppt',GP='sps';
 try{LOG=JSON.parse(localStorage.getItem('reef-log')||'[]')}catch(e){LOG=[]}
 const sf=v=>SU==='sg'?(1+v*K).toFixed(3):String(+v.toFixed(1));
 const toP=v=>SU==='sg'?s2p(v):v;
 const sd=d=>SU==='sg'?(d*K).toFixed(3)+' SG':d.toFixed(1)+' ppt';
-const un=p=>p.k==='sal'?(SU==='sg'?'SG':'ppt'):p.u;
-const rg=(p,a,b)=>p.k==='sal'?sf(a)+'–'+sf(b)+' '+un(p):a+'–'+b+(p.u?' '+p.u:'');
-const f=g=>g>=1000?(g/1000).toFixed(2)+' kg':g>=10?g.toFixed(0)+' g':g.toFixed(1)+' g';
+const un=p=>p.k==='sal'?(SU==='sg'?'SG':'ppt'):p.k==='temp'?(isUS()?'°F':'°C'):p.u;
+const rg=(p,a,b)=>p.k==='sal'?sf(a)+'–'+sf(b)+' '+un(p):p.k==='temp'?tnum(a)+'–'+tnum(b)+' '+un(p):a+'–'+b+(un(p)?' '+un(p):'');
+const ev=(k,v)=>k==='sal'?sf(v):k==='temp'?tnum(v):v;
+const f=g=>{if(isUS()){const oz=g/OZ;if(oz>=16)return (g/LB).toFixed(2)+' lb';return (oz>=1?oz.toFixed(1):oz.toFixed(2))+' oz'}return g>=1000?(g/1000).toFixed(2)+' kg':g>=10?g.toFixed(0)+' g':g.toFixed(1)+' g'};
 
 $('chips').innerHTML=G.map(g=>`<button class="chip" type="button" data-g="${g[0]}" aria-pressed="false">${g[1]}</button>`).join('')+'<a class="chip" id="gl" data-x target="_blank" rel="noopener">Coral Guide</a>';
 $('pre').innerHTML='<option value="-1">Custom size</option>'+TK.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
-$('rows').innerHTML=P.map(p=>`<tr><td>${p.n}</td><td>${p.k==='sal'?'<span class="sr"><input type="number" step="0.1" id="i_sal" aria-label="Salinity"><select id="su" aria-label="Salinity unit"><option value="ppt">ppt</option><option value="sg">SG</option></select></span>':`<span class="sr"><input type="number" step="${p.s}" id="i_${p.k}" aria-label="${p.n}">${p.u?'<span class="mu">'+p.u+'</span>':''}</span>`}</td><td id="ri_${p.k}"></td><td id="rt_${p.k}"></td><td><span class="badge" id="b_${p.k}"></span></td></tr>`).join('');
+$('rows').innerHTML=P.map(p=>`<tr><td>${p.n}</td><td>${p.k==='sal'?'<span class="sr"><input type="number" step="0.1" id="i_sal" aria-label="Salinity"><select id="su" aria-label="Salinity unit"><option value="ppt">ppt</option><option value="sg">SG</option></select></span>':`<span class="sr"><input type="number" step="${p.s}" id="i_${p.k}" aria-label="${p.n}">${p.u?'<span class="mu" id="u_'+p.k+'">'+p.u+'</span>':''}</span>`}</td><td id="ri_${p.k}"></td><td id="rt_${p.k}"></td><td><span class="badge" id="b_${p.k}"></span></td></tr>`).join('');
 $('dt').value=localDay();
 
-function showDims(){['L','W','H'].forEach((id,i)=>$(id).value=D[i])}
+function labels(){const us=isUS();['uL','uW','uH'].forEach(id=>$(id).textContent=us?'in':'cm');$('uS').textContent=us?'US gal':'litres';$('uT').textContent=us?'US gal':'litres'}
+function showDims(){['L','W','H'].forEach((id,i)=>$(id).value=+outCm(D[i]).toFixed(1))}
 function syncPre(){let t=-1;TK.forEach((x,n)=>{if(x[1]==D[0]&&x[2]==D[1]&&x[3]==D[2])t=n});$('pre').value=t}
-function dimCh(fromPre){if(fromPre&&+$('pre').value>=0){const q=TK[+$('pre').value];D=[q[1],q[2],q[3]];showDims()}else{D=['L','W','H'].map((id,i)=>Math.max(20,+$(id).value||[60,45,45][i]));syncPre()}update()}
-function vol(){const l=parseFloat($('lit').value);if(l>0)return l;return D[0]*D[1]*D[2]/1000*.9+(parseFloat($('sump').value)||0)}
-function ranges(){P.forEach(p=>{const r=R[GP][p.k],z=p.k==='nh3'||p.k==='no2';$('ri_'+p.k).textContent=z?'0':rg(p,r[0],r[1])+(r[4]?' (optimal '+rg(p,r[4],r[5])+')':'');$('rt_'+p.k).textContent=z?'under 0.1 ppm':rg(p,r[2],r[3])});
+function dimCh(fromPre){if(fromPre&&+$('pre').value>=0){const q=TK[+$('pre').value];D=[q[1],q[2],q[3]];showDims()}else{D=['L','W','H'].map((id,i)=>Math.max(20,inCm(+$(id).value)||[60,45,45][i]));syncPre()}update()}
+function vol(){const l=inL(parseFloat($('lit').value));if(l>0)return l;return D[0]*D[1]*D[2]/1000*.9+(inL(parseFloat($('sump').value))||0)}
+function ranges(){P.forEach(p=>{const r=R[GP][p.k],z=p.k==='nh3'||p.k==='no2';const ue=$('u_'+p.k);if(ue)ue.textContent=un(p);$('ri_'+p.k).textContent=z?'0':rg(p,r[0],r[1])+(r[4]?' (optimal '+rg(p,r[4],r[5])+')':'');$('rt_'+p.k).textContent=z?'under 0.1 ppm':rg(p,r[2],r[3])});
+ $('dr').textContent=TD();
  document.querySelectorAll('.chip[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GP));
  const nf=GP==='fowlr'||GP==='mixed';$('gl').href=GURL+(nf?'':'#'+GP);$('gl').textContent=nf?'Coral Guide':'See '+G.find(g=>g[0]===GP)[1]+' in the Guide';$('gn').textContent=GP==='mixed'?'Mixed reef uses the narrowest overlap of the Soft, LPS and SPS ranges, so every coral group is covered. ':''}
 
@@ -156,14 +170,16 @@ function split(k,d,V,u){const o=dose(k,d,V);return `Raise by ${d.toFixed(k==='al
 
 function rec(p,x,s,V,ex){
  const k=p.k,r=R[GP][k],id=r[4]?(s==='low'?(r[4]+r[5])/2:r[5]):(r[0]+r[1])/2;let c='ac',m='';
- const fx=v=>k==='sal'?sf(v):v,u=k==='sal'?(SU==='sg'?' SG':' ppt'):(p.u?' '+p.u:'');
- if(k==='sal'){if(s==='low')m=`Raise by ${sd(id-x)}: mix in about ${f((id-x)*V)} of salt (check your brand’s instructions), no more than ${sd(1)} per day.`;else m=`Lower by ${sd(x-id)}: remove about ${(V*(x-id)/x).toFixed(0)} L and replace with RODI water, no more than ${sd(1)} per day. Top up evaporation with RODI only.`}
- else if(k==='temp')m=s==='low'?'Check heater size and thermostat. Raise gradually, no more than 1 °C per day.':'Improve cooling: a fan across the surface, lid ventilation, or a chiller. Check pumps and lights for extra heat.';
+ const fx=v=>ev(k,v),u=k==='sal'?(SU==='sg'?' SG':' ppt'):(un(p)?' '+un(p):'');
+ if(k==='sal'){if(s==='low')m=`Raise by ${sd(id-x)}: mix in about ${f((id-x)*V)} of salt (check your brand’s instructions), no more than ${sd(1)} per day.`;else m=`Lower by ${sd(x-id)}: remove about ${vs(V*(x-id)/x)} and replace with RODI water, no more than ${sd(1)} per day. Top up evaporation with RODI only.`}
+ else if(k==='temp')m=s==='low'?`Check heater size and thermostat. Raise gradually, no more than ${TD()} per day.`:'Improve cooling: a fan across the surface, lid ventilation, or a chiller. Check pumps and lights for extra heat.';
  else if(k==='ph')m=s==='low'?'Low pH is usually low alkalinity or high indoor CO₂. Ventilate the room, run the skimmer on fresh air, and confirm alkalinity is in range.':'High pH can follow overdosing alkalinity or kalkwasser. Pause dosing and retest.';
  else if(k==='alk'||k==='ca'||k==='mg'){
   if(s==='low')m=split(k,id-x,V,p.u)+(k==='mg'?' Fix magnesium first; low magnesium stops calcium and alkalinity from holding.':' Dose alkalinity and calcium on separate days or in separate parts of the tank. If magnesium is also low, fix that first.');
-  else{m=`Pause ${p.n.toLowerCase()} dosing until it falls back into range.`;if(ex){const fr={alk:7,ca:420,mg:1290}[k],pc=Math.max(1,Math.floor(Math.min(20,M[k]/(x-fr)*100)));m+=` It’s outside what corals tolerate, so also do ${/^(8|11|18)/.test(String(pc))?'an':'a'} ${pc}% water change (about ${(V*pc/100).toFixed(0)} L) with new salt water, which lowers it by about ${((x-fr)*pc/100).toFixed(k==='alk'?1:0)} ${p.u}. Repeat the next day if it is still too high, and never lower it by more than ${M[k]} ${p.u} in a day.`}}}
- else if(k==='no3')m=s==='high'?`Do a ${Math.min(30,Math.max(10,Math.round((1-id/x)*100)))}% water change (about ${(V*Math.min(30,Math.max(10,Math.round((1-id/x)*100)))/100).toFixed(0)} L) and repeat weekly until in range. Also review feeding, skimmer performance and filter socks, and consider carbon.`:'Nitrate is low for corals. Feed a little more or add fish food; corals can pale when nitrate and phosphate both bottom out.';
+  else{m=`Pause ${p.n.toLowerCase()} dosing until it falls back into range.`;if(ex){const fr={alk:7,ca:420,mg:1290}[k],pc=Math.max(1,Math.floor(Math.min(20,M[k]/(x-fr)*100)));m+=` It’s outside what corals tolerate, so also do ${/^(8|11|18)/.test(String(pc))?'an':'a'} ${pc}% water change (about ${vs(V*pc/100)}) with new salt water, which lowers it by about ${((x-fr)*pc/100).toFixed(k==='alk'?1:0)} ${p.u}. Repeat the next day if it is still too high, and never lower it by more than ${M[k]} ${p.u} in a day.`}}}
+ else if(k==='no3'){
+  if(s==='high'){const pc=Math.min(30,Math.max(10,Math.round((1-id/x)*100)));m=`Do a ${pc}% water change (about ${vs(V*pc/100)}) and repeat weekly until in range. Also review feeding, skimmer performance and filter socks, and consider carbon.`}
+  else m='Nitrate is low for corals. Feed a little more or add fish food; corals can pale when nitrate and phosphate both bottom out.'}
  else if(k==='po4')m=s==='high'?'Do a 15–20% water change and use phosphate-removing media (GFO) in a reactor. Lower slowly, no faster than about 0.05 ppm per day, to avoid shocking corals.':'Phosphate is low. Feed a little more and ease off GFO, carbon or heavy skimming.';
  else m='Toxic to fish and corals. Do a 25–30% water change now, check for dead livestock or overfeeding, and confirm the biofilter is healthy. Consider an ammonia detoxifier while you fix it.';
  if(k==='nh3'||k==='no2')ex=true;
@@ -177,10 +193,12 @@ function maint(k,x,V){
 
 function update(){
  const V=vol(),val={},recs=[];
- $('vol').innerHTML=`Working volume: <b>${V.toFixed(0)} L</b> (about ${(V/3.785).toFixed(0)} US gal)`;
- $('tsum').textContent=V.toFixed(0)+' L, '+G.find(g=>g[0]===GP)[1];
+ const other=isUS()?Math.round(V)+' L':(V/GAL).toFixed(0)+' US gal';
+ $('vol').innerHTML=`Working volume: <b>${vs(V)}</b> (about ${other})`;
+ $('tsum').textContent=vs(V)+', '+G.find(g=>g[0]===GP)[1];
  P.forEach(p=>{const e=$('i_'+p.k).value;val[p.k]=e===''?null:parseFloat(e)});
  if(val.sal!=null)val.sal=toP(val.sal);
+ if(val.temp!=null)val.temp=inC(val.temp);
  P.forEach(p=>{const x=val[p.k],r=R[GP][p.k],b=$('b_'+p.k),inp=$('i_'+p.k);
   if(x==null||isNaN(x)){b.textContent='';b.className='badge';inp.classList.remove('xt');return}
   // In SG mode, compare salinity as 3-decimal SG values so 1.025 and 1.026 are not misread as Low or High.
@@ -218,10 +236,10 @@ try{VW=JSON.parse(localStorage.getItem('reef-view')||'null')||{}}catch(e){VW={}}
 if(typeof VW!=='object'||VW===null)VW={};
 Object.keys(PANELS).forEach(k=>{if(typeof VW[k]!=='boolean')VW[k]=LOG.length>0});
 function gchart(p,rows){
-  const cv=x=>p.k==='sal'&&SU==='sg'?1+x*K:x,r=R[GP][p.k],W=300,H=120,ml=40,mr=8,mt=8,mb=20;
+  const cv=x=>p.k==='sal'&&SU==='sg'?1+x*K:p.k==='temp'&&isUS()?x*9/5+32:x,r=R[GP][p.k],W=300,H=120,ml=40,mr=8,mt=8,mb=20;
   const dec=p.k==='sal'?(SU==='sg'?3:1):(p.k==='ph'||p.k==='po4')?2:(p.k==='ca'||p.k==='mg')?0:1;
   const f=v=>v.toFixed(dec);
-  const u=p.k==='sal'?(SU==='sg'?' SG':' ppt'):(p.u?' '+p.u:'');
+  const u=p.k==='sal'?(SU==='sg'?' SG':' ppt'):(un(p)?' '+un(p):'');
   const head='<b>'+p.n+u+'</b>';
   const pts=rows.filter(e=>e.v[p.k]!=null&&!isNaN(e.v[p.k])).map(e=>({t:pd(e.d),y:cv(e.v[p.k]),d:e.d})).sort((a,b)=>a.t-b.t);
   if(!pts.length)return '<div class="gb">'+head+'<p class="mu">No readings in this period.</p></div>';
@@ -262,27 +280,45 @@ buildView();applyView();
 function renderLog(){
  if(!LOG.length){$('log').innerHTML='<p class="mu">No saved readings yet. Fill in your results and select Save to log.</p>';return}
  const ab={sal:'Sal',temp:'Temp',ph:'pH',alk:'Alk',ca:'Ca',mg:'Mg',no3:'NO₃',po4:'PO₄',nh3:'NH₃',no2:'NO₂'};
- $('log').innerHTML=[...LOG].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="le"><div class="lh"><b>${e.d}</b><button class="btn s" data-d="${e.d}" aria-label="Delete entry ${e.d}">Delete</button></div><div class="lg">${P.map(q=>`<span title="${q.n}"><i>${ab[q.k]}${q.k==='sal'?' ('+(SU==='sg'?'SG':'ppt')+')':''}</i>${e.v[q.k]==null?'–':q.k==='sal'?sf(e.v[q.k]):e.v[q.k]}</span>`).join('')}</div></div>`).join('')}
+ $('log').innerHTML=[...LOG].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="le"><div class="lh"><b>${e.d}</b><button class="btn s" data-d="${e.d}" aria-label="Delete entry ${e.d}">Delete</button></div><div class="lg">${P.map(q=>`<span title="${q.n}"><i>${ab[q.k]}${q.k==='sal'?' ('+(SU==='sg'?'SG':'ppt')+')':''}</i>${e.v[q.k]==null?'–':ev(q.k,e.v[q.k])}</span>`).join('')}</div></div>`).join('')}
 function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG))}catch(e){}}
-function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sump:$('sump').value,lit:$('lit').value,su:SU,gp:GP}))}catch(e){}}
+// Tank settings: volumes are stored in litres so they survive a unit change.
+function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}))}catch(e){}}
 function loadTank(){try{const t=JSON.parse(localStorage.getItem('reef-tank')||'null');if(!t)return;
  if(Array.isArray(t.D)&&t.D.length===3&&t.D.every(v=>v>0))D=t.D;
-  $('sump').value=t.sump??0;$('lit').value=t.lit??'';
+ const sL=t.sumpL??(parseFloat(t.sump)||0);
+ $('sump').value=sL>0?+outL(sL).toFixed(2):0;
+ const lL=t.litL??parseFloat(t.lit);
+ $('lit').value=lL>0?+outL(lL).toFixed(2):'';
  if(R[t.gp])GP=t.gp;
  if(t.su==='sg'){SU='sg';$('su').value='sg';$('i_sal').step=.001}}catch(e){}}
 
 $('pre').onchange=()=>dimCh(true);
 ['L','W','H'].forEach(id=>$(id).oninput=()=>dimCh(false));
 $('su').onchange=()=>{const e=$('i_sal'),old=SU,v=parseFloat(e.value);SU=$('su').value;e.step=SU==='sg'?.001:.1;if(!isNaN(v)){const q=old==='sg'?s2p(v):v;e.value=SU==='sg'?(1+q*K).toFixed(3):q.toFixed(1)}ranges();update();renderLog()};
+$('un').onchange=()=>{
+ const toUS=$('un').value==='us';
+ if(toUS!==isUS()){
+  // Convert what is currently typed so the same physical amount is shown in the new units.
+  const cv=(id,fn)=>{const el=$(id),v=parseFloat(el.value);if(!isNaN(v))el.value=+fn(v).toFixed(2)};
+  cv('i_temp',toUS?(v=>v*9/5+32):(v=>(v-32)*5/9));
+  cv('sump',toUS?(v=>v/GAL):(v=>v*GAL));
+  cv('lit',toUS?(v=>v/GAL):(v=>v*GAL));
+ }
+ UNIT=toUS?'us':'metric';
+ try{localStorage.setItem('reef-units',UNIT)}catch(e){}
+ labels();showDims();ranges();renderLog();update();saveTank()};
 $('chips').onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){GP=g;ranges();update()}};
 ['sump','lit','dt',...P.map(p=>'i_'+p.k)].forEach(id=>$(id).oninput=update);
-$('save').onclick=()=>{const v={};P.forEach(p=>{const e=$('i_'+p.k).value;if(e!=='')v[p.k]=p.k==='sal'?+toP(parseFloat(e)).toFixed(1):parseFloat(e)});
+$('save').onclick=()=>{const v={};P.forEach(p=>{const e=$('i_'+p.k).value;if(e==='')return;const n=parseFloat(e);v[p.k]=p.k==='sal'?+toP(n).toFixed(1):p.k==='temp'?+inC(n).toFixed(2):n});
  if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});persist();renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
 $('log').onclick=e=>{const d=e.target.dataset.d;if(d){LOG=LOG.filter(x=>x.d!==d);persist();renderLog();update()}};
-function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=p.k==='sal'?sf(v):v});$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
+function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=ev(p.k,v)});$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
+try{UNIT=localStorage.getItem('reef-units')==='us'?'us':'metric'}catch(e){UNIT='metric'}
+$('un').value=UNIT;
 loadTank();
 const hh=location.hash.slice(1).toLowerCase();if(R[hh])GP=hh;
-showDims();syncPre();ranges();renderLog();loadLast();update();
+labels();showDims();syncPre();ranges();renderLog();loadLast();update();
 P.forEach(p=>$('i_'+p.k).addEventListener('input',()=>{$('ln').textContent=''}));
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-x]');if(a&&window.top===window.self)a.removeAttribute('target')},true);
 
