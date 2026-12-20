@@ -102,6 +102,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="card"><h3>Keeping balanced day to day</h3><p>Test alkalinity and calcium weekly, magnesium every two weeks, salinity and temperature every day. Note how many dKH you lose per day. For every 1 dKH you replace, replace about 7 ppm of calcium. If calcium stays level while alkalinity falls, your calcium is coming from salt water changes: dose alkalinity only. Use the Reef Water Tracker to log readings and see your daily consumption.</p></div>
 </main>
 <footer>Guidelines only. Change parameters slowly, retest after each adjustment and confirm odd readings with a second test kit. SG and ppt are converted at about 25 °C.<br><a href="index.html" style="color:var(--ac);font-weight:600">← Back to Reef Tools</a><br><!--reef-contact--><span class="rcon">Questions or feedback? <button type="button" class="rmail">Email Peter</button> · <button type="button" class="rcopy">Copy address</button> <span class="rst" role="status" aria-live="polite"></span></span><style>.rcon button{background:none;border:0;padding:0;margin:0;color:var(--ac);font:600 13px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}.rcon button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.rcon .rst{margin-left:6px}</style><script>(function(){var r=function(x){return x.split("").reverse().join("")},A=function(){return r("ede.retep")+"@"+r("moc.liamg")},b=document.querySelector(".rcon");if(!b)return;b.querySelector(".rmail").addEventListener("click",function(){var t=document.createElement("a");t.href="mailto:"+A()+"?subject="+encodeURIComponent("Reef Tools");document.body.appendChild(t);t.click();t.remove()});b.querySelector(".rcopy").addEventListener("click",function(){var s=b.querySelector(".rst"),d=function(m){s.textContent=m;setTimeout(function(){s.textContent=""},2500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(A()).then(function(){d("Address copied.")},function(){d("Could not copy.")});else d("Could not copy.")})})()</script><noscript> (Turn on JavaScript to show the contact options.)</noscript><!--/reef-contact--><br>© 2026 Peter Ede</footer>
+<script src="reef-calculation-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const K=.00074;
@@ -111,7 +112,7 @@ const R={mixed:{sal:[34,35],ph:[8.1,8.3],alk:[7,11],ca:[420,440],mg:[1300,1380]}
 // optimal alkalinity inside the acceptable 7–11 dKH range, per coral group
 const O={mixed:[7,8.5],soft:[7,9],lps:[7,9],sps:[7,8.5],fowlr:[7,11]};
 const P=[{k:'sal',n:'Salinity',u:'ppt',s:.1},{k:'mg',n:'Magnesium',u:'ppm',s:5},{k:'alk',n:'Alkalinity',u:'dKH',s:.1},{k:'ca',n:'Calcium',u:'ppm',s:1},{k:'ph',n:'pH',u:'',s:.01}];
-const F={alk:.030,ca:.00367,mg:.00836},M={alk:1,ca:20,mg:50};
+const F=ReefCalc.PURE_FACTORS,M=ReefCalc.PARAMETER_DAILY_LIMITS;
 const CH={alk:'sodium bicarbonate (food or lab grade)',ca:'calcium chloride dihydrate (food or lab grade)',mg:'magnesium chloride hexahydrate (food or lab grade)'};
 let GP='mixed',SU='ppt';
 const g=x=>x>=1000?(x/1000).toFixed(2)+' kg':x>=10?x.toFixed(0)+' g':x.toFixed(1)+' g';
@@ -131,8 +132,8 @@ function check(){
  if(v._sal==='low')add('Salinity is low','Raise it first, no more than 1 ppt (0.001 SG) per day by mixing salt water. Your other readings will rise with it, so retest them afterwards.');
  if(v._sal==='high')add('Salinity is high','Lower it first by replacing water with RODI, no more than 1 ppt (0.001 SG) per day. Calcium, magnesium and alkalinity will fall with it, so retest them afterwards.');
  if(v._mg==='low'){const d=id('mg')-v.mg,V=parseFloat($('cv').value),pr=typeof PR!=='undefined'?PR.mg.prod[+$('p_mg').value]:null;
-  const how=V>0&&pr?`To reach about ${Math.round(id('mg'))} ppm in your ${Math.round(V)} L system, add about ${amt(d*V*pr[1],pr[2])} of ${pr[0]} in total, spread over ${Math.max(1,Math.ceil(d/50-1e-9))} day${d>50?'s':''}. The magnesium calculator below has the details.`:'Use the magnesium calculator below for the amount.';
-  add('Magnesium is low: fix this before calcium or alkalinity',`Low magnesium lets calcium and alkalinity precipitate. ${how}`,true)}
+  const mgLimit=pr?ReefCalc.maxDailyIncrease('mg',pr[0]):50;const how=V>0&&pr?`To reach about ${Math.round(id('mg'))} ppm in your ${Math.round(V)} L system, add about ${amt(d*V*pr[1],pr[2])} of ${pr[0]} in total, spread over ${Math.max(1,Math.ceil(d/mgLimit-1e-9))} day${d>mgLimit?'s':''}. The magnesium calculator below has the details.`:'Use the magnesium calculator below for the amount.';
+  add('Magnesium is low: fix this before calcium or alkalinity',`Low magnesium can make unwanted calcium-carbonate precipitation more likely. ${how}`,true)}
  if(v._alk==='low')add('Alkalinity is low',`Raise it slowly, no more than 1 dKH per day. ${v._mg==='low'?'Do magnesium first. ':''}Use the calculator below for your tank volume.`);
  if(v._alk==='high')add('Alkalinity is high','Pause alkalinity dosing and let corals use it. Don’t raise calcium while alkalinity is high: together they cause precipitation.',v.alk>r.alk[1]+2);
  if(v._ca==='low')add('Calcium is low',`Raise it in steps of no more than 20 ppm a day, on a different day or place from alkalinity. ${v._mg==='low'?'Fix magnesium first. ':''}`);
@@ -153,14 +154,11 @@ $('su').onchange=()=>{const e=$('i_sal'),old=SU,v=parseFloat(e.value);SU=$('su')
 const PR={
 alk:{n:'Alkalinity',u:'dKH',fresh:7,mx:1,prod:[['Sodium bicarbonate (food or lab grade)',.030,'g'],['Sodium carbonate, anhydrous (food or lab grade)',.0189,'g'],['Red Sea Reef Foundation B (liquid)',.1,'mL'],['Red Sea Reef Foundation B (powder)',.0303,'g'],['Seachem Reef Builder (powder)',.0286,'g']]},
 ca:{n:'Calcium',u:'ppm',fresh:420,mx:20,prod:[['Calcium chloride dihydrate (food or lab grade)',.00367,'g'],['Calcium chloride anhydrous (food or lab grade)',.00277,'g'],['Red Sea Reef Foundation A (liquid)',.005,'mL'],['Red Sea Reef Foundation A (powder)',.00278,'g'],['Seachem Reef Advantage Calcium (powder)',.00278,'g']]},
-mg:{n:'Magnesium',u:'ppm',fresh:1290,mx:50,prod:[['Magnesium chloride hexahydrate (food or lab grade)',.00836,'g'],['Magnesium sulfate heptahydrate (food or lab grade)',.01014,'g'],['Red Sea Reef Foundation C (liquid)',.01,'mL'],['Red Sea Reef Foundation C (powder)',.00746,'g']]}};
+mg:{n:'Magnesium',u:'ppm',fresh:1290,mx:50,prod:[['Magnesium chloride hexahydrate (food or lab grade)',.00836,'g'],['Magnesium sulfate heptahydrate (food or lab grade)',.01014,'g'],['Red Sea Reef Foundation C (liquid)',.01,'mL'],['Red Sea Reef Foundation C (powder)',.006,'g'],['Seachem Reef Advantage Magnesium (powder)',.0125,'g']]}};
 const amt=(x,u)=>u==='mL'?(x>=1000?(x/1000).toFixed(2)+' L':x>=10?x.toFixed(0)+' mL':x.toFixed(1)+' mL'):g(x);
 $('calcs').innerHTML=Object.keys(PR).map(k=>{const q=PR[k];return `<div class="card"><h3>${q.n} calculator</h3><div class="calc"><label>Current (${q.u})<input id="c_${k}" type="number" step="any"></label><label>Target (${q.u})<input id="t_${k}" type="number" step="any"></label><label>New salt water reads<input id="f_${k}" type="number" step="any" value="${q.fresh}"></label><label>Daily drop (optional)<input id="d_${k}" type="number" step="any" min="0" placeholder="${q.u} per day"></label>${k==='mg'?'<label>My calcium (optional)<input id="x_mg" type="number" step="any" placeholder="ppm"></label>':''}<label>Product<select id="p_${k}">${q.prod.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select></label></div><div id="o_${k}"></div></div>`}).join('');
-function wcPlan(c,t,f,mx,tol){const st=[];let cur=c;
- while(cur-t>tol&&st.length<10){const p=Math.min(.25,mx/(cur-f),(cur-t)/(cur-f));st.push(p);cur-=(cur-f)*p}
- if(!st.length)st.push(Math.min(.25,(c-t)/(c-f)));return st}
-function wcText(st,V,q,f){const L=st.map(p=>({p:Math.max(1,Math.round(p*100)),l:Math.round(V*p)}));
- return st.length===1?`Replace about <b>${L[0].p}%</b> of the water (about ${L[0].l} L) with new salt water that reads ${f}.`:`Do <b>${st.length} water changes, about a day apart</b>: ${L.map(x=>x.p+'% ('+x.l+' L)').join(', then ')}, each with new salt water that reads ${f}. Each is sized so ${q.n.toLowerCase()} falls by no more than ${q.mx} ${q.u} in a day.`}
+function wcPlan(c,t,f,mx,tol){return ReefCalc.waterChangePlan(c,t,f,mx,tol,10)}
+function wcText(st,V,q,f){const L=st.map(p=>({p:Math.max(1,Math.round(p*100)),l:Math.round(V*p)}));const note=st.reached===false?` <b>Important:</b> this plan has not reached the target after ${st.length} changes (estimated final value ${st.finalValue.toFixed(q.u==='dKH'?2:0)} ${q.u}). Retest and recalculate.`:'';return (st.length===1?`Replace about <b>${L[0].p}%</b> of the water (about ${L[0].l} L) with new salt water that reads ${f}.`:`Do <b>${st.length} water changes, about a day apart</b>: ${L.map(x=>x.p+'% ('+x.l+' L)').join(', then ')}, each with new salt water that reads ${f}. Each is sized so ${q.n.toLowerCase()} falls by no more than ${q.mx} ${q.u} in a day.`)+note}
 const WTOL={alk:.2,ca:5,mg:20};
 function calcK(k){
  const q=PR[k],c=parseFloat($('c_'+k).value),t=parseFloat($('t_'+k).value),f=parseFloat($('f_'+k).value),d=parseFloat($('d_'+k).value),V=parseFloat($('cv').value),pr=q.prod[+$('p_'+k).value],o=$('o_'+k);
@@ -168,20 +166,20 @@ function calcK(k){
  const per=x=>x*V*pr[1],g=x=>amt(x,pr[2]);let h='';
  if(!isNaN(c)&&!isNaN(t)){
   if(t>c){const dd=t-c,days=Math.max(1,Math.ceil(dd/q.mx-1e-9)),tot=per(dd);
-   h+=`<div class="rec good"><b>Raise ${q.n.toLowerCase()} by ${+dd.toFixed(1)} ${q.u}</b><p>Add about <b>${g(tot)}</b> of ${pr[0]} in total, over ${days} day${days>1?'s':''} (${g(tot/days)} per day, never more than +${q.mx} ${q.u} per day). Dissolve in RODI water, add slowly into strong flow, and retest 24 hours after each dose.</p></div>`;
-   if(k==='alk')h+=`<p class="mu">Corals will use about ${(dd*7).toFixed(0)} ppm of calcium to build with this extra alkalinity. Check calcium afterwards.</p>`;
+   h+=`<div class="rec good"><b>Raise ${q.n.toLowerCase()} by ${+dd.toFixed(1)} ${q.u}</b><p>Add about <b>${g(tot)}</b> of ${pr[0]} in total, over ${days} day${days>1?'s':''} (${g(tot/days)} per day, never more than +${maxDaily} ${q.u} per day). Dissolve in RODI water, add slowly into strong flow, and retest 24 hours after each dose.</p></div>`;
+   if(k==='alk')h+=`<p class="mu">During ongoing calcification, calcium and alkalinity are consumed together at roughly this ratio; this is not a requirement to pair every correction. Check calcium afterwards.</p>`;
    if(k==='ca')h+=`<p class="mu">Check magnesium first: if it is low, this calcium may not hold. This raise needs about ${(dd/7).toFixed(1)} dKH of alkalinity to match when corals use it.</p>`;
    if(k==='alk'&&pr[1]<.02)h+=`<p class="mu">Sodium carbonate raises pH more than sodium bicarbonate. Add it in smaller, slower steps.</p>`}
   else if(t<c){
    if(!isNaN(f)&&c>f&&t>=f){const st=wcPlan(c,t,f,q.mx,WTOL[k]);h+=`<div class="rec"><b>Lower ${q.n.toLowerCase()} from ${c} to ${t} ${q.u}</b><p>${wcText(st,V,q,f)} Pause dosing.</p></div>`}
    else h+=`<div class="rec"><b>Target is below your new salt water</b><p>A water change cannot reach it. Pause dosing and let your corals use it down, no faster than ${q.mx} ${q.u} per day.</p></div>`}
   else h+=`<div class="rec good"><b>Already at target.</b></div>`;
-  if(k==='mg'){const x=parseFloat($('x_mg').value);if(x>0)h+=`<p class="mu">At your target, magnesium to calcium is ${(t/x).toFixed(1)}:1. Aim for about 3:1.</p>`}
+  if(k==='mg'){const x=parseFloat($('x_mg').value);if(x>0)h+=`<p class="mu">At your target, magnesium to calcium is ${(t/x).toFixed(1)}:1. About 3:1 is a natural-seawater comparison, not a strict target; prioritise the individual parameter ranges.</p>`}
  }else h+='<p class="mu">Enter current and target readings for a raise or lower.</p>';
  if(d>0){const dm=per(d);
   h+=`<div class="rec"><b>Daily maintenance</b><p>To replace ${+d.toFixed(2)} ${q.u} per day, add about <b>${g(dm)}</b> of ${pr[0]} per day (${g(dm*7)} per week), split into several small doses or run on a dosing pump. Adjust it after each test.</p>`;
-  if(k==='alk')h+=`<p>To stay balanced, also replace about ${(d*7).toFixed(0)} ppm of calcium per day, which is ${amt(d*7*V*PR.ca.prod[+$('p_ca').value][1],PR.ca.prod[+$('p_ca').value][2])} of ${PR.ca.prod[+$('p_ca').value][0]}.</p>`;
-  if(k==='ca')h+=`<p>To stay balanced, also replace about ${(d/7).toFixed(2)} dKH of alkalinity per day, which is ${amt(d/7*V*PR.alk.prod[+$('p_alk').value][1],PR.alk.prod[+$('p_alk').value][2])} of ${PR.alk.prod[+$('p_alk').value][0]}.</p>`;
+  if(k==='alk')h+=`<p>For ongoing calcification, calcium consumption is often about ${(d*7).toFixed(0)} ppm per day, which is ${amt(d*7*V*PR.ca.prod[+$('p_ca').value][1],PR.ca.prod[+$('p_ca').value][2])} of ${PR.ca.prod[+$('p_ca').value][0]}.</p>`;
+  if(k==='ca')h+=`<p>For ongoing calcification, alkalinity consumption is often about ${(d/7).toFixed(2)} dKH per day, which is ${amt(d/7*V*PR.alk.prod[+$('p_alk').value][1],PR.alk.prod[+$('p_alk').value][2])} of ${PR.alk.prod[+$('p_alk').value][0]}.</p>`;
   h+='</div>'}
  o.innerHTML=h}
 function bal(){
@@ -208,7 +206,7 @@ function bal(){
   if(isNaN(c)){rows+=`<tr><td>${q.n}</td><td>–</td><td>${fm(k,tg[k])} ${q.u}</td><td colspan="2" class="mu">Enter a current reading</td></tr>`;return}
   const dd=tg[k]-c;
   if(Math.abs(dd)<=tol[k])a='<span class="ok">On target</span>';
-  else if(dd>0){const pr=q.prod[+$('p_'+k).value],tot=dd*V*pr[1],days=Math.max(1,Math.ceil(dd/q.mx-1e-9));a=`<span class="low">Raise</span> by ${fm(k,dd)} ${q.u}: add ${amt(tot,pr[2])} of ${pr[0]} over ${days} day${days>1?'s':''} (${amt(tot/days,pr[2])} a day)`}
+  else if(dd>0){const pr=q.prod[+$('p_'+k).value],tot=dd*V*pr[1],maxDaily=ReefCalc.maxDailyIncrease(k,pr[0]),days=Math.max(1,Math.ceil(dd/maxDaily-1e-9));a=`<span class="low">Raise</span> by ${fm(k,dd)} ${q.u}: add ${amt(tot,pr[2])} of ${pr[0]} over ${days} day${days>1?'s':''} (${amt(tot/days,pr[2])} a day; max +${maxDaily} ${q.u}/day)`}
   else{const f=parseFloat($('f_'+k).value);
    if(!isNaN(f)&&c>f&&tg[k]>=f){const st=wcPlan(c,tg[k],f,q.mx,WTOL[k]);a=`<span class="high">Lower</span> by ${fm(k,-dd)} ${q.u}: ${wcText(st,V,q,f)}`}
    else a=`<span class="high">Lower</span> by ${fm(k,-dd)} ${q.u}: pause dosing and let corals use it down`}
