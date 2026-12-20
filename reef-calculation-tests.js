@@ -1,0 +1,2 @@
+/* Run ReefCalcTests.run() in a browser after loading reef-calculation-engine.js. */
+(function(root){'use strict';root.ReefCalcTests={run:function(){if(!root.ReefCalc)throw new Error('Load reef-calculation-engine.js first.');const r=root.ReefCalc.runSelfTests();if(r.failed)throw new Error(r.failed+' test(s) failed: '+JSON.stringify(r.tests.filter(t=>!t.pass)));return r;}}})(typeof window!=='undefined'?window:this);
