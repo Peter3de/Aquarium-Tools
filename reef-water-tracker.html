@@ -111,6 +111,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <footer>Guidelines only. Dose amounts are the pure-chemical equivalents; for commercial products follow the label. Change parameters slowly, retest after each adjustment, and confirm odd readings with a second test kit. SG and ppt are converted at about 25 °C (1.025 SG is roughly 34 ppt).<br><!--reef-contact--><span class="rcon">Questions or feedback? <button type="button" class="rmail">Email Peter</button> · <button type="button" class="rcopy">Copy address</button> <span class="rst" role="status" aria-live="polite"></span></span><style>.rcon button{background:none;border:0;padding:0;margin:0;color:var(--ac);font:600 13px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}.rcon button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.rcon .rst{margin-left:6px}</style><script>(function(){var r=function(x){return x.split("").reverse().join("")},A=function(){return r("ede.retep")+"@"+r("moc.liamg")},b=document.querySelector(".rcon");if(!b)return;b.querySelector(".rmail").addEventListener("click",function(){var t=document.createElement("a");t.href="mailto:"+A()+"?subject="+encodeURIComponent("Reef Tools");document.body.appendChild(t);t.click();t.remove()});b.querySelector(".rcopy").addEventListener("click",function(){var s=b.querySelector(".rst"),d=function(m){s.textContent=m;setTimeout(function(){s.textContent=""},2500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(A()).then(function(){d("Address copied.")},function(){d("Could not copy.")});else d("Could not copy.")})})()</script><noscript> (Turn on JavaScript to show the contact options.)</noscript><!--/reef-contact--><br>© 2026 Peter Ede</footer>
 <script>
 const $=id=>document.getElementById(id);
+function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const localDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const GURL='reef-coral-guide.html';
 const K=.00074,s2p=g=>(g-1)/K;
@@ -287,7 +288,8 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 // ---- Backup, restore and CSV export for the log ----
 (function(){
  const KEYS=P.map(p=>p.k),msg=t=>{$('bkm').textContent=t};
- const stamp=()=>new Date().toISOString().slice(0,10);
+ function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ const stamp=()=>localDay();
  const sorted=()=>[...LOG].sort((a,b)=>a.d.localeCompare(b.d));
  const dl=(name,text,type)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}};
  const bk=()=>JSON.stringify({app:'reef-water-tracker',version:1,saved:stamp(),log:sorted()},null,1);
