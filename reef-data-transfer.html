@@ -42,6 +42,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:
 </div>
 <p id="msg" role="status"></p>
 </main>
+<script src="reef-data-transfer-core.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -77,17 +78,7 @@ function mergeOwned(key,names,label){if(!Array.isArray(names)){MSG('No owned lis
  var n=0;names.forEach(function(x){if(typeof x==='string'){cur[x]=1;n++}});
  localStorage.setItem(key,JSON.stringify(cur));MSG('Imported '+n+' owned '+label+'. Reload the page to see them.')}
 function applyCoral(s){s.t=Date.now();localStorage.setItem('fav',JSON.stringify(s.fav||{}));localStorage.setItem('own',JSON.stringify(s.own||{}));localStorage.setItem('vr',JSON.stringify(s.vr||{}));if(s.L)localStorage.setItem('lt',JSON.stringify(s.L));localStorage.setItem('reefdata',JSON.stringify(s));MSG('Imported Coral Guide selections. This older file has no photos.')}
-function validateFull(o){
- if(!o||o.app!=='reef-tools-data'||o.version!==2||!o.local||typeof o.local!=='object'||Array.isArray(o.local)||!o.idb||typeof o.idb!=='object'||Array.isArray(o.idb))throw new Error('Unsupported or incomplete Reef Tools backup. No data has been changed.');
- Object.keys(o.local).forEach(function(k){if(!ours(k)||typeof o.local[k]!=='string')throw new Error('The backup contains an unsupported local data item ('+k+'). No data has been changed.')});
- IDB.forEach(function(d){
-  var src=o.idb[d.n];if(!src||typeof src!=='object'||Array.isArray(src))throw new Error('The backup is missing '+d.n+'. No data has been changed.');
-  if(d.keyed){if(!Array.isArray(src.all))throw new Error('The photo list in '+d.n+' is invalid. No data has been changed.');
-   src.all.forEach(function(v){var owner=d.n==='reef-fish'?v&&v.fish:(v&&(v.invert||v.fish));if(!v||typeof v!=='object'||typeof v.id!=='string'||!v.id||typeof owner!=='string'||!owner||typeof v.d!=='string'||!v.d||!isFinite(+v.t))throw new Error('A photo record in '+d.n+' is invalid. No data has been changed.')});
-  }else{d.keys.forEach(function(k){if(src[k]!==undefined&&k==='data'&&(!src[k]||typeof src[k]!=='object'||Array.isArray(src[k])))throw new Error('The Coral Guide backup is invalid. No data has been changed.')});if(d.n==='reef-planner'&&src.bg!==undefined&&typeof src.bg!=='string')throw new Error('The Coral Planner photo is invalid. No data has been changed.')}
- });
- return true
-}
+function validateFull(o){return ReefDataTransferCore.validateFull(o,LOCAL,IDB,ours)}
 function writeLocal(data){
  for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(ours(k))localStorage.removeItem(k)}
  Object.keys(data||{}).forEach(function(k){localStorage.setItem(k,data[k])});
