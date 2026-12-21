@@ -16,10 +16,10 @@ const CORE = [
   './reef-calculation-tests.js',
   './fonts/Figtree.ttf',
   './fonts/BricolageGrotesque.ttf',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-512-maskable.png',
-  './apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
+  './icons/apple-touch-icon.png',
   './reef-theme.css',
 ];
 
