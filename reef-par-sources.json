@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-21",
+  "units": "PAR is reported as µmol photons m⁻² s⁻¹.",
+  "methodology": "The planner's reference values and beam-spread parameters are model inputs, not complete manufacturer or BRS PAR maps. A source may inform a model parameter without being the exact measurement copied into that parameter. Where that distinction matters, it is stated explicitly.",
+  "sources": [
+    {
+      "id": "brs-underwater",
+      "name": "Bulk Reef Supply — Air vs water PAR testing",
+      "url": "https://www.bulkreefsupply.com/content/post/does-par-testing-under-water-really-matter-brstv-investigates",
+      "use": "Explains why underwater measurements are preferred and why tank-wall reflection/refraction can change readings."
+    },
+    {
+      "id": "brs-grid",
+      "name": "Bulk Reef Supply — Lighting distribution grid testing",
+      "url": "https://www.bulkreefsupply.com/content/post/brstv-investigates-lighting-showdown-distribution",
+      "use": "Describes grid-based testing across multiple depths and how fixture optics affect spread."
+    },
+    {
+      "id": "brs-prime",
+      "name": "Bulk Reef Supply — AI Prime HD PAR testing",
+      "url": "https://www.bulkreefsupply.com/content/post/brstv-investigates-aqua-illumination-prime-hd",
+      "use": "Model-specific underwater PAR tests and setup guidance for AI Prime HD fixtures."
+    },
+    {
+      "id": "brs-hydra32",
+      "name": "Bulk Reef Supply — Hydra 32HD vs Hydra 64HD",
+      "url": "https://www.bulkreefsupply.com/content/post/brstv-investigates-hydra32-vs-hydra64",
+      "use": "Model-specific Hydra 32HD underwater testing, mounting and coverage."
+    },
+    {
+      "id": "brs-reefled90",
+      "name": "Bulk Reef Supply — Red Sea ReefLED 90 PAR and spectrum",
+      "url": "https://www.bulkreefsupply.com/content/post/par-spectrum-and-everything-in-between-this-is-the-red-sea-reefled-brstv-investigates",
+      "use": "Underwater grid measurements at multiple depths and fixture configurations."
+    },
+    {
+      "id": "brs-orphek",
+      "name": "Bulk Reef Supply — Orphek Atlantik V4 testing",
+      "url": "https://www.bulkreefsupply.com/content/post/brstv-investigates-orphek-atlantik-v4",
+      "use": "Independent fixture testing and PAR distribution observations."
+    },
+    {
+      "id": "brs-mounting",
+      "name": "Bulk Reef Supply — Light mounting height and hotspots",
+      "url": "https://www.bulkreefsupply.com/content/post/brstv-investigates-light-position",
+      "use": "Shows why mounting height changes hotspots and evenness."
+    },
+    {
+      "id": "r2r-a80",
+      "name": "Reef2Reef — Example Kessil A80 underwater PAR readings",
+      "url": "https://www.reef2reef.com/threads/par-level-results-for-2-x-kessil-a80%E2%80%99s-on-a-20-gallon-tank.1050689/",
+      "use": "Community measurements from a specific two-light tank; not a controlled single-fixture benchmark."
+    },
+    {
+      "id": "r2r-a160",
+      "name": "Reef2Reef — Kessil A160 user PAR measurements",
+      "url": "https://www.reef2reef.com/threads/kessil-leds-intensity-and-par.493581/page-3",
+      "use": "Community measurements in one specific aquarium; use as contextual evidence only."
+    },
+    {
+      "id": "ai-prime",
+      "name": "AquaIllumination — Prime 16HD",
+      "url": "https://www.aquaillumination.com/products/prime",
+      "use": "Manufacturer product specifications; not a complete underwater PAR map."
+    },
+    {
+      "id": "kessil-a80",
+      "name": "Kessil — A80 Tuna Blue specifications",
+      "url": "https://kessil.com/products/freshwater_A80.php",
+      "use": "Manufacturer coverage and power specifications; no full reef-tank underwater PAR grid."
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "Kessil A80 Tuna Blue",
+      "basis": "Community/hobbyist meter reference; original calibration dataset is not archived in this project.",
+      "confidence": "Low",
+      "sourceIds": [
+        "r2r-a80"
+      ],
+      "caution": "The linked community test used two A80 fixtures in a particular nano tank; it is contextual evidence, not a direct validation of this single-light model input."
+    },
+    {
+      "name": "Kessil A160WE Tuna Sun",
+      "basis": "Scaled estimate from the A80 reference; no equivalent controlled underwater grid has been recorded for this model in this project.",
+      "confidence": "Very low",
+      "sourceIds": [
+        "r2r-a160"
+      ],
+      "caution": "The A80-to-A160 scaling is an approximation, not a measured A160 PAR map."
+    },
+    {
+      "name": "AquaIllumination Prime 16 HD",
+      "basis": "BRS model-specific underwater testing informs coverage and setup; the current single-point model anchor is still an approximation, not a copied BRS grid cell.",
+      "confidence": "Medium-low",
+      "sourceIds": [
+        "brs-prime",
+        "ai-prime"
+      ],
+      "caution": "BRS tested Prime HD configurations; settings, generation, mounting height, water depth and tank geometry matter."
+    },
+    {
+      "name": "AquaIllumination Hydra 32",
+      "basis": "BRS model-specific underwater tests inform mounting and coverage; the current single-point model anchor remains an approximation.",
+      "confidence": "Medium-low",
+      "sourceIds": [
+        "brs-hydra32"
+      ],
+      "caution": "Do not treat the model's calculated heatmap as BRS's measured grid."
+    },
+    {
+      "name": "EcoTech Radion XR15 G6",
+      "basis": "Modelled estimate; no model-specific underwater PAR map is currently attached to this entry.",
+      "confidence": "Very low",
+      "sourceIds": [],
+      "caution": "The current numeric anchor and spread are not validated by a G6 underwater test in this project."
+    },
+    {
+      "name": "Red Sea ReefLED 90",
+      "basis": "BRS underwater grid tests inform the model; the surface reference anchor is extrapolated and is not a directly copied test point.",
+      "confidence": "Medium",
+      "sourceIds": [
+        "brs-reefled90",
+        "brs-underwater"
+      ],
+      "caution": "The BRS test uses specified spectrum, mounting height, tank dimensions and water depth; results will differ in other setups."
+    },
+    {
+      "name": "Orphek Atlantik V4",
+      "basis": "BRS fixture testing informs the distribution assumptions; the current single-point anchor is an approximation.",
+      "confidence": "Medium-low",
+      "sourceIds": [
+        "brs-orphek",
+        "brs-grid"
+      ],
+      "caution": "The planner does not reproduce the original BRS measurement grid."
+    },
+    {
+      "name": "Fluval Marine 3.0",
+      "basis": "Existing manufacturer/retailer-derived reference; the underlying measurement chart is not archived here.",
+      "confidence": "Low",
+      "sourceIds": [],
+      "caution": "Treat the current reference value as provisional until a traceable model-specific PAR chart is attached."
+    },
+    {
+      "name": "VIPARSPECTRA 165W",
+      "basis": "Unverified model estimate; no model-specific underwater measurement dataset is attached.",
+      "confidence": "Very low",
+      "sourceIds": [],
+      "caution": "Fixture revisions and channel settings vary; do not use this estimate for high-stakes placement decisions."
+    },
+    {
+      "name": "NICREW / hygger (generic)",
+      "basis": "Generic estimate spanning multiple brands and wattages; not a model-specific dataset.",
+      "confidence": "Very low",
+      "sourceIds": [],
+      "caution": "This is the least reliable preset. A generic brand group cannot represent different fixtures accurately."
+    },
+    {
+      "name": "Custom PAR meter reading",
+      "basis": "User-entered reference reading from the user's own PAR meter.",
+      "confidence": "Tank-specific reference",
+      "sourceIds": [
+        "brs-underwater"
+      ],
+      "caution": "Accuracy still depends on meter calibration, sensor spectral response, measurement location, water clarity and the user's tank configuration."
+    }
+  ]
+}
