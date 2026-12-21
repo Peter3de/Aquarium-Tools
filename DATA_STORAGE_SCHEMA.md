@@ -54,7 +54,7 @@ The full transfer page exports:
 ```
 
 - `local` contains selected Reef Tools localStorage keys as strings (the original serialized values).
-- `idb.coralprefs` contains the known `data` entry (and currently can include `fh` if present in the database).
+- `idb.coralprefs` contains only the known `data` entry. A stored `fh` file handle is deliberately excluded because it is a device-local browser capability, not portable backup data.
 - `idb.reef-planner` contains the `bg` value.
 - `idb.reef-fish.all` and `idb.reef-inverts.all` contain all records from their keyed stores.
 - The importer recognises this full format, makes a pre-import export, removes only the explicitly allowlisted Reef Tools localStorage keys, restores local values, and then writes the known IndexedDB stores.
