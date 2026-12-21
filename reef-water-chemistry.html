@@ -192,7 +192,6 @@ function calcK(k){
  if(d>0){const dm=per(d),dailyLimit=ReefCalc.maxDailyIncrease(k,pr[0]);
   h+=`<div class="rec"><b>Daily maintenance estimate</b><p>To replace ${+d.toFixed(2)} ${q.u} per day, the calculated amount is about <b>${g(dm)}</b> of ${pr[0]} per day (${g(dm*7)} per week). Split routine additions into small doses or use a dosing pump, and adjust from repeat testing.</p>`;
   if(d>dailyLimit+1e-9)h+=`<p class="high">This estimated daily consumption exceeds the ${dailyLimit} ${q.u}/day planning limit for the selected product. Verify the test, system volume and consumption estimate; do not automatically add the full amount. Follow the current product label.</p>`;
-  const dailyLimit=ReefCalc.maxDailyIncrease(k,pr[0]);if(d>dailyLimit+1e-9)h+=`<p class="high">The estimated daily consumption (${d.toFixed(2)} ${q.u}/day) is above this product’s ${dailyLimit} ${q.u}/day planning limit. Do not automatically add the full calculated amount in one day; verify the tests, volume and consumption estimate, and follow the product label.</p>`;
   if(k==='alk')h+=`<p>For ongoing calcification, calcium consumption is often about ${(d*7).toFixed(0)} ppm per day. This is a comparison for tracking demand, not an instruction to dose calcium automatically or at the same time.</p>`;
   if(k==='ca')h+=`<p>For ongoing calcification, alkalinity consumption is often about ${(d/7).toFixed(2)} dKH per day, which is ${amt(d/7*V*PR.alk.prod[+$('p_alk').value][1],PR.alk.prod[+$('p_alk').value][2])} of ${PR.alk.prod[+$('p_alk').value][0]}.</p>`;
   h+='</div>'}
