@@ -10,7 +10,7 @@
 | Key | Owner | Current purpose / shape |
 |---|---|---|
 | `reef-log` | Water Tracker | JSON array of saved water-test entries. |
-| `reef-tank` | Water Tracker | JSON object containing tank/system settings (including volume and unit-related values). |
+| `reef-tank` | Water Tracker | JSON object containing tank/system settings (including volume and unit-related values). |\n| `reef-charts` | Water Tracker | JSON object of chart visibility/preferences. |\n| `reef-view` | Water Tracker | JSON object of view/panel preferences. |\n| `reef-units` | Water Tracker | Unit preference string (`metric` or `us`). |
 | `reef-charts` | Water Tracker | JSON object of chart visibility/preferences. |
 | `reef-view` | Water Tracker | JSON object of view/panel preferences. |
 | `reef-units` | Water Tracker | Unit preference string (metric or US). |
@@ -26,7 +26,7 @@
 | `fish-own` | Fish Guide | JSON object keyed by fish name; owned state. |
 | `inv-own` | Invert Guide | JSON object keyed by invert name; owned state. |
 
-The Water Tracker also persists chart and view preferences independently. The full transfer page includes keys matching the `reef-`, `rc-`, `fish-` and `inv-` prefixes, so those preferences are included even though they are not all individually enumerated in its explicit key list.
+The full transfer utility uses an explicit allowlist of known application keys. The Coral Guide's temporary `reeftest` storage probe is removed immediately and is not portable user data. New persistent keys must be added to the allowlist, tests and this inventory.
 
 ### IndexedDB
 
@@ -57,7 +57,7 @@ The full transfer page exports:
 - `idb.coralprefs` contains the known `data` entry (and currently can include `fh` if present in the database).
 - `idb.reef-planner` contains the `bg` value.
 - `idb.reef-fish.all` and `idb.reef-inverts.all` contain all records from their keyed stores.
-- The importer recognises this full format, makes a pre-import export, removes known Reef Tools localStorage keys, restores local values, and then writes the known IndexedDB stores.
+- The importer recognises this full format, makes a pre-import export, removes only the explicitly allowlisted Reef Tools localStorage keys, restores local values, and then writes the known IndexedDB stores.
 
 The importer also recognises some older individual-tool backups. Those formats are not equivalent to a full-app backup and may omit photos or other tool data.
 
