@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {validateFull}=require('./reef-data-transfer-core.js');
+const {validateFull,restoreWithRollback}=require('./reef-data-transfer-core.js');
 const LOCAL=['reef-log','reef-tank','rc-prod','rc-vol','fav','own','vr','lt','reefdata','cph','reef-plan','fish-own','inv-own'];
 const IDB=[{n:'coralprefs',s:'s',keys:['data']},{n:'reef-planner',s:'b',keys:['bg']},{n:'reef-fish',s:'p',keyed:true},{n:'reef-inverts',s:'p',keyed:true}];
 const ours=k=>LOCAL.includes(k)||/^(reef-|rc-|fish-|inv-)/.test(k);
@@ -10,23 +10,51 @@ const valid=()=>({app:'reef-tools-data',version:2,exported:'2026-12-21T00:00:00.
   'reef-inverts':{all:[{id:'i1',invert:'Cleaner shrimp',t:2,d:'data:image/png;base64,def'}]}
 }});
 let passed=0;
-function test(name,fn){try{fn();passed++;console.log('PASS '+name)}catch(e){console.error('FAIL '+name+' — '+e.message);process.exitCode=1}}
+async function test(name,fn){try{await fn();passed++;console.log('PASS '+name)}catch(e){console.error('FAIL '+name+' — '+e.message);process.exitCode=1}}
 function accepts(o){return validateFull(o,LOCAL,IDB,ours)}
 function rejects(o,pattern){assert.throws(()=>accepts(o),pattern)}
-test('accepts a complete v2 backup',()=>assert.equal(accepts(valid()),true));
-test('rejects wrong application marker',()=>{const o=valid();o.app='other';rejects(o,/Unsupported or incomplete/)});
-test('rejects unsupported backup version',()=>{const o=valid();o.version=3;rejects(o,/Unsupported or incomplete/)});
-test('rejects malformed local data map',()=>{const o=valid();o.local=[];rejects(o,/Unsupported or incomplete/)});
-test('rejects unknown local storage keys',()=>{const o=valid();o.local['user-secret']='x';rejects(o,/unsupported local data item/)});
-test('rejects non-string local storage values',()=>{const o=valid();o.local['reef-log']=[];rejects(o,/unsupported local data item/)});
-test('requires every known IndexedDB store payload',()=>{const o=valid();delete o.idb['reef-fish'];rejects(o,/missing reef-fish/)});
-test('rejects malformed photo arrays',()=>{const o=valid();o.idb['reef-fish'].all={};rejects(o,/photo list/)});
-test('rejects photo records without IDs',()=>{const o=valid();delete o.idb['reef-fish'].all[0].id;rejects(o,/photo record/)});
-test('rejects photo records without owners',()=>{const o=valid();delete o.idb['reef-fish'].all[0].fish;rejects(o,/photo record/)});
-test('rejects photo records without image data',()=>{const o=valid();delete o.idb['reef-inverts'].all[0].d;rejects(o,/photo record/)});
-test('rejects null photo timestamps',()=>{const o=valid();o.idb['reef-fish'].all[0].t=null;rejects(o,/photo record/)});
-test('rejects string photo timestamps',()=>{const o=valid();o.idb['reef-fish'].all[0].t='123';rejects(o,/photo record/)});
-test('accepts legacy invert records using fish owner field',()=>{const o=valid();o.idb['reef-inverts'].all[0]={id:'i2',fish:'Legacy invert',t:2,d:'data:image/png;base64,xyz'};assert.equal(accepts(o),true)});
-test('rejects malformed Coral Guide snapshot',()=>{const o=valid();o.idb.coralprefs.data=[];rejects(o,/Coral Guide backup is invalid/)});
-test('rejects non-string Planner background photo',()=>{const o=valid();o.idb['reef-planner'].bg={};rejects(o,/Coral Planner photo is invalid/)});
-console.log('\n'+passed+'/14 data-transfer validation tests passed.');
+(async()=>{
+await test('accepts a complete v2 backup',()=>assert.equal(accepts(valid()),true));
+await test('rejects wrong application marker',()=>{const o=valid();o.app='other';rejects(o,/Unsupported or incomplete/)});
+await test('rejects unsupported backup version',()=>{const o=valid();o.version=3;rejects(o,/Unsupported or incomplete/)});
+await test('rejects malformed local data map',()=>{const o=valid();o.local=[];rejects(o,/Unsupported or incomplete/)});
+await test('rejects unknown local storage keys',()=>{const o=valid();o.local['user-secret']='x';rejects(o,/unsupported local data item/)});
+await test('rejects non-string local storage values',()=>{const o=valid();o.local['reef-log']=[];rejects(o,/unsupported local data item/)});
+await test('requires every known IndexedDB store payload',()=>{const o=valid();delete o.idb['reef-fish'];rejects(o,/missing reef-fish/)});
+await test('rejects malformed photo arrays',()=>{const o=valid();o.idb['reef-fish'].all={};rejects(o,/photo list/)});
+await test('rejects photo records without IDs',()=>{const o=valid();delete o.idb['reef-fish'].all[0].id;rejects(o,/photo record/)});
+await test('rejects photo records without owners',()=>{const o=valid();delete o.idb['reef-fish'].all[0].fish;rejects(o,/photo record/)});
+await test('rejects photo records without image data',()=>{const o=valid();delete o.idb['reef-inverts'].all[0].d;rejects(o,/photo record/)});
+await test('rejects null photo timestamps',()=>{const o=valid();o.idb['reef-fish'].all[0].t=null;rejects(o,/photo record/)});
+await test('rejects string photo timestamps',()=>{const o=valid();o.idb['reef-fish'].all[0].t='123';rejects(o,/photo record/)});
+await test('accepts legacy invert records using fish owner field',()=>{const o=valid();o.idb['reef-inverts'].all[0]={id:'i2',fish:'Legacy invert',t:2,d:'data:image/png;base64,xyz'};assert.equal(accepts(o),true)});
+await test('rejects malformed Coral Guide snapshot',()=>{const o=valid();o.idb.coralprefs.data=[];rejects(o,/Coral Guide backup is invalid/)});
+await test('rejects non-string Planner background photo',()=>{const o=valid();o.idb['reef-planner'].bg={};rejects(o,/Coral Planner photo is invalid/)});
+await test('restores previous data after simulated IndexedDB failure',async()=>{
+ const before={local:{'reef-log':'old'},idb:{fish:'old'}},incoming={local:{'reef-log':'new'},idb:{fish:'new'}};
+ const state={local:'old',idb:'old'};let writes=0;
+ await assert.rejects(()=>restoreWithRollback(incoming,before,{
+  writeLocal(data){state.local=data['reef-log']},
+  async writeIdb(data){writes++;if(writes===1)throw new Error('simulated IndexedDB quota failure');state.idb=data.fish}
+ }),/previous browser data was restored/);
+ assert.deepEqual(state,{local:'old',idb:'old'});assert.equal(writes,2);
+});
+await test('reports incomplete rollback when recovery write also fails',async()=>{
+ const before={local:{'reef-log':'old'},idb:{fish:'old'}},incoming={local:{'reef-log':'new'},idb:{fish:'new'}};
+ let writes=0;
+ await assert.rejects(()=>restoreWithRollback(incoming,before,{
+  writeLocal(){},
+  async writeIdb(){writes++;throw new Error(writes===1?'initial write failed':'rollback write failed')}
+ }),/Automatic rollback was incomplete/);
+ assert.equal(writes,2);
+});
+await test('completes restore when both storage writes succeed',async()=>{
+ const incoming={local:{'reef-log':'new'},idb:{fish:'new'}},state={};
+ await restoreWithRollback(incoming,{},{
+  writeLocal(data){state.local=data['reef-log']},
+  async writeIdb(data){state.idb=data.fish}
+ });
+ assert.deepEqual(state,{local:'new',idb:'new'});
+});
+console.log('\\n'+passed+'/19 data-transfer tests passed.');
+})().catch(e=>{console.error(e);process.exitCode=1});
