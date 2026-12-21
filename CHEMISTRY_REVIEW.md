@@ -41,11 +41,20 @@ Randy's *Optimal Parameters for a Coral Reef Aquarium* gives broader general ree
 
 **Action:** Do not simply replace the app's ranges with Randy's. Establish the evidence and rationale for each coral-group-specific range, distinguish a practical target from an acceptable range, and show users that stability and tank context matter. Record source, date and confidence for every range.
 
-### 2. Nutrient ranges need a separate review
+### 2. Nutrient ranges — preliminary review implemented
 
-The Tracker currently has low nitrate/phosphate ideal ranges that differ from the broad ranges in Randy's older *Optimal Parameters* article. His nutrient recommendations have also been discussed and updated in later Reef2Reef material.
+The Tracker now uses these practical operating bands (NO₃ / PO₄):
+- Soft: 2–10 ppm / 0.03–0.10 ppm.
+- LPS: 2–10 ppm / 0.03–0.10 ppm.
+- Mixed: 2–10 ppm / 0.03–0.10 ppm (broadened from 2–5 / 0.03–0.05).
+- SPS: 1–5 ppm / 0.01–0.05 ppm, retained as a narrower, conservative operating preference rather than a biological boundary.
+- FOWLR: 0–20 ppm / 0–0.20 ppm, retained as a broad fish-only guide.
 
-**Action:** Reconcile nitrate and phosphate targets with newer sources, distinguish low-nutrient systems from general mixed reefs, and avoid presenting a single nitrate:phosphate ratio as a universal target. Do not change the app's targets until the review is complete.
+The tolerated bands remain unchanged. The Tracker now distinguishes preferred-band readings from readings outside the broader tolerated guide, and its nutrient advice no longer prescribes automatic water changes, extra feeding or media changes from a single result. It advises confirmation, attention to livestock condition and gradual changes. It also states that a fixed nitrate:phosphate ratio is not a universal target and that zero/undetectable results are not automatically harmful.
+
+**Important evidence context:** Randy Holmes-Farley's 2025 *Randy’s Thoughts on Nutrient Target Ranges* describes his personal approach for a mature mixed reef as nitrate 5–50 ppm and phosphate 0.06–0.3 ppm, while explicitly noting that coral types, ammonia availability and particulate foods affect interpretation. These app bands are narrower practical starting points for group-based tracking, not a claim that Randy recommends those exact bands or that one range suits every aquarium. The 2024 discussion of 2–10 ppm nitrate and 0.03–0.1 ppm phosphate is also useful context. See [RHF nutrient target article](https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/).
+
+**Remaining action:** Validate each group-specific band against additional current sources and experienced-aquarist feedback before marking the nutrient claims as fully verified. Do not use nutrient ratios as a universal dosing target.
 
 ### 3. The chemistry-page “fix-it order” is too absolute
 
