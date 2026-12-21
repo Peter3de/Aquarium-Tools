@@ -134,7 +134,7 @@ async function handle(txt,name){
   else if(o.app==='reef-coral-planner') MSG('This is a Coral Planner backup. Restore it on the Coral Planner page with its own Restore backup button.');
   else if(o.fav!==undefined&&o.own!==undefined) applyCoral(o);
   else MSG('That file was not recognised.');
- }catch(e){MSG('Import failed: '+e.message+'. If a safety copy was downloaded, your data from before the attempt is in that file.')}
+ }catch(e){MSG('Import failed: '+e.message)}
 }
 $('imp').onclick=function(){$('file').click()};
 $('file').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){handle(String(r.result),f.name)};r.readAsText(f)};
