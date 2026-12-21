@@ -1,0 +1,26 @@
+(function(root,factory){
+  var api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  if(root)root.ReefDataTransferCore=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  function validateFull(o,localKeys,idbDefs,isOwnedLocalKey){
+    if(!o||o.app!=='reef-tools-data'||o.version!==2||!o.local||typeof o.local!=='object'||Array.isArray(o.local)||!o.idb||typeof o.idb!=='object'||Array.isArray(o.idb))throw new Error('Unsupported or incomplete Reef Tools backup. No data has been changed.');
+    Object.keys(o.local).forEach(function(k){if(!isOwnedLocalKey(k)||typeof o.local[k]!=='string')throw new Error('The backup contains an unsupported local data item ('+k+'). No data has been changed.')});
+    idbDefs.forEach(function(d){
+      var src=o.idb[d.n];if(!src||typeof src!=='object'||Array.isArray(src))throw new Error('The backup is missing '+d.n+'. No data has been changed.');
+      if(d.keyed){
+        if(!Array.isArray(src.all))throw new Error('The photo list in '+d.n+' is invalid. No data has been changed.');
+        src.all.forEach(function(v){
+          var owner=d.n==='reef-fish'?v&&v.fish:(v&&(v.invert||v.fish));
+          if(!v||typeof v!=='object'||typeof v.id!=='string'||!v.id||typeof owner!=='string'||!owner||typeof v.d!=='string'||!v.d||!isFinite(+v.t))throw new Error('A photo record in '+d.n+' is invalid. No data has been changed.');
+        });
+      }else{
+        d.keys.forEach(function(k){if(src[k]!==undefined&&k==='data'&&(!src[k]||typeof src[k]!=='object'||Array.isArray(src[k])))throw new Error('The Coral Guide backup is invalid. No data has been changed.')});
+        if(d.n==='reef-planner'&&src.bg!==undefined&&typeof src.bg!=='string')throw new Error('The Coral Planner photo is invalid. No data has been changed.');
+      }
+    });
+    return true;
+  }
+  return {validateFull:validateFull};
+});
