@@ -32,6 +32,24 @@ await test('rejects string photo timestamps',()=>{const o=valid();o.idb['reef-fi
 await test('accepts legacy invert records using fish owner field',()=>{const o=valid();o.idb['reef-inverts'].all[0]={id:'i2',fish:'Legacy invert',t:2,d:'data:image/png;base64,xyz'};assert.equal(accepts(o),true)});
 await test('rejects malformed Coral Guide snapshot',()=>{const o=valid();o.idb.coralprefs.data=[];rejects(o,/Coral Guide backup is invalid/)});
 await test('rejects non-string Planner background photo',()=>{const o=valid();o.idb['reef-planner'].bg={};rejects(o,/Coral Planner photo is invalid/)});
+await test('restores previous data after simulated localStorage quota failure',async()=>{
+ const before={local:{'reef-log':'old'},idb:{fish:'old'}},incoming={local:{'reef-log':'new'},idb:{fish:'new'}};
+ const state={local:'old',idb:'old'};let writes=0;
+ await assert.rejects(()=>restoreWithRollback(incoming,before,{
+  writeLocal(data){writes++;if(writes===1){state.local=data['reef-log'];throw new Error('simulated localStorage quota failure')}state.local=data['reef-log']},
+  async writeIdb(data){state.idb=data.fish}
+ }),/previous browser data was restored/);
+ assert.deepEqual(state,{local:'old',idb:'old'});assert.equal(writes,2);
+});
+await test('reports incomplete rollback after simulated localStorage recovery failure',async()=>{
+ const before={local:{'reef-log':'old'},idb:{fish:'old'}},incoming={local:{'reef-log':'new'},idb:{fish:'new'}};
+ let writes=0;const state={idb:'old'};
+ await assert.rejects(()=>restoreWithRollback(incoming,before,{
+  writeLocal(data){writes++;if(writes===1)throw new Error('initial localStorage failure');throw new Error('rollback localStorage failure')},
+  async writeIdb(data){state.idb=data.fish}
+ }),/Automatic rollback was incomplete/);
+ assert.equal(writes,2);assert.equal(state.idb,'old');
+});
 await test('restores previous data after simulated IndexedDB failure',async()=>{
  const before={local:{'reef-log':'old'},idb:{fish:'old'}},incoming={local:{'reef-log':'new'},idb:{fish:'new'}};
  const state={local:'old',idb:'old'};let writes=0;
