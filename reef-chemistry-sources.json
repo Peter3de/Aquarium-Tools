@@ -218,7 +218,23 @@
       ],
       "use": "Reference for distinction between manufacturer/air PAR and underwater aquarium measurements.",
       "caution": "Lighting evidence only; not a water-chemistry authority."
+    },
+    {
+      "id": "RHF-NUTRIENT-TARGETS-2025",
+      "author": "Randy Holmes-Farley",
+      "title": "Randy’s Thoughts on Nutrient Target Ranges",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/",
+      "topics": [
+        "nitrate",
+        "phosphate",
+        "nutrient targets",
+        "nutrient export",
+        "nutrient availability"
+      ],
+      "use": "Current context for nutrient-target variability; gives a personal operating approach for mature mixed reefs of nitrate 5–50 ppm and phosphate 0.06–0.3 ppm, while explaining that coral types, ammonia availability and particulate foods matter.",
+      "caution": "This is a mature mixed-reef approach, not a universal target or a direct specification for every coral group. It differs from narrower operating bands used by this app; present both context and uncertainty rather than claiming consensus."
     }
   ],
-  "claimReviewStatus": "Sources identified; individual chemistry claims and calculator factors have not yet all been independently revalidated against every current source. See CHEMISTRY_REVIEW.md."
+  "claimReviewStatus": "Nutrient ranges received a preliminary source review and wording update; this is not a completed claim-by-claim scientific validation. See CHEMISTRY_REVIEW.md."
 }
