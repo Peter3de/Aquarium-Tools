@@ -30,3 +30,9 @@ Notes
   Coral Planner pages may not see data saved in the Tracker and Coral Guide.
 * Visitors' readings, photos, layouts and lists are saved in their own browser
   only. Nothing is sent anywhere. No account or AI service is needed.
+* reef-par-sources.json records the evidence basis and confidence for each
+  PAR-light preset. Preset heatmaps are model estimates, not measured tank maps.
+* reef-content-review.json tracks species-level source verification.
+  CONTENT_REVIEW.md defines the review process. Species care records without
+  individual sources and review dates remain general guidance, not verified
+  species-specific recommendations.
