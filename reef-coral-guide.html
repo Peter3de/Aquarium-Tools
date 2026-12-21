@@ -203,7 +203,7 @@ function pos(i){var r=PP[i],lo=r[0],hi=r[1],k=.008,m,s='<div class="ph"><h3>Posi
 var P0=gFx()?parUnder(0):null;
 if(P0==null){m=(hi<=120?"Lower third of the tank, or shaded rockwork":hi<=250?"Middle of the tank":"Upper third, close to the light")+". Choose your light at the top of the page to get a depth in cm."}
 else{var b=gBand(parUnder,lo,hi);
-if(P0<lo)m="Too dim for this coral. Your light gives an estimated +Math.round(P0)+" PAR even at the surface directly under a light.";
+if(P0<lo)m="Too dim for this coral. Your light gives an estimated "+Math.round(P0)+" PAR even at the surface directly under a light.";
 else if(!b)m="Too bright for this coral, even at the bottom. Lower the intensity or raise the light.";
 else{var top=b[0],bot=b[1],f=(top+bot)/2/L.cm,z=f<.33?"upper third":f<.66?"middle":"lower third";m=Math.round(top)+"–"+Math.round(bot)+" cm ("+Math.round(top*.394)+"–"+Math.round(bot*.394)+" in) below the surface directly under a light, in the "+z+" of your tank. Between lights or near the glass, place it a little higher. The Coral Planner shows the light at each spot."}}
 return s+'<dt>Position</dt><dd>'+m+'</dd></dl><p>Acclimate new corals at about half the target PAR for two weeks.</p></div>'}
