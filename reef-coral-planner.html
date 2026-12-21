@@ -266,23 +266,23 @@ function drawCorals(){var g=$('cz');if(!g)return;var fs=+$('svg').style.getPrope
  +(k===sel?'<circle cx="'+c.x+'" cy="'+c.d+'" r="'+(r*1.45)+'" fill="none" stroke="currentColor" stroke-width="'+(r*.12)+'"/>':'')
  +'<text x="'+c.x+'" y="'+(c.d+r+fs*1.1)+'" font-size="'+fs+'" text-anchor="middle" fill="currentColor" stroke="#0b2a52" stroke-width="'+(fs/6)+'" paint-order="stroke" style="pointer-events:none">'+esc(cc[0].split(' ').slice(0,2).join(' '))+'</text></g>'});
  g.innerHTML=o}
-function drawLegend(){$('leg').innerHTML=[['#3b4a6b','Under 50 PAR'],['#2f9e8f','50–150: soft and LPS'],['#d9a21b','150–250: Montipora and bright LPS'],['#d6226f','250–450: Acropora and SPS'],['#8a1fa8','Over 450']].map(function(a){return '<span><i style="background:'+a[0]+'"></i>'+a[1]+'</span>'}).join('')+'<span>Ring: green good, amber slightly off, red wrong. Dashed ring: too close to a neighbour.</span>'}
+function drawLegend(){$('leg').innerHTML=[['#3b4a6b','Estimated under 50 PAR'],['#2f9e8f','Estimated 50–150: soft and LPS'],['#d9a21b','Estimated 150–250: Montipora and bright LPS'],['#d6226f','Estimated 250–450: Acropora and SPS'],['#8a1fa8','Estimated over 450']].map(function(a){return '<span><i style="background:'+a[0]+'"></i>'+a[1]+'</span>'}).join('')+'<span>Ring: green good, amber slightly off, red wrong. Dashed ring: too close to a neighbour.</span>'}
 function render(){clampAll();rescale();initSvg();drawHeat();drawCorals();drawLegend();showDetail();showList();fields()}
 // ---------- panels ----------
 function advice(k){var c=S.placed[k],j=c.j,p=parAt(c.x,c.d),st=stat(j,p),r=PP[j],t='';
- if(st.k==='ok')t='Light here is about '+Math.round(p)+' PAR, inside this coral’s range of '+r[0]+'–'+r[1]+'.';
- else{t='Light here is about '+Math.round(p)+' PAR, but it needs '+r[0]+'–'+r[1]+'. ';var dr=depthRange(j,c.x);
+ if(st.k==='ok')t='Estimated light here is about '+Math.round(p)+' PAR, inside this coral’s range of '+r[0]+'–'+r[1]+'.';
+ else{t='Estimated light here is about '+Math.round(p)+' PAR, but it needs '+r[0]+'–'+r[1]+'. ';var dr=depthRange(j,c.x);
   if(dr)t+='At this spot along the tank, try '+dr[0]+'–'+dr[1]+' cm below the surface.';
   else{var b=bestSpot(j,k);t+='No depth here suits it. Try about '+Math.round(b.x)+' cm from the left and '+Math.round(b.d)+' cm down.'}}
  return t}
 function showDetail(){var el=$('detail');if(sel<0||!S.placed[sel]){el.innerHTML='<h3>Selected coral</h3><p>Add a coral, then drag it into place. Select a coral to see advice for that spot.</p>';return}
  var c=S.placed[sel],cc=C[c.j],p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(sel);
- var h='<h3>'+esc(cc[0])+'</h3><p class="sci">'+esc(cc[1])+' · '+esc(cc[2])+'</p><dl><dt>Position</dt><dd>'+Math.round(c.x)+' cm from the left, '+Math.round(c.d)+' cm down</dd><dt>Light here</dt><dd>about '+Math.round(p)+' PAR ('+st.t.toLowerCase()+')</dd><dt>Needs</dt><dd>'+PP[c.j][0]+'–'+PP[c.j][1]+' PAR</dd><dt>Flow</dt><dd>'+esc(cc[8])+'</dd></dl><p>'+advice(sel)+'</p>';
+ var h='<h3>'+esc(cc[0])+'</h3><p class="sci">'+esc(cc[1])+' · '+esc(cc[2])+'</p><dl><dt>Position</dt><dd>'+Math.round(c.x)+' cm from the left, '+Math.round(c.d)+' cm down</dd><dt>Estimated light here</dt><dd>about '+Math.round(p)+' PAR ('+st.t.toLowerCase()+')</dd><dt>Needs</dt><dd>'+PP[c.j][0]+'–'+PP[c.j][1]+' PAR</dd><dt>Flow</dt><dd>'+esc(cc[8])+'</dd></dl><p>'+advice(sel)+'</p>';
  if(nb.length)h+='<p><b>Too close:</b> '+nb.map(function(n){return esc(n.n)+' ('+Math.round(n.dist)+' cm away, keep '+n.r+' cm or more)'}).join('; ')+'.</p>';
  h+='<p class="mu">'+esc(N[CL[c.j]]||'')+'</p><div class="row"><button class="btn" id="rm" type="button">Remove this coral</button></div>';
  el.innerHTML=h;$('rm').onclick=function(){S.placed.splice(sel,1);sel=-1;save();render()}}
 function showList(){var el=$('list');if(!S.placed.length){el.innerHTML='';return}
- var h='<div class="w"><table><tr><th>Coral</th><th>Depth</th><th>From left</th><th>PAR</th><th>Status</th></tr>';
+ var h='<div class="w"><table><tr><th>Coral</th><th>Depth</th><th>From left</th><th>Estimated PAR</th><th>Status</th></tr>';
  S.placed.forEach(function(c,k){var p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(k).length;h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+Math.round(c.d)+' cm</td><td>'+Math.round(c.x)+' cm</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb?', crowded':'')+'</td></tr>'});
  el.innerHTML=h+'</table></div>'}
 function fields(){$('len').value=S.len;$('dep').value=S.dep;$('nl').value=S.n;$('hh').value=S.H;$('lsel').value=S.li;$('pct').value=S.pct;$('par').value=S.par;$('ov').value=S.ov;
