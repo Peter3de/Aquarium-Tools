@@ -192,7 +192,7 @@ function maint(k,x,V){
  const dt=$('dt').value,prev=LOG.filter(e=>e.d<dt&&e.v[k]!=null).sort((a,b)=>b.d.localeCompare(a.d))[0];
  if(!prev)return null;const days=(new Date(dt)-new Date(prev.d))/864e5;if(days<.5)return null;
  const c=(prev.v[k]-x)/days;if(c<=0)return null;const p=P.find(q=>q.k===k);
- return `${p.n}: dropping about ${c.toFixed(k==='alk'?2:1)} ${p.u} per day since ${prev.d}. Maintenance dose is roughly ${f(c*V*F[k])} of ${CH[k]} per day, split into several small doses or a dosing pump. This assumes you added nothing in between; if you did, real use is higher.`}
+ return `${p.n}: dropping about ${c.toFixed(k==='alk'?2:1)} ${p.u} per day since ${prev.d}. Maintenance dose is roughly ${f(c*V*F[k])} of ${CH[k]} per day, split into several small doses or a dosing pump. This is only a net-change estimate and assumes no dosing, water changes or other inputs/outputs between tests. If anything changed the parameter in between, the estimate may not represent actual biological consumption.`}
 
 function update(){
  const V=vol(),val={},recs=[];
