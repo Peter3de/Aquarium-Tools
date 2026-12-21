@@ -54,7 +54,11 @@ The tolerated bands remain unchanged. The Tracker now distinguishes preferred-ba
 
 **Important evidence context:** Randy Holmes-Farley's 2025 *Randy’s Thoughts on Nutrient Target Ranges* describes his personal approach for a mature mixed reef as nitrate 5–50 ppm and phosphate 0.06–0.3 ppm, while explicitly noting that coral types, ammonia availability and particulate foods affect interpretation. These app bands are narrower practical starting points for group-based tracking, not a claim that Randy recommends those exact bands or that one range suits every aquarium. The 2024 discussion of 2–10 ppm nitrate and 0.03–0.1 ppm phosphate is also useful context. See [RHF nutrient target article](https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/).
 
-**Remaining action:** Validate each group-specific band against additional current sources and experienced-aquarist feedback before marking the nutrient claims as fully verified. Do not use nutrient ratios as a universal dosing target.
+**Export-method review implemented:** The Chemistry guide now distinguishes organic carbon dosing from granular activated carbon, explains that carbon dosing is not a predictable nitrate/phosphate dose formula, and covers skimmer/aeration risks, mechanical particulate capture, macroalgae harvest, phosphate-binding media and water-change limitations. It warns against treating methods as interchangeable or escalating from a single test. Sources added: Randy Holmes-Farley’s *Nitrate in the Reef Aquarium* and Bulk Reef Supply’s nutrient-control safety guidance.
+
+**Other corrections:** Removed the implication that low magnesium must always be dosed first; it is assessed independently. Rewrote the precipitation explanation to describe saturation, pH, temperature, local concentration and dosing conditions rather than claiming that high calcium plus high alkalinity alone triggers precipitation. Corrected the help text that implied a fixed calcium/alkalinity pairing and mandatory correction order.
+
+**Remaining action:** Validate each group-specific band and export-method claim against additional independent sources and experienced-aquarist feedback before marking the claims fully verified. Do not use nutrient ratios or a universal carbon dose as a dosing target.
 
 ### 3. The chemistry-page “fix-it order” is too absolute
 
