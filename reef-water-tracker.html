@@ -127,7 +127,7 @@ soft:{...N,temp:[24,26,22,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.3,7.9,
 lps:{...N,temp:[24,26,23,28],sal:[34,35,s2p(1.024),s2p(1.027)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,9],ca:[400,450,380,470],mg:[1280,1380,1250,1420],no3:[2,10,1,15],po4:[.03,.1,.02,.15]},
 sps:{...N,temp:[25,26,24,27],sal:[34,35,s2p(1.024),s2p(1.026)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,8.5],ca:[420,450,400,470],mg:[1300,1400,1280,1420],no3:[1,5,.5,10],po4:[.01,.05,.005,.1]},
 mixed:{...N,temp:[25,26,24,27],sal:[34,35,s2p(1.024),s2p(1.026)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,8.5],ca:[420,440,400,460],mg:[1300,1380,1280,1420],no3:[2,5,1,10],po4:[.03,.05,.02,.1]},
-fowlr:{...N,temp:[24,27,23,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.4,8,8.5],alk:[7,11,6,12],ca:[380,450,350,480],mg:[1250,1400,1200,1450],no3:[0,20,0,40],po4:[0,.2,0,.5]}};
+fowlr:{...N,temp:[24,27,23,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.4,8,8.5],alk:[7,11,6,12],ca:[350,450,350,480],mg:[1150,1350,1150,1450],no3:[0,20,0,40],po4:[0,.2,0,.5]}};
 const G=[['mixed','Mixed reef'],['soft','Soft corals'],['lps','LPS'],['sps','SPS'],['fowlr','Fish only']];
 const TK=[["30 × 30 × 30 cm nano cube",30,30,30],["45 × 45 × 45 cm cube",45,45,45],["60 × 45 × 45 cm",60,45,45],["90 × 45 × 45 cm",90,45,45],["120 × 50 × 50 cm",120,50,50],["4 × 2 × 2 ft (122 × 61 × 61 cm)",122,61,61],["5 × 2 × 2 ft (152 × 61 × 61 cm)",152,61,61],["6 × 2 × 2 ft (183 × 61 × 61 cm)",183,61,61],["6 × 3 × 2.5 ft (183 × 91 × 76 cm)",183,91,76],["8 × 3 × 2.5 ft (244 × 91 × 76 cm)",244,91,76]];
 const F=ReefCalc.PURE_FACTORS,M=ReefCalc.PARAMETER_DAILY_LIMITS;
@@ -165,7 +165,7 @@ function vol(){const l=inL(parseFloat($('lit').value));if(l>0)return l;return D[
 function ranges(){P.forEach(p=>{const r=R[GP][p.k],z=p.k==='nh3'||p.k==='no2';const ue=$('u_'+p.k);if(ue)ue.textContent=un(p);$('ri_'+p.k).textContent=z?'0':rg(p,r[0],r[1])+(r[4]?' (optimal '+rg(p,r[4],r[5])+')':'');$('rt_'+p.k).textContent=z?'under 0.1 ppm':rg(p,r[2],r[3])});
  $('dr').textContent=TD();
  document.querySelectorAll('.chip[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GP));
- const nf=GP==='fowlr'||GP==='mixed';$('gl').href=GURL+(nf?'':'#'+GP);$('gl').textContent=nf?'Coral Guide':'See '+G.find(g=>g[0]===GP)[1]+' in the Guide';$('gn').textContent=GP==='mixed'?'Mixed reef uses the narrowest overlap of the Soft, LPS and SPS ranges, so every coral group is covered. ':''}
+ const nf=GP==='fowlr'||GP==='mixed';$('gl').href=GURL+(nf?'':'#'+GP);$('gl').textContent=nf?'Coral Guide':'See '+G.find(g=>g[0]===GP)[1]+' in the Guide';$('gn').textContent=GP==='mixed'?'Mixed reef uses the narrowest overlap of the Soft, LPS and SPS ranges, so every coral group is covered. ':GP==='fowlr'?'For fish-only systems, calcium and magnesium are usually monitored rather than routinely dosed. Live rock, coralline algae and calcareous invertebrates can still use them; dose only when reliable tests and livestock demand justify it. ':''}
 
 function dose(k,d,V){const p=ReefCalc.planDose(k,d,V);return{days:p.days,tot:p.total,per:p.perDay}}
 function split(k,d,V,u){const o=dose(k,d,V);return `Raise by ${d.toFixed(k==='alk'?1:0)} ${u}. Dissolve about ${f(o.tot)} of ${CH[k]} in total, added over ${o.days} day${o.days>1?'s':''} (${f(o.per)} per day, never more than +${M[k]} ${u} per day). Retest 24 hours after each dose.`}
