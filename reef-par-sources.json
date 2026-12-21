@@ -92,13 +92,13 @@
     },
     {
       "name": "AquaIllumination Prime 16 HD",
-      "basis": "BRS model-specific underwater testing informs coverage and setup; the current single-point model anchor is still an approximation, not a copied BRS grid cell.",
+      "basis": "BRS underwater testing of the earlier Prime HD generation provides related setup/coverage context; the current single-point 16HD model anchor remains an approximation, not a copied BRS reading.",
       "confidence": "Medium-low",
       "sourceIds": [
         "brs-prime",
         "ai-prime"
       ],
-      "caution": "BRS tested Prime HD configurations; settings, generation, mounting height, water depth and tank geometry matter."
+      "caution": "The BRS test is for Prime HD; generation, spectrum, settings, mounting height, water depth and tank geometry may differ from the Prime 16HD."
     },
     {
       "name": "AquaIllumination Hydra 32",
