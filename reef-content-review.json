@@ -19,7 +19,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-002",
@@ -29,7 +40,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-003",
@@ -39,7 +61,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-004",
@@ -49,7 +82,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-005",
@@ -59,7 +103,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-006",
@@ -69,7 +124,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-007",
@@ -79,7 +145,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-008",
@@ -89,7 +166,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-009",
@@ -99,7 +187,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-010",
@@ -109,7 +208,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-011",
@@ -119,7 +229,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-012",
@@ -129,7 +250,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-013",
@@ -139,7 +271,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-014",
@@ -149,7 +292,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-015",
@@ -159,7 +313,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-016",
@@ -169,7 +334,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-017",
@@ -179,7 +355,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-018",
@@ -189,7 +376,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-019",
@@ -199,7 +397,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-020",
@@ -209,7 +418,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-021",
@@ -219,7 +439,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-022",
@@ -229,7 +460,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-023",
@@ -239,7 +481,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-024",
@@ -249,7 +502,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-025",
@@ -259,7 +523,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-026",
@@ -269,7 +544,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-027",
@@ -279,7 +565,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-028",
@@ -289,7 +586,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-029",
@@ -299,7 +607,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-030",
@@ -309,7 +628,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-031",
@@ -319,7 +649,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-032",
@@ -329,7 +670,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-033",
@@ -339,7 +691,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-034",
@@ -349,7 +712,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-035",
@@ -359,7 +733,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-036",
@@ -369,7 +754,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-037",
@@ -379,7 +775,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-038",
@@ -389,7 +796,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-039",
@@ -399,7 +817,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-040",
@@ -409,7 +838,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-041",
@@ -419,7 +859,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "coral-042",
@@ -429,7 +880,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-001",
@@ -439,7 +901,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-002",
@@ -449,7 +922,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-003",
@@ -459,7 +943,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-004",
@@ -469,7 +964,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-005",
@@ -479,7 +985,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-006",
@@ -489,7 +1006,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-007",
@@ -499,7 +1027,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-008",
@@ -509,7 +1048,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-009",
@@ -519,7 +1069,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-010",
@@ -529,7 +1090,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-011",
@@ -539,7 +1111,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-012",
@@ -549,7 +1132,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-013",
@@ -559,7 +1153,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-014",
@@ -569,7 +1174,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-015",
@@ -579,7 +1195,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-016",
@@ -589,7 +1216,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-017",
@@ -599,7 +1237,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-018",
@@ -609,7 +1258,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-019",
@@ -619,7 +1279,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-020",
@@ -629,7 +1300,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-021",
@@ -639,7 +1321,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-022",
@@ -649,7 +1342,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-023",
@@ -659,7 +1363,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-024",
@@ -669,7 +1384,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-025",
@@ -679,7 +1405,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-026",
@@ -689,7 +1426,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-027",
@@ -699,7 +1447,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-028",
@@ -709,7 +1468,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-029",
@@ -719,7 +1489,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "fish-030",
@@ -729,7 +1510,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-001",
@@ -739,7 +1531,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-002",
@@ -749,7 +1552,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-003",
@@ -759,7 +1573,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-004",
@@ -769,7 +1594,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-005",
@@ -779,7 +1615,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-006",
@@ -789,7 +1636,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-007",
@@ -799,7 +1657,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-008",
@@ -809,7 +1678,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-009",
@@ -819,7 +1699,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-010",
@@ -829,7 +1720,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-011",
@@ -839,7 +1741,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-012",
@@ -849,7 +1762,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-013",
@@ -859,7 +1783,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-014",
@@ -869,7 +1804,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-015",
@@ -879,7 +1825,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-016",
@@ -889,7 +1846,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-017",
@@ -899,7 +1867,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     },
     {
       "id": "invert-018",
@@ -909,7 +1888,18 @@
       "reviewStatus": "pending",
       "sources": [],
       "lastReviewed": null,
-      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
     }
   ]
 }
