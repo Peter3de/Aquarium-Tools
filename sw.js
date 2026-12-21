@@ -1,4 +1,4 @@
-const CACHE = 'reef-tools-v7';
+const CACHE = 'reef-tools-v8';;
 const CORE = [
   './',
   './index.html',
@@ -14,6 +14,8 @@ const CORE = [
   './pwa-register.js',
   './reef-calculation-engine.js',
   './reef-calculation-tests.js',
+  './reef-par-sources.json',
+  './reef-content-review.json',
   './fonts/Figtree.ttf',
   './fonts/BricolageGrotesque.ttf',
   './icons/icon-192.png',
