@@ -10,10 +10,10 @@
 | Key | Owner | Current purpose / shape |
 |---|---|---|
 | `reef-log` | Water Tracker | JSON array of saved water-test entries. |
-| `reef-tank` | Water Tracker | JSON object containing tank/system settings (including volume and unit-related values). |\n| `reef-charts` | Water Tracker | JSON object of chart visibility/preferences. |\n| `reef-view` | Water Tracker | JSON object of view/panel preferences. |\n| `reef-units` | Water Tracker | Unit preference string (`metric` or `us`). |
+| `reef-tank` | Water Tracker | JSON object containing tank/system settings (including volume and unit-related values). |
 | `reef-charts` | Water Tracker | JSON object of chart visibility/preferences. |
 | `reef-view` | Water Tracker | JSON object of view/panel preferences. |
-| `reef-units` | Water Tracker | Unit preference string (metric or US). |
+| `reef-units` | Water Tracker | Unit preference string (`metric` or `us`). |
 | `rc-prod` | Water Chemistry | JSON object mapping chemical groups to selected product indices. |
 | `rc-vol` | Water Chemistry | System volume value. |
 | `fav` | Coral Guide | JSON object keyed by coral name; favourite state. |
