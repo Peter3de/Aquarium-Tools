@@ -1,0 +1,30 @@
+name: Reef Tools data-transfer tests
+
+on:
+  push:
+    branches: [reef-tools-pro-calculation-fixes]
+    paths:
+      - 'reef-data-transfer-core.js'
+      - 'reef-data-transfer-tests.js'
+      - '.github/workflows/data-transfer-tests.yml'
+  pull_request:
+    paths:
+      - 'reef-data-transfer-core.js'
+      - 'reef-data-transfer-tests.js'
+      - '.github/workflows/data-transfer-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-backup-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run backup validation tests
+        run: node reef-data-transfer-tests.js
