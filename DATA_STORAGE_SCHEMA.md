@@ -32,7 +32,7 @@ The Water Tracker also persists chart and view preferences independently. The fu
 
 | Database | Store | Key strategy | Current contents |
 |---|---|---|---|
-| `coralprefs` | `s` | Out-of-line key; default key `data` | Coral Guide snapshot (same logical snapshot as `reefdata`). A separate `fh` key may hold a File System Access API file handle. |
+| `coralprefs` | `s` | Out-of-line key; default key `data` | Coral Guide snapshot (same logical snapshot as `reefdata`). The full transfer utility exports only the `data` key; any `fh` file handle is device-local and omitted. |
 | `reef-planner` | `b` | Out-of-line key | Planner tank background photo stored at key `bg` (image data URL). |
 | `reef-fish` | `p` | `keyPath: id` | Photo records: `id`, `fish`, `t`, `d` (image data URL). |
 | `reef-inverts` | `p` | `keyPath: id` | Photo records: `id`, `invert`, `t`, `d` (image data URL). Legacy invert records may use `fish` as the owner property and remain readable. |
