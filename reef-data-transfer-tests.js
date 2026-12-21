@@ -18,7 +18,9 @@ await test('accepts a complete v2 backup',()=>assert.equal(accepts(valid()),true
 await test('rejects wrong application marker',()=>{const o=valid();o.app='other';rejects(o,/Unsupported or incomplete/)});
 await test('rejects unsupported backup version',()=>{const o=valid();o.version=3;rejects(o,/Unsupported or incomplete/)});
 await test('rejects malformed local data map',()=>{const o=valid();o.local=[];rejects(o,/Unsupported or incomplete/)});
-await test('rejects unknown local storage keys',()=>{const o=valid();o.local['user-secret']='x';rejects(o,/unsupported local data item/)});\nawait test('rejects unlisted keys that merely share a Reef Tools prefix',()=>{const o=valid();o.local['reef-experimental']='x';rejects(o,/unsupported local data item/)});\nawait test('accepts Water Tracker chart, view and unit preferences',()=>{const o=valid();o.local['reef-charts']='{}';o.local['reef-view']='{}';o.local['reef-units']='metric';assert.equal(accepts(o),true)});
+await test('rejects unknown local storage keys',()=>{const o=valid();o.local['user-secret']='x';rejects(o,/unsupported local data item/)});
+await test('rejects unlisted keys that merely share a Reef Tools prefix',()=>{const o=valid();o.local['reef-experimental']='x';rejects(o,/unsupported local data item/)});
+await test('accepts Water Tracker chart, view and unit preferences',()=>{const o=valid();o.local['reef-charts']='{}';o.local['reef-view']='{}';o.local['reef-units']='metric';assert.equal(accepts(o),true)});
 await test('rejects non-string local storage values',()=>{const o=valid();o.local['reef-log']=[];rejects(o,/unsupported local data item/)});
 await test('requires every known IndexedDB store payload',()=>{const o=valid();delete o.idb['reef-fish'];rejects(o,/missing reef-fish/)});
 await test('rejects malformed photo arrays',()=>{const o=valid();o.idb['reef-fish'].all={};rejects(o,/photo list/)});
