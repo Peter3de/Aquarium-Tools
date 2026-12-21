@@ -97,17 +97,8 @@ async function importFull(o){
  var before=await makeExport();
  // Preserve the pre-import data as a separate file before any destructive writes.
  save('reef-tools-data-before-import-'+stamp()+'.json',before);
- try{
-  writeLocal(o.local);
-  await writeIdb(o.idb);
-  return {skipped:0};
- }catch(err){
-  var rollbackErrors=[];
-  try{writeLocal(before.local)}catch(e){rollbackErrors.push('local data: '+e.message)}
-  try{await writeIdb(before.idb)}catch(e){rollbackErrors.push('photo/database data: '+e.message)}
-  if(rollbackErrors.length)throw new Error('Import failed ('+err.message+'). Automatic rollback was incomplete for '+rollbackErrors.join('; ')+'. Keep the safety file downloaded before the attempt.');
-  throw new Error('Import failed ('+err.message+'). Your previous browser data was restored. A safety file was also downloaded.');
- }
+ await ReefDataTransferCore.restoreWithRollback(o,before,{writeLocal:writeLocal,writeIdb:writeIdb});
+ return {skipped:0};
 }
 async function handle(txt,name){
  var o=/^\s*</.test(txt)?fromHtml(txt):null;
