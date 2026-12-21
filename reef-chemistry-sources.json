@@ -234,7 +234,41 @@
       ],
       "use": "Current context for nutrient-target variability; gives a personal operating approach for mature mixed reefs of nitrate 5–50 ppm and phosphate 0.06–0.3 ppm, while explaining that coral types, ammonia availability and particulate foods matter.",
       "caution": "This is a mature mixed-reef approach, not a universal target or a direct specification for every coral group. It differs from narrower operating bands used by this app; present both context and uncertainty rather than claiming consensus."
+    },
+    {
+      "id": "RHF-NITRATE-ORGANIC-CARBON",
+      "author": "Randy Holmes-Farley",
+      "title": "Nitrate in the Reef Aquarium",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/nitrate-in-the-reef-aquarium.10/",
+      "topics": [
+        "nitrate",
+        "organic carbon dosing",
+        "ethanol",
+        "vinegar",
+        "denitrification",
+        "skimming"
+      ],
+      "use": "Explain the mechanisms and trade-offs of nitrate export, including organic carbon dosing.",
+      "caution": "Do not turn qualitative mechanisms into a universal dose formula; actual bacterial assimilation, denitrification and oxygen demand vary by aquarium."
+    },
+    {
+      "id": "BRS-NUTRIENT-CONTROL",
+      "author": "Bulk Reef Supply",
+      "title": "Nutrient Control — Additives",
+      "publisher": "Bulk Reef Supply",
+      "url": "https://www.bulkreefsupply.com/calcium-alkalinity-trace-elements/nutrient-control.html",
+      "topics": [
+        "carbon dosing",
+        "skimming",
+        "aeration",
+        "oxygen",
+        "bacterial bloom",
+        "nutrient export"
+      ],
+      "use": "Practical safety context for carbon dosing, including skimmer operation, circulation, aeration and signs of excessive bacterial growth.",
+      "caution": "Commercial retailer guidance; use as practical secondary context alongside chemistry references and product instructions."
     }
   ],
-  "claimReviewStatus": "Nutrient ranges received a preliminary source review and wording update; this is not a completed claim-by-claim scientific validation. See CHEMISTRY_REVIEW.md."
+  "claimReviewStatus": "Preliminary nutrient and export guidance review implemented; not a completed claim-by-claim validation. See CHEMISTRY_REVIEW.md."
 }
