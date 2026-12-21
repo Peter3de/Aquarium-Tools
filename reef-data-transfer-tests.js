@@ -23,7 +23,7 @@ test('requires every known IndexedDB store payload',()=>{const o=valid();delete 
 test('rejects malformed photo arrays',()=>{const o=valid();o.idb['reef-fish'].all={};rejects(o,/photo list/)});
 test('rejects photo records without IDs',()=>{const o=valid();delete o.idb['reef-fish'].all[0].id;rejects(o,/photo record/)});
 test('rejects photo records without owners',()=>{const o=valid();delete o.idb['reef-fish'].all[0].fish;rejects(o,/photo record/)});
-test('rejects photo records without image data',()=>{const o=valid();delete o.idb['reef-inverts'].all[0].d;rejects(o,/photo record/)});
+test('rejects photo records without image data',()=>{const o=valid();delete o.idb['reef-inverts'].all[0].d;rejects(o,/photo record/)});\ntest('rejects null photo timestamps',()=>{const o=valid();o.idb['reef-fish'].all[0].t=null;rejects(o,/photo record/)});\ntest('rejects string photo timestamps',()=>{const o=valid();o.idb['reef-fish'].all[0].t='123';rejects(o,/photo record/)});
 test('accepts legacy invert records using fish owner field',()=>{const o=valid();o.idb['reef-inverts'].all[0]={id:'i2',fish:'Legacy invert',t:2,d:'data:image/png;base64,xyz'};assert.equal(accepts(o),true)});
 test('rejects malformed Coral Guide snapshot',()=>{const o=valid();o.idb.coralprefs.data=[];rejects(o,/Coral Guide backup is invalid/)});
 test('rejects non-string Planner background photo',()=>{const o=valid();o.idb['reef-planner'].bg={};rejects(o,/Coral Planner photo is invalid/)});
