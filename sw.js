@@ -1,7 +1,8 @@
-const CACHE = 'reef-tools-v8';;
+const CACHE = 'reef-tools-v9';;
 const CORE = [
   './',
   './index.html',
+  './reef-tools.html',
   './reef-water-tracker.html',
   './reef-water-chemistry.html',
   './reef-coral-guide.html',
