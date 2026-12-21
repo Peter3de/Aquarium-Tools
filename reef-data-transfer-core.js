@@ -13,7 +13,7 @@
         if(!Array.isArray(src.all))throw new Error('The photo list in '+d.n+' is invalid. No data has been changed.');
         src.all.forEach(function(v){
           var owner=d.n==='reef-fish'?v&&v.fish:(v&&(v.invert||v.fish));
-          if(!v||typeof v!=='object'||typeof v.id!=='string'||!v.id||typeof owner!=='string'||!owner||typeof v.d!=='string'||!v.d||!isFinite(+v.t))throw new Error('A photo record in '+d.n+' is invalid. No data has been changed.');
+          if(!v||typeof v!=='object'||typeof v.id!=='string'||!v.id||typeof owner!=='string'||!owner||typeof v.d!=='string'||!v.d||typeof v.t!=='number'||!Number.isFinite(v.t))throw new Error('A photo record in '+d.n+' is invalid. No data has been changed.');
         });
       }else{
         d.keys.forEach(function(k){if(src[k]!==undefined&&k==='data'&&(!src[k]||typeof src[k]!=='object'||Array.isArray(src[k])))throw new Error('The Coral Guide backup is invalid. No data has been changed.')});
