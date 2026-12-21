@@ -152,17 +152,17 @@ var HT=[[15,20,0],[20,30,0],[20,25,1],[20,30,1],[15,30,0],[20,30,0],[20,30,0],[5
 // hm = typical mounting height in cm (middle of the recommended range). q = where the reference reading came from.
 // Order must match LT (the light list) exactly. Custom (PAR meter) is handled by CUSTOMFX.
 var FX=[
-{p:145,h:15,d:7.6,a:5,cx:30,cy:30,hm:18,q:"a hobbyist PAR meter reading"},
-{p:350,h:25,d:0,a:5,cx:50,cy:50,hm:25,q:"an estimate scaled from the A80 reading"},
-{p:100,h:22,d:61,a:20,cx:45,cy:45,hm:23,q:"the manufacturer's published figure"},
-{p:600,h:25,d:0,a:20,cx:60,cy:60,hm:25,q:"an estimate, not yet verified"},
-{p:175,h:22,d:20,a:20,cx:60,cy:60,hm:23,q:"a hobbyist PAR meter reading"},
-{p:500,h:21,d:0,a:24.5,cx:75,cy:60,hm:25,q:"the manufacturer's published figures"},
-{p:550,h:6,d:43,a:20,cx:90,cy:60,hm:25,q:"a published PAR chart"},
-{p:376,h:0,d:8,a:9.6,cx:120,cy:45,hm:10,q:"the manufacturer's published figures"},
-{p:250,h:33,d:0,a:20,cx:60,cy:60,hm:33,q:"an estimate, not yet verified"},
-{p:130,h:15,d:0,a:10,cx:45,cy:30,hm:15,q:"an estimate, not yet verified"}];
-var CUSTOMFX={p:1,h:0,d:0,a:20,cx:60,cy:60,hm:25,q:"your PAR meter"};
+{p:145,h:15,d:7.6,a:5,cx:30,cy:30,hm:18,c:"Low",q:"Community/hobbyist reference; original calibration record not archived.",ref:"https://www.reef2reef.com/threads/par-level-results-for-2-x-kessil-a80%E2%80%99s-on-a-20-gallon-tank.1050689/"},
+{p:350,h:25,d:0,a:5,cx:50,cy:50,hm:25,c:"Very low",q:"Scaled estimate from the A80; not a direct A160 underwater measurement.",ref:"https://www.reef2reef.com/threads/kessil-leds-intensity-and-par.493581/page-3"},
+{p:100,h:22,d:61,a:20,cx:45,cy:45,hm:23,c:"Medium-low",q:"BRS underwater testing informs setup and coverage; this model anchor remains approximate.",ref:"https://www.bulkreefsupply.com/content/post/brstv-investigates-aqua-illumination-prime-hd"},
+{p:600,h:25,d:0,a:20,cx:60,cy:60,hm:25,c:"Medium-low",q:"BRS Hydra 32HD testing informs setup and coverage; this model anchor remains approximate.",ref:"https://www.bulkreefsupply.com/content/post/brstv-investigates-hydra32-vs-hydra64"},
+{p:175,h:22,d:20,a:20,cx:60,cy:60,hm:23,c:"Very low",q:"Modelled estimate; no XR15 G6 underwater PAR map is attached to this entry.",ref:""},
+{p:500,h:21,d:0,a:24.5,cx:75,cy:60,hm:25,c:"Medium",q:"BRS underwater grid tests inform the model; the surface anchor is extrapolated, not a copied test point.",ref:"https://www.bulkreefsupply.com/content/post/par-spectrum-and-everything-in-between-this-is-the-red-sea-reefled-brstv-investigates"},
+{p:550,h:6,d:43,a:20,cx:90,cy:60,hm:25,c:"Medium-low",q:"BRS Atlantik V4 testing informs spread; the single-point model anchor remains approximate.",ref:"https://www.bulkreefsupply.com/content/post/brstv-investigates-orphek-atlantik-v4"},
+{p:376,h:0,d:8,a:9.6,cx:120,cy:45,hm:10,c:"Low",q:"Manufacturer/retailer-derived reference; the underlying PAR chart is not archived here.",ref:""},
+{p:250,h:33,d:0,a:20,cx:60,cy:60,hm:33,c:"Very low",q:"Unverified estimate; no model-specific underwater measurement dataset is attached.",ref:""},
+{p:130,h:15,d:0,a:10,cx:45,cy:30,hm:15,c:"Very low",q:"Generic estimate across different NICREW/hygger models; not fixture-specific.",ref:""}];
+var CUSTOMFX={p:1,h:0,d:0,a:20,cx:60,cy:60,hm:25,c:"Tank-specific",q:"Uses your own meter reading; accuracy depends on meter, location and tank conditions.",ref:"https://www.bulkreefsupply.com/content/post/how-to-use-a-par-meter"};
 var LMN=1.33,LMK=.0005;
 function lmZ(f,h,d){return Math.max(1,h+f.a+d/LMN)}
 function lmPeak(f,h,d){var r=lmZ(f,f.h,f.d)/lmZ(f,h,d);return f.p*r*r*Math.exp(-LMK*(d-f.d))}
