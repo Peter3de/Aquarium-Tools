@@ -22,5 +22,18 @@
     });
     return true;
   }
-  return {validateFull:validateFull};
+  async function restoreWithRollback(incoming,before,io){
+    try{
+      io.writeLocal(incoming.local);
+      await io.writeIdb(incoming.idb);
+      return true;
+    }catch(err){
+      var rollbackErrors=[];
+      try{io.writeLocal(before.local)}catch(e){rollbackErrors.push('local data: '+e.message)}
+      try{await io.writeIdb(before.idb)}catch(e){rollbackErrors.push('photo/database data: '+e.message)}
+      if(rollbackErrors.length)throw new Error('Import failed ('+err.message+'). Automatic rollback was incomplete for '+rollbackErrors.join('; ')+'. Keep the safety file downloaded before the attempt.');
+      throw new Error('Import failed ('+err.message+'). Your previous browser data was restored. A safety file was also downloaded.');
+    }
+  }
+  return {validateFull:validateFull,restoreWithRollback:restoreWithRollback};
 });
