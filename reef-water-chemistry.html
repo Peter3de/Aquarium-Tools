@@ -99,7 +99,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="card" id="bal"><p>Choose the calcium level you want to hold. Matching alkalinity and magnesium targets are worked out, then each element gets a raise or lower amount. A reading that is already inside the ideal range is left alone, and you can enter your own alkalinity and magnesium targets. Uses the system litres, products and new salt water values from section 3.</p>
 <div class="calc"><label>Calcium I want to hold (ppm)<input id="b_t" type="number" step="5"></label><label>Current calcium (ppm)<input id="bl_ca" type="number" step="any"></label><label>Current alkalinity (dKH)<input id="bl_alk" type="number" step="any"></label><label>Current magnesium (ppm)<input id="bl_mg" type="number" step="any"></label><label>Alkalinity I want (dKH, optional)<input id="bl_ta" type="number" step="any" placeholder="auto"></label><label>Magnesium I want (ppm, optional)<input id="bl_tm" type="number" step="any" placeholder="auto"></label></div>
 <div id="bo"></div>
-<p class="mu">How the targets are set: if your alkalinity or magnesium is already inside the ideal range for your coral group, it is kept as it is. Otherwise alkalinity moves to the optimal range for your coral group, and magnesium to about 3.07 times calcium (the natural seawater ratio) kept inside the range. Anything you type in the “I want” boxes is used instead.</p></div>
+<p class="mu">How the targets are set: if your alkalinity or magnesium is already inside the ideal range for your coral group, it is kept as it is. Otherwise alkalinity moves to the optimal range for your coral group, and magnesium moves to the middle of its own ideal range. Magnesium is not calculated from calcium: the natural-seawater ratio is a comparison, not a dosing target. Anything you type in the “I want” boxes is used instead.</p></div>
 <div class="card"><h3>Keeping balanced day to day</h3><p>Test alkalinity and calcium weekly, magnesium every two weeks, salinity and temperature every day. Note how many dKH you lose per day. For every 1 dKH you replace, replace about 7 ppm of calcium. If calcium stays level while alkalinity falls, your calcium is coming from salt water changes: dose alkalinity only. Use the Reef Water Tracker to log readings and see your daily consumption.</p></div>
 <h2>5. Chemistry references</h2>
 <div class="card"><p>These explanations are original Reef Tools Pro material informed by published reef-chemistry work and manufacturer instructions. Randy Holmes-Farley is a principal reef-aquarium chemistry reference; his work is cited, not reproduced. References do not imply author review or endorsement.</p>
@@ -149,7 +149,6 @@ function check(){
  if(v._ca==='low')add('Calcium is low',`Raise it in steps of no more than 20 ppm a day, on a different day or place from alkalinity. ${v._mg==='low'?'Fix magnesium first. ':''}`);
  if(v._ca==='high')add('Calcium is high','Pause calcium dosing. Excess calcium with normal or high alkalinity risks precipitation.');
  if(v.alk!=null&&v.ca!=null&&v.alk>9&&v.ca>450)add('Precipitation risk','High calcium and high alkalinity together are close to the point where carbonate crashes out. Hold both and retest in a few days.',true);
- if(v.mg!=null&&v.ca!=null&&v.ca>0&&v.mg/v.ca<2.7)add('Magnesium to calcium ratio is low',`Your ratio is ${(v.mg/v.ca).toFixed(1)}:1. Aim for about 3:1 to keep calcium dissolved.`);
  if(v._ph==='low')add('pH is low',v._alk==='low'?'Alkalinity is also low, which is the likely cause. Raise it slowly.':'If alkalinity is in range, the likely cause is CO₂ in room air. Ventilate the room and run the skimmer from outside air.');
  if(v._ph==='high')add('pH is high',v._alk==='high'?'High alkalinity is the likely cause. Pause alkalinity dosing.':'Check for overdosing of kalkwasser or alkalinity, and retest at the same time of day.');
  const any=P.some(p=>v[p.k]!=null&&!isNaN(v[p.k]));
@@ -207,8 +206,8 @@ function bal(){
  else if(cur.alk>r.alk[1]){at=O[GP][1];why.alk='the top of the optimal range for your coral group'}
  else{at=(O[GP][0]+O[GP][1])/2;why.alk='the middle of the optimal range for your coral group'}
  if(tm>0){mt=tm;why.mg='the target you entered'}
- else if(!isNaN(cur.mg)&&cur.mg>=r.mg[0]&&cur.mg<=r.mg[1]&&cur.mg/T>=2.7&&cur.mg/T<=3.4){mt=cur.mg;why.mg='your reading is inside the ideal range and about 3 times calcium, so it is left alone'}
- else{mt=cl(T*3.07,r.mg[0],r.mg[1]);why.mg='about 3.07 times calcium, kept inside the ideal range'}
+ else if(!isNaN(cur.mg)&&cur.mg>=r.mg[0]&&cur.mg<=r.mg[1]){mt=cur.mg;why.mg='your reading is already inside the ideal magnesium range, so it is left alone'}
+ else{mt=(r.mg[0]+r.mg[1])/2;why.mg='the midpoint of the ideal magnesium range for your coral group'}
  const tg={mg:mt,alk:at,ca:T},tol={mg:20,alk:.2,ca:5},fm=(k,x)=>k==='alk'?x.toFixed(1):x.toFixed(0);
  let h='';
  if(T<r.ca[0]||T>r.ca[1])h+=`<div class="rec bad"><p>${T} ppm is outside the ideal ${r.ca[0]}–${r.ca[1]} ppm for ${G.find(x=>x[0]===GP)[1].toLowerCase()}. It will still work, but check it suits your corals.</p></div>`;
@@ -223,7 +222,7 @@ function bal(){
    if(!isNaN(f)&&c>f&&tg[k]>=f){const st=wcPlan(c,tg[k],f,q.mx,WTOL[k]);a=`<span class="high">Lower</span> by ${fm(k,-dd)} ${q.u}: ${wcText(st,V,q,f)}`}
    else a=`<span class="high">Lower</span> by ${fm(k,-dd)} ${q.u}: pause dosing and let corals use it down`}
   rows+=`<tr><td>${q.n}</td><td>${fm(k,c)} ${q.u}</td><td>${fm(k,tg[k])} ${q.u}</td><td>${isNaN(dd)?'':(dd>0?'+':'')+fm(k,dd)}</td><td style="white-space:normal;min-width:260px">${a}</td></tr>`});
- h+=`<div class="w"><table><tr><th>Element</th><th>Now</th><th>Target</th><th>Change</th><th>What to do</th></tr>${rows}</table></div><p class="mu" style="margin-top:8px">Work down the table in order: magnesium first, then alkalinity, then calcium, with calcium and alkalinity on different days. A water change moves all three toward your new salt water values, so retest after each one before dosing more. To keep the balance afterwards, replace about 7 ppm of calcium for every 1 dKH of alkalinity used.</p><p class="mu">Alkalinity target: ${why.alk}. Magnesium target: ${why.mg}. At ${T} ppm calcium, seawater-proportional alkalinity would be about ${(T/60).toFixed(1)} dKH, but any value inside the ideal range works.</p>`;
+ h+=`<div class="w"><table><tr><th>Element</th><th>Now</th><th>Target</th><th>Change</th><th>What to do</th></tr>${rows}</table></div><p class="mu" style="margin-top:8px">Work down the table in order: magnesium first, then alkalinity, then calcium, with calcium and alkalinity on different days. A water change moves all three toward your new salt water values, so retest after each one before dosing more. To keep the balance afterwards, replace about 7 ppm of calcium for every 1 dKH of alkalinity used.</p><p class="mu">Alkalinity target: ${why.alk}. Magnesium target: ${why.mg}. Calcium, alkalinity and magnesium should each be assessed against their own suitable ranges; do not dose to force a fixed ratio.</p>`;
  o.innerHTML=h}
 function calcAll(){Object.keys(PR).forEach(calcK);bal();check()}
 function tgt(){Object.keys(PR).forEach(k=>{const q=k==='alk'?O[GP]:R[GP][k],m=(q[0]+q[1])/2;if(k==='ca')$('b_t').value=Math.round(m);$('t_'+k).value=k==='alk'?+m.toFixed(1):Math.round(m)});calcAll()}
