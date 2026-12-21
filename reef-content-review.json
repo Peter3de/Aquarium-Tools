@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "created": "2026-12-21",
+  "policy": "Do not mark a species record reviewed until its taxonomy, adult size, minimum tank guidance, diet, behaviour/compatibility, and husbandry claims have been checked against appropriate sources. Record source URLs, access date, and reviewer for each claim group.",
+  "summary": {
+    "corals": 42,
+    "fish": 30,
+    "inverts": 18,
+    "total": 90,
+    "reviewed": 0,
+    "pending": 90
+  },
+  "records": [
+    {
+      "id": "coral-001",
+      "page": "reef-coral-guide.html",
+      "commonName": "Green star polyps",
+      "scientificName": "Briareum / Pachyclavularia",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-002",
+      "page": "reef-coral-guide.html",
+      "commonName": "Zoanthids",
+      "scientificName": "Zoanthus spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-003",
+      "page": "reef-coral-guide.html",
+      "commonName": "Mushroom coral",
+      "scientificName": "Discosoma / Rhodactis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-004",
+      "page": "reef-coral-guide.html",
+      "commonName": "Toadstool leather",
+      "scientificName": "Sarcophyton",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-005",
+      "page": "reef-coral-guide.html",
+      "commonName": "Kenya tree",
+      "scientificName": "Capnella",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-006",
+      "page": "reef-coral-guide.html",
+      "commonName": "Xenia",
+      "scientificName": "Xenia / Anthelia",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-007",
+      "page": "reef-coral-guide.html",
+      "commonName": "Hammer coral",
+      "scientificName": "Euphyllia ancora",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-008",
+      "page": "reef-coral-guide.html",
+      "commonName": "Torch coral",
+      "scientificName": "Euphyllia glabrescens",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-009",
+      "page": "reef-coral-guide.html",
+      "commonName": "Frogspawn",
+      "scientificName": "Euphyllia divisa",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-010",
+      "page": "reef-coral-guide.html",
+      "commonName": "Acan lord",
+      "scientificName": "Acanthastrea lordhowensis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-011",
+      "page": "reef-coral-guide.html",
+      "commonName": "Duncan coral",
+      "scientificName": "Duncanopsammia axifuga",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-012",
+      "page": "reef-coral-guide.html",
+      "commonName": "Bubble coral",
+      "scientificName": "Plerogyra sinuosa",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-013",
+      "page": "reef-coral-guide.html",
+      "commonName": "Candy cane",
+      "scientificName": "Caulastrea furcata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-014",
+      "page": "reef-coral-guide.html",
+      "commonName": "Blastomussa",
+      "scientificName": "Blastomussa wellsi",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-015",
+      "page": "reef-coral-guide.html",
+      "commonName": "Lobophyllia",
+      "scientificName": "Lobophyllia hemprichii",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-016",
+      "page": "reef-coral-guide.html",
+      "commonName": "Acropora (table/tenuis)",
+      "scientificName": "Acropora tenuis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-017",
+      "page": "reef-coral-guide.html",
+      "commonName": "Montipora capricornis",
+      "scientificName": "Montipora capricornis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-018",
+      "page": "reef-coral-guide.html",
+      "commonName": "Pink stylophora",
+      "scientificName": "Stylophora pistillata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-019",
+      "page": "reef-coral-guide.html",
+      "commonName": "Birdsnest",
+      "scientificName": "Seriatopora hystrix",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-020",
+      "page": "reef-coral-guide.html",
+      "commonName": "Montipora digitata",
+      "scientificName": "Montipora digitata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-021",
+      "page": "reef-coral-guide.html",
+      "commonName": "Goniopora (flowerpot)",
+      "scientificName": "Goniopora spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-022",
+      "page": "reef-coral-guide.html",
+      "commonName": "Sinularia (finger leather)",
+      "scientificName": "Sinularia spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-023",
+      "page": "reef-coral-guide.html",
+      "commonName": "Clove polyp",
+      "scientificName": "Clavularia spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-024",
+      "page": "reef-coral-guide.html",
+      "commonName": "Colt coral",
+      "scientificName": "Cladiella spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-025",
+      "page": "reef-coral-guide.html",
+      "commonName": "Ricordea",
+      "scientificName": "Ricordea florida / yuma",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-026",
+      "page": "reef-coral-guide.html",
+      "commonName": "Broccoli coral (Nephthea)",
+      "scientificName": "Nephthea spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-027",
+      "page": "reef-coral-guide.html",
+      "commonName": "Gorgonian (photosynthetic)",
+      "scientificName": "Pseudopterogorgia / Eunicea / Muricea spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-028",
+      "page": "reef-coral-guide.html",
+      "commonName": "Devil’s hand leather",
+      "scientificName": "Lobophytum spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-029",
+      "page": "reef-coral-guide.html",
+      "commonName": "Elegance coral",
+      "scientificName": "Catalaphyllia jardinei",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-030",
+      "page": "reef-coral-guide.html",
+      "commonName": "Plate coral (Fungia)",
+      "scientificName": "Fungia spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-031",
+      "page": "reef-coral-guide.html",
+      "commonName": "Open brain coral",
+      "scientificName": "Trachyphyllia geoffroyi / Wellsophyllia",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-032",
+      "page": "reef-coral-guide.html",
+      "commonName": "Favia / Favites (moon coral)",
+      "scientificName": "Favia / Favites spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-033",
+      "page": "reef-coral-guide.html",
+      "commonName": "Scolymia",
+      "scientificName": "Scolymia spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-034",
+      "page": "reef-coral-guide.html",
+      "commonName": "Galaxea (starburst)",
+      "scientificName": "Galaxea fascicularis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-035",
+      "page": "reef-coral-guide.html",
+      "commonName": "Alveopora (daisy coral)",
+      "scientificName": "Alveopora spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-036",
+      "page": "reef-coral-guide.html",
+      "commonName": "Chalice coral",
+      "scientificName": "Echinophyllia / Oxypora / Mycedium spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-037",
+      "page": "reef-coral-guide.html",
+      "commonName": "Yellow scroll (Turbinaria)",
+      "scientificName": "Turbinaria reniformis / peltata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-038",
+      "page": "reef-coral-guide.html",
+      "commonName": "Acropora (millepora)",
+      "scientificName": "Acropora millepora",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-039",
+      "page": "reef-coral-guide.html",
+      "commonName": "Pocillopora (cauliflower coral)",
+      "scientificName": "Pocillopora damicornis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-040",
+      "page": "reef-coral-guide.html",
+      "commonName": "Montipora (encrusting / plating)",
+      "scientificName": "Montipora spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-041",
+      "page": "reef-coral-guide.html",
+      "commonName": "Porites (finger / branching)",
+      "scientificName": "Porites spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "coral-042",
+      "page": "reef-coral-guide.html",
+      "commonName": "Palythoa (button polyps)",
+      "scientificName": "Palythoa spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-001",
+      "page": "reef-fish-guide.html",
+      "commonName": "Ocellaris clownfish",
+      "scientificName": "Amphiprion ocellaris",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-002",
+      "page": "reef-fish-guide.html",
+      "commonName": "Percula clownfish",
+      "scientificName": "Amphiprion percula",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-003",
+      "page": "reef-fish-guide.html",
+      "commonName": "Maroon clownfish",
+      "scientificName": "Premnas biaculeatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-004",
+      "page": "reef-fish-guide.html",
+      "commonName": "Yellow watchman goby",
+      "scientificName": "Cryptocentrus cinctus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-005",
+      "page": "reef-fish-guide.html",
+      "commonName": "Firefish goby",
+      "scientificName": "Nemateleotris magnifica",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-006",
+      "page": "reef-fish-guide.html",
+      "commonName": "Lawnmower blenny",
+      "scientificName": "Salarias fasciatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-007",
+      "page": "reef-fish-guide.html",
+      "commonName": "Tailspot blenny",
+      "scientificName": "Ecsenius stigmatura",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-008",
+      "page": "reef-fish-guide.html",
+      "commonName": "Red striped goby",
+      "scientificName": "Trimma cana",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-009",
+      "page": "reef-fish-guide.html",
+      "commonName": "Six line wrasse",
+      "scientificName": "Pseudocheilinus hexataenia",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-010",
+      "page": "reef-fish-guide.html",
+      "commonName": "Yellow wrasse",
+      "scientificName": "Halichoeres chrysus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-011",
+      "page": "reef-fish-guide.html",
+      "commonName": "Carpenter’s flasher wrasse",
+      "scientificName": "Paracheilinus carpenteri",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-012",
+      "page": "reef-fish-guide.html",
+      "commonName": "Bluestreak cleaner wrasse",
+      "scientificName": "Labroides dimidiatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-013",
+      "page": "reef-fish-guide.html",
+      "commonName": "Yellow tang",
+      "scientificName": "Zebrasoma flavescens",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-014",
+      "page": "reef-fish-guide.html",
+      "commonName": "Blue hippo tang",
+      "scientificName": "Paracanthurus hepatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-015",
+      "page": "reef-fish-guide.html",
+      "commonName": "Purple tang",
+      "scientificName": "Zebrasoma xanthurum",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-016",
+      "page": "reef-fish-guide.html",
+      "commonName": "Flame angelfish",
+      "scientificName": "Centropyge loricula",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-017",
+      "page": "reef-fish-guide.html",
+      "commonName": "Coral beauty angelfish",
+      "scientificName": "Centropyge bispinosa",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-018",
+      "page": "reef-fish-guide.html",
+      "commonName": "Lemonpeel angelfish",
+      "scientificName": "Centropyge flavissima",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-019",
+      "page": "reef-fish-guide.html",
+      "commonName": "Royal gramma",
+      "scientificName": "Gramma loreto",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-020",
+      "page": "reef-fish-guide.html",
+      "commonName": "Orchid dottyback",
+      "scientificName": "Pseudochromis fridmani",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-021",
+      "page": "reef-fish-guide.html",
+      "commonName": "Banggai cardinalfish",
+      "scientificName": "Pterapogon kauderni",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-022",
+      "page": "reef-fish-guide.html",
+      "commonName": "Pajama cardinalfish",
+      "scientificName": "Sphaeramia nematoptera",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-023",
+      "page": "reef-fish-guide.html",
+      "commonName": "Flame hawkfish",
+      "scientificName": "Neocirrhites armatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-024",
+      "page": "reef-fish-guide.html",
+      "commonName": "Mandarin dragonet",
+      "scientificName": "Synchiropus splendidus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-025",
+      "page": "reef-fish-guide.html",
+      "commonName": "Blue-green chromis",
+      "scientificName": "Chromis viridis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-026",
+      "page": "reef-fish-guide.html",
+      "commonName": "Yellowtail blue damselfish",
+      "scientificName": "Chrysiptera parasema",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-027",
+      "page": "reef-fish-guide.html",
+      "commonName": "Fiji blue devil damselfish",
+      "scientificName": "Chrysiptera taupou",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-028",
+      "page": "reef-fish-guide.html",
+      "commonName": "Azure damselfish",
+      "scientificName": "Chrysiptera hemicyanea",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-029",
+      "page": "reef-fish-guide.html",
+      "commonName": "Domino damselfish",
+      "scientificName": "Dascyllus trimaculatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "fish-030",
+      "page": "reef-fish-guide.html",
+      "commonName": "Copperband butterflyfish",
+      "scientificName": "Chelmon rostratus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-001",
+      "page": "reef-invert-guide.html",
+      "commonName": "Nerite snail",
+      "scientificName": "Nerita spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-002",
+      "page": "reef-invert-guide.html",
+      "commonName": "Trochus snail",
+      "scientificName": "Tectus and Trochus spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-003",
+      "page": "reef-invert-guide.html",
+      "commonName": "Turbo snail",
+      "scientificName": "Turbo fluctuosa",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-004",
+      "page": "reef-invert-guide.html",
+      "commonName": "Cerith snail",
+      "scientificName": "Cerithium spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-005",
+      "page": "reef-invert-guide.html",
+      "commonName": "Nassarius snail",
+      "scientificName": "Nassarius spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-006",
+      "page": "reef-invert-guide.html",
+      "commonName": "Peppermint shrimp",
+      "scientificName": "Lysmata wurdemanni",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-007",
+      "page": "reef-invert-guide.html",
+      "commonName": "Skunk cleaner shrimp",
+      "scientificName": "Lysmata amboinensis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-008",
+      "page": "reef-invert-guide.html",
+      "commonName": "Fire shrimp",
+      "scientificName": "Lysmata debelius",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-009",
+      "page": "reef-invert-guide.html",
+      "commonName": "Randall’s pistol shrimp",
+      "scientificName": "Alpheus randalli",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-010",
+      "page": "reef-invert-guide.html",
+      "commonName": "Coral banded shrimp",
+      "scientificName": "Stenopus hispidus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-011",
+      "page": "reef-invert-guide.html",
+      "commonName": "Blue-legged hermit crab",
+      "scientificName": "Clibanarius tricolor",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-012",
+      "page": "reef-invert-guide.html",
+      "commonName": "Scarlet reef hermit crab",
+      "scientificName": "Paguristes cadenati",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-013",
+      "page": "reef-invert-guide.html",
+      "commonName": "Emerald crab",
+      "scientificName": "Mithraculus sculptus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-014",
+      "page": "reef-invert-guide.html",
+      "commonName": "Porcelain anemone crab",
+      "scientificName": "Neopetrolisthes maculatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-015",
+      "page": "reef-invert-guide.html",
+      "commonName": "Tuxedo urchin",
+      "scientificName": "Mespilia globulus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-016",
+      "page": "reef-invert-guide.html",
+      "commonName": "Sand sifting sea star",
+      "scientificName": "Archaster typicus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-017",
+      "page": "reef-invert-guide.html",
+      "commonName": "Maxima clam",
+      "scientificName": "Tridacna maxima",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    },
+    {
+      "id": "invert-018",
+      "page": "reef-invert-guide.html",
+      "commonName": "Feather duster worm",
+      "scientificName": "Sabellastarte spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources."
+    }
+  ]
+}
