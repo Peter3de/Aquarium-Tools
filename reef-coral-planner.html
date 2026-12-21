@@ -315,7 +315,9 @@ $('svg').addEventListener('pointerdown',function(e){var g=e.target.closest&&e.ta
 window.addEventListener('pointermove',function(e){if(!drag)return;var p=toSvg(e);
  if(drag.t==='c'){var c=S.placed[drag.k];c.x=Math.min(S.len,Math.max(0,p.x));c.d=Math.min(S.dep,Math.max(0,p.y));drawCorals();showDetail();showList()}
  else{S.lx[drag.i]=Math.min(S.len,Math.max(0,p.x));S.gd=false;if(!drag.raf)drag.raf=requestAnimationFrame(function(){if(drag){drag.raf=0;drawHeat();drawCorals();showDetail();showList()}})}});
-window.addEventListener('pointerup',function(){if(!drag)return;var wasL=drag.t==='l';drag=null;save();if(wasL){fields();render()}});
+function endDrag(){if(!drag)return;var wasL=drag.t==='l';drag=null;save();if(wasL){fields();render()}}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
 // ---------- backup and restore ----------
 function snapshot(){return{app:'reef-coral-planner',version:1,settings:{gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.gd?null:S.lx,ov:S.ov},corals:S.placed.map(function(c){return{name:C[c.j][0],x:+(+c.x).toFixed(1),d:+(+c.d).toFixed(1)}})}}
 function bmsg(t){$('bm').textContent=t}
