@@ -47,10 +47,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:
 (function(){
 var $=function(i){return document.getElementById(i)};
 function MSG(t){$('msg').textContent=t}
-var LOCAL=['reef-log','reef-tank','rc-prod','rc-vol','fav','own','vr','lt','reefdata','cph','reef-plan','fish-own','inv-own'];
+var LOCAL=['reef-log','reef-tank','reef-charts','reef-view','reef-units','rc-prod','rc-vol','fav','own','vr','lt','reefdata','cph','reef-plan','fish-own','inv-own'];
 var IDB=[{n:'coralprefs',s:'s',keys:['data']},{n:'reef-planner',s:'b',keys:['bg']},{n:'reef-fish',s:'p',keyed:true},{n:'reef-inverts',s:'p',keyed:true}];
 var SALT=['sal','temp','ph','alk','ca','mg','no3','po4','nh3','no2'];
-function ours(k){return LOCAL.indexOf(k)>=0||/^(reef-|rc-|fish-|inv-)/.test(k)}
+function ours(k){return LOCAL.indexOf(k)>=0}
 function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function stamp(){return localDay()}
 function req(r){return new Promise(function(res,rej){r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
