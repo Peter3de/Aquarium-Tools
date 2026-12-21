@@ -79,6 +79,6 @@ The importer also recognises some older individual-tool backups. Those formats a
 - Preserve the legacy `fish` owner property on old Invert photo records.
 - Preserve Planner's Coral Guide linkage and layout after restore.
 - Reject unsupported format versions and malformed payloads before destructive writes. (Implemented for the full v2 format.)
-- Simulate localStorage quota failure and IndexedDB transaction failure; confirm original data can be restored. (Code now attempts rollback; fault-injection tests remain outstanding.)
+- Simulate localStorage quota failure and IndexedDB transaction failure; confirm original data can be restored. (Automated fake-adapter tests now cover IndexedDB write failure, successful rollback and rollback failure reporting. Real-browser quota/transaction fault injection remains outstanding.)
 - Confirm an export/import on the combined app shell produces the same result as the standalone pages.
 - Confirm browser file handles are excluded from portable export or intentionally omitted as device-specific metadata.
