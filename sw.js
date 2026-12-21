@@ -1,4 +1,4 @@
-const CACHE = 'reef-tools-v9';
+const CACHE = 'reef-tools-v10';
 const CORE = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const CORE = [
   './reef-calculation-engine.js',
   './reef-calculation-tests.js',
   './reef-par-sources.json',
+  './reef-chemistry-sources.json',
   './reef-content-review.json',
   './fonts/Figtree.ttf',
   './fonts/BricolageGrotesque.ttf',
