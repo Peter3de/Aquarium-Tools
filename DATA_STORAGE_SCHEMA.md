@@ -66,7 +66,7 @@ The importer also recognises some older individual-tool backups. Those formats a
 1. **No single source of truth:** Coral Guide state is mirrored in localStorage and IndexedDB; Planner reads the Coral Guide snapshot. Future repository methods must define which copy is authoritative and how to recover from divergence.
 2. **Photo inconsistency:** Coral Guide photos are localStorage data URLs, while Planner/Fish/Invert photos are IndexedDB data URLs. A future migration should move binary assets to Blob/object storage only after a tested, reversible migration.
 3. **File handles are device-local capabilities:** A stored File System Access API handle must not be uploaded or treated as a portable user document. Cloud backup should store the actual data snapshot, not the browser handle.
-4. **Current import is not atomic:** the full importer clears existing app keys before all writes have succeeded. The safety export is useful, but it does not guarantee rollback after a quota or IndexedDB failure.
+4. **Restore is rollback-protected, not truly atomic:** the importer now validates the v2 payload before changes, downloads a safety export, and attempts to restore both localStorage and IndexedDB if any write fails. Browser APIs do not offer one transaction across these stores, and rollback can itself fail (for example, under quota pressure); in that case the downloaded safety file remains the recovery path.
 5. **Known-store allowlist:** the transfer utility knows four IndexedDB databases. Any new database/store must be added to export, import, tests and documentation.
 6. **Schema evolution:** the Coral Guide snapshot has its own `v:1`; the whole-app transfer format is `version:2`. Keep these versions separate and add explicit migrations.
 7. **Cross-page parity:** individual HTML pages and the combined iframe shell must continue to use identical data contracts. A source-page change can be missed in the combined shell if not synchronised.
@@ -78,7 +78,7 @@ The importer also recognises some older individual-tool backups. Those formats a
 - Round-trip with no photos, many photos, and large photo payloads.
 - Preserve the legacy `fish` owner property on old Invert photo records.
 - Preserve Planner's Coral Guide linkage and layout after restore.
-- Reject unsupported format versions and malformed payloads before destructive writes.
-- Simulate localStorage quota failure and IndexedDB transaction failure; confirm original data can be restored.
+- Reject unsupported format versions and malformed payloads before destructive writes. (Implemented for the full v2 format.)
+- Simulate localStorage quota failure and IndexedDB transaction failure; confirm original data can be restored. (Code now attempts rollback; fault-injection tests remain outstanding.)
 - Confirm an export/import on the combined app shell produces the same result as the standalone pages.
 - Confirm browser file handles are excluded from portable export or intentionally omitted as device-specific metadata.
