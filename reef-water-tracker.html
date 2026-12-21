@@ -163,8 +163,7 @@ function syncPre(){let t=-1;TK.forEach((x,n)=>{if(x[1]==D[0]&&x[2]==D[1]&&x[3]==
 function dimCh(fromPre){if(fromPre&&+$('pre').value>=0){const q=TK[+$('pre').value];D=[q[1],q[2],q[3]];showDims()}else{D=['L','W','H'].map((id,i)=>Math.max(20,inCm(+$(id).value)||[60,45,45][i]));syncPre()}update()}
 function vol(){const l=inL(parseFloat($('lit').value));if(l>0)return l;return D[0]*D[1]*D[2]/1000*.9+(inL(parseFloat($('sump').value))||0)}
 function ranges(){P.forEach(p=>{const r=R[GP][p.k],z=p.k==='nh3'||p.k==='no2';const ue=$('u_'+p.k);if(ue)ue.textContent=un(p);$('ri_'+p.k).textContent=z?'0':rg(p,r[0],r[1])+(r[4]?' (optimal '+rg(p,r[4],r[5])+')':'');$('rt_'+p.k).textContent=z?'under 0.1 ppm':rg(p,r[2],r[3])});
- $('dr').textContent=TD();
- document.querySelectorAll('.chip[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GP));
+  document.querySelectorAll('.chip[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GP));
  const nf=GP==='fowlr'||GP==='mixed';$('gl').href=GURL+(nf?'':'#'+GP);$('gl').textContent=nf?'Coral Guide':'See '+G.find(g=>g[0]===GP)[1]+' in the Guide';$('gn').textContent=GP==='mixed'?'Mixed reef uses shared operating ranges intended to suit a range of coral types. Nutrient bands are practical guides, not universal limits. ':GP==='fowlr'?'For fish-only systems, calcium and magnesium are usually monitored rather than routinely dosed. Live rock, coralline algae and calcareous invertebrates can still use them; dose only when reliable tests and livestock demand justify it. ':''}
 
 function dose(k,d,V){const p=ReefCalc.planDose(k,d,V);return{days:p.days,tot:p.total,per:p.perDay}}
