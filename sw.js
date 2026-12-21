@@ -1,4 +1,4 @@
-const CACHE = 'reef-tools-v14';
+const CACHE = 'reef-tools-v15';
 const CORE = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const CORE = [
   './reef-fish-guide.html',
   './reef-invert-guide.html',
   './reef-data-transfer.html',
+  './reef-data-transfer-core.js',
   './how-to-use.html',
   './manifest.json',
   './pwa-register.js',
