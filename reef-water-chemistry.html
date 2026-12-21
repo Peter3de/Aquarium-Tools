@@ -147,9 +147,9 @@ function check(){
  if(v._sal==='high')add('Salinity is high','Lower it first by replacing water with RODI, no more than 1 ppt (0.001 SG) per day. Calcium, magnesium and alkalinity will fall with it, so retest them afterwards.');
  if(v._mg==='low')add('Magnesium is low','Confirm the result and assess magnesium independently. Low magnesium can make unwanted calcium-carbonate precipitation more likely, but it does not create a mandatory dosing order. Use the magnesium calculator below if a correction is needed.',true)
  if(v._alk==='low')add('Alkalinity is low','Confirm the result, then use the alkalinity calculator if a correction is needed. The general software limit is no more than 1 dKH per day; product instructions may set a lower limit. Assess calcium separately.');
- if(v._alk==='high')add('Alkalinity is high','Pause alkalinity dosing and let corals use it. Don’t raise calcium while alkalinity is high: together they cause precipitation.',v.alk>r.alk[1]+2);
+ if(v._alk==='high')add('Alkalinity is high','Pause alkalinity dosing and confirm the result. Assess calcium independently; if calcium also needs correction, use its calculator and follow the spacing instructions for the exact products. Never combine concentrated supplements.',v.alk>r.alk[1]+2);
  if(v._ca==='low')add('Calcium is low',`Raise it in steps of no more than 20 ppm a day, on a different day or place from alkalinity. ${v._mg==='low'?'Check magnesium independently and address it if confirmed low. ':''}`);
- if(v._ca==='high')add('Calcium is high','Pause calcium dosing. Excess calcium with normal or high alkalinity risks precipitation.');
+ if(v._ca==='high')add('Calcium is high','Pause calcium dosing and confirm the result. Elevated calcium can contribute to precipitation risk, particularly alongside elevated alkalinity or pH. Assess alkalinity independently.');
  if(v.alk!=null&&v.ca!=null&&v.alk>r.alk[1]&&v.ca>r.ca[1])add('Check precipitation risk','Both alkalinity and calcium are above the selected group’s ideal ranges. Confirm both tests and review pH, temperature and dosing technique. Avoid concentrated additions together; do not assume the readings alone prove precipitation is occurring.',true);
  if(v._ph==='low')add('pH is low',v._alk==='low'?'Alkalinity is also low, which is the likely cause. Raise it slowly.':'If alkalinity is in range, the likely cause is CO₂ in room air. Ventilate the room and run the skimmer from outside air.');
  if(v._ph==='high')add('pH is high',v._alk==='high'?'High alkalinity is the likely cause. Pause alkalinity dosing.':'Check for overdosing of kalkwasser or alkalinity, and retest at the same time of day.');
@@ -181,7 +181,7 @@ function calcK(k){
   if(t>c){const dd=t-c,maxDaily=ReefCalc.maxDailyIncrease(k,pr[0]),days=Math.max(1,Math.ceil(dd/maxDaily-1e-9)),tot=per(dd);
    h+=`<div class="rec good"><b>Raise ${q.n.toLowerCase()} by ${+dd.toFixed(1)} ${q.u}</b><p>Add about <b>${g(tot)}</b> of ${pr[0]} in total, over ${days} day${days>1?'s':''} (${g(tot/days)} per day, never more than +${maxDaily} ${q.u} per day). Dissolve in RODI water, add slowly into strong flow, and retest 24 hours after each dose.</p></div>`;
    if(k==='alk')h+=`<p class="mu">During ongoing calcification, calcium and alkalinity are consumed together at roughly this ratio; this is not a requirement to pair every correction. Check calcium afterwards.</p>`;
-   if(k==='ca')h+=`<p class="mu">Assess magnesium independently and correct it only if a reliable test confirms it is low. The 7 ppm calcium per 1 dKH alkalinity relationship describes ongoing calcification, not a requirement to pair correction doses.</p>`;
+   if(k==='ca')h+=`<p class="mu">Assess magnesium independently and correct it only if a reliable test confirms it is low. The 7 ppm calcium per 1 dKH alkalinity relationship describes ongoing calcification, not a requirement to pair correction doses. Add supplements separately and follow product-specific spacing instructions.</p>`;
    if(k==='alk'&&pr[1]<.02)h+=`<p class="mu">Sodium carbonate raises pH more than sodium bicarbonate. Add it in smaller, slower steps.</p>`}
   else if(t<c){
    if(!isNaN(f)&&c>f&&t>=f){const st=wcPlan(c,t,f,q.mx,WTOL[k]);h+=`<div class="rec"><b>Lower ${q.n.toLowerCase()} from ${c} to ${t} ${q.u}</b><p>${wcText(st,V,q,f)} Pause dosing.</p></div>`}
@@ -193,7 +193,7 @@ function calcK(k){
   h+=`<div class="rec"><b>Daily maintenance estimate</b><p>To replace ${+d.toFixed(2)} ${q.u} per day, the calculated amount is about <b>${g(dm)}</b> of ${pr[0]} per day (${g(dm*7)} per week). Split routine additions into small doses or use a dosing pump, and adjust from repeat testing.</p>`;
   if(d>dailyLimit+1e-9)h+=`<p class="high">This estimated daily consumption exceeds the ${dailyLimit} ${q.u}/day planning limit for the selected product. Verify the test, system volume and consumption estimate; do not automatically add the full amount. Follow the current product label.</p>`;
   if(k==='alk')h+=`<p>For ongoing calcification, calcium consumption is often about ${(d*7).toFixed(0)} ppm per day. This is a comparison for tracking demand, not an instruction to dose calcium automatically or at the same time.</p>`;
-  if(k==='ca')h+=`<p>For ongoing calcification, alkalinity consumption is often about ${(d/7).toFixed(2)} dKH per day, which is ${amt(d/7*V*PR.alk.prod[+$('p_alk').value][1],PR.alk.prod[+$('p_alk').value][2])} of ${PR.alk.prod[+$('p_alk').value][0]}.</p>`;
+  if(k==='ca')h+=`<p>For ongoing calcification, alkalinity consumption is often about ${(d/7).toFixed(2)} dKH per day. This is a demand estimate only, not an instruction to add an alkalinity supplement automatically or at the same time.</p>`;
   h+='</div>'}
  o.innerHTML=h}
 function bal(){
