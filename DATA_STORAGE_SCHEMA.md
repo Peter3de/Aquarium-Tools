@@ -1,0 +1,84 @@
+# Reef Tools — Existing Data Storage Schema
+
+**Audited branch:** `reef-tools-pro-calculation-fixes`  
+**Purpose:** reference for future data-layer, migration and cloud-sync work. This describes the current implementation, not a proposed cloud schema.
+
+## Browser storage inventory
+
+### localStorage
+
+| Key | Owner | Current purpose / shape |
+|---|---|---|
+| `reef-log` | Water Tracker | JSON array of saved water-test entries. |
+| `reef-tank` | Water Tracker | JSON object containing tank/system settings (including volume and unit-related values). |
+| `reef-charts` | Water Tracker | JSON object of chart visibility/preferences. |
+| `reef-view` | Water Tracker | JSON object of view/panel preferences. |
+| `reef-units` | Water Tracker | Unit preference string (metric or US). |
+| `rc-prod` | Water Chemistry | JSON object mapping chemical groups to selected product indices. |
+| `rc-vol` | Water Chemistry | System volume value. |
+| `fav` | Coral Guide | JSON object keyed by coral name; favourite state. |
+| `own` | Coral Guide | JSON object keyed by coral name; owned state. |
+| `vr` | Coral Guide | JSON object of user-defined coral varieties, cleaned/limited by application code. |
+| `lt` | Coral Guide | JSON object of saved tank/light settings. |
+| `reefdata` | Coral Guide / Planner | Coral Guide snapshot used by the Planner; currently includes `v`, `t`, `fav`, `own`, `vr`, and `L`. |
+| `cph` | Coral Guide | JSON object keyed by coral name containing user photo data URLs. |
+| `reef-plan` | Coral Planner | JSON object containing layout dimensions, light settings, PAR settings, overrides and placed coral positions. |
+| `fish-own` | Fish Guide | JSON object keyed by fish name; owned state. |
+| `inv-own` | Invert Guide | JSON object keyed by invert name; owned state. |
+
+The Water Tracker also persists chart and view preferences independently. The full transfer page includes keys matching the `reef-`, `rc-`, `fish-` and `inv-` prefixes, so those preferences are included even though they are not all individually enumerated in its explicit key list.
+
+### IndexedDB
+
+| Database | Store | Key strategy | Current contents |
+|---|---|---|---|
+| `coralprefs` | `s` | Out-of-line key; default key `data` | Coral Guide snapshot (same logical snapshot as `reefdata`). A separate `fh` key may hold a File System Access API file handle. |
+| `reef-planner` | `b` | Out-of-line key | Planner tank background photo stored at key `bg` (image data URL). |
+| `reef-fish` | `p` | `keyPath: id` | Photo records: `id`, `fish`, `t`, `d` (image data URL). |
+| `reef-inverts` | `p` | `keyPath: id` | Photo records: `id`, `invert`, `t`, `d` (image data URL). Legacy invert records may use `fish` as the owner property and remain readable. |
+
+Coral Guide photo data is also held in localStorage (`cph`), unlike Fish and Invert photos, which are stored in IndexedDB. This difference matters for future quotas, migration and cloud object storage.
+
+## Existing whole-app transfer format
+
+The full transfer page exports:
+
+```json
+{
+  "app": "reef-tools-data",
+  "version": 2,
+  "exported": "ISO-8601 timestamp",
+  "local": {},
+  "idb": {}
+}
+```
+
+- `local` contains selected Reef Tools localStorage keys as strings (the original serialized values).
+- `idb.coralprefs` contains the known `data` entry (and currently can include `fh` if present in the database).
+- `idb.reef-planner` contains the `bg` value.
+- `idb.reef-fish.all` and `idb.reef-inverts.all` contain all records from their keyed stores.
+- The importer recognises this full format, makes a pre-import export, removes known Reef Tools localStorage keys, restores local values, and then writes the known IndexedDB stores.
+
+The importer also recognises some older individual-tool backups. Those formats are not equivalent to a full-app backup and may omit photos or other tool data.
+
+## Risks and migration requirements
+
+1. **No single source of truth:** Coral Guide state is mirrored in localStorage and IndexedDB; Planner reads the Coral Guide snapshot. Future repository methods must define which copy is authoritative and how to recover from divergence.
+2. **Photo inconsistency:** Coral Guide photos are localStorage data URLs, while Planner/Fish/Invert photos are IndexedDB data URLs. A future migration should move binary assets to Blob/object storage only after a tested, reversible migration.
+3. **File handles are device-local capabilities:** A stored File System Access API handle must not be uploaded or treated as a portable user document. Cloud backup should store the actual data snapshot, not the browser handle.
+4. **Current import is not atomic:** the full importer clears existing app keys before all writes have succeeded. The safety export is useful, but it does not guarantee rollback after a quota or IndexedDB failure.
+5. **Known-store allowlist:** the transfer utility knows four IndexedDB databases. Any new database/store must be added to export, import, tests and documentation.
+6. **Schema evolution:** the Coral Guide snapshot has its own `v:1`; the whole-app transfer format is `version:2`. Keep these versions separate and add explicit migrations.
+7. **Cross-page parity:** individual HTML pages and the combined iframe shell must continue to use identical data contracts. A source-page change can be missed in the combined shell if not synchronised.
+8. **No user/account identifier today:** all data is scoped by browser origin/profile. Account ownership, device registration and cloud sync are future capabilities, not current behaviour.
+
+## Required Phase 0 tests
+
+- Export/import round-trip with populated data from all six tools.
+- Round-trip with no photos, many photos, and large photo payloads.
+- Preserve the legacy `fish` owner property on old Invert photo records.
+- Preserve Planner's Coral Guide linkage and layout after restore.
+- Reject unsupported format versions and malformed payloads before destructive writes.
+- Simulate localStorage quota failure and IndexedDB transaction failure; confirm original data can be restored.
+- Confirm an export/import on the combined app shell produces the same result as the standalone pages.
+- Confirm browser file handles are excluded from portable export or intentionally omitted as device-specific metadata.
