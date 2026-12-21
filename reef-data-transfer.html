@@ -77,19 +77,47 @@ function mergeOwned(key,names,label){if(!Array.isArray(names)){MSG('No owned lis
  var n=0;names.forEach(function(x){if(typeof x==='string'){cur[x]=1;n++}});
  localStorage.setItem(key,JSON.stringify(cur));MSG('Imported '+n+' owned '+label+'. Reload the page to see them.')}
 function applyCoral(s){s.t=Date.now();localStorage.setItem('fav',JSON.stringify(s.fav||{}));localStorage.setItem('own',JSON.stringify(s.own||{}));localStorage.setItem('vr',JSON.stringify(s.vr||{}));if(s.L)localStorage.setItem('lt',JSON.stringify(s.L));localStorage.setItem('reefdata',JSON.stringify(s));MSG('Imported Coral Guide selections. This older file has no photos.')}
-async function importFull(o){
- save('reef-tools-data-before-import-'+stamp()+'.json',await makeExport());
+function validateFull(o){
+ if(!o||o.app!=='reef-tools-data'||o.version!==2||!o.local||typeof o.local!=='object'||Array.isArray(o.local)||!o.idb||typeof o.idb!=='object'||Array.isArray(o.idb))throw new Error('Unsupported or incomplete Reef Tools backup. No data has been changed.');
+ Object.keys(o.local).forEach(function(k){if(!ours(k)||typeof o.local[k]!=='string')throw new Error('The backup contains an unsupported local data item ('+k+'). No data has been changed.')});
+ IDB.forEach(function(d){
+  var src=o.idb[d.n];if(!src||typeof src!=='object'||Array.isArray(src))throw new Error('The backup is missing '+d.n+'. No data has been changed.');
+  if(d.keyed){if(!Array.isArray(src.all))throw new Error('The photo list in '+d.n+' is invalid. No data has been changed.');
+   src.all.forEach(function(v){if(!v||typeof v!=='object'||typeof v.id!=='string'||!v.id)throw new Error('A photo record in '+d.n+' is invalid. No data has been changed.')});
+  }else{d.keys.forEach(function(k){if(src[k]!==undefined&&k==='data'&&(!src[k]||typeof src[k]!=='object'||Array.isArray(src[k])))throw new Error('The Coral Guide backup is invalid. No data has been changed.')})}
+ });
+ return true
+}
+function writeLocal(data){
  for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(ours(k))localStorage.removeItem(k)}
- var skipped=0,L=o.local||{};
- Object.keys(L).forEach(function(k){if(!ours(k)||typeof L[k]!=='string'){skipped++;return}try{localStorage.setItem(k,L[k])}catch(e){skipped++}});
- var I=o.idb||{};
- for(var d of IDB){var src=I[d.n];if(!src)continue;var db=await openDb(d);
-  try{var tx=db.transaction(d.s,'readwrite'),st=tx.objectStore(d.s);
-   if(d.keyed){st.clear();(src.all||[]).forEach(function(r){if(r&&r.id)st.put(r)})}
-   else{d.keys.forEach(function(q){if(src[q]!==undefined)st.put(src[q],q);else st.delete(q)})}
-   await txDone(tx)}
-  finally{db.close()}}
- return skipped}
+ Object.keys(data||{}).forEach(function(k){localStorage.setItem(k,data[k])});
+}
+async function writeIdb(data){
+ for(var d of IDB){var src=data[d.n],db=await openDb(d);
+  try{var tx=db.transaction(d.s,'readwrite'),st=tx.objectStore(d.s);st.clear();
+   if(d.keyed){src.all.forEach(function(v){st.put(v)})}
+   else{d.keys.forEach(function(k){if(src[k]!==undefined)st.put(src[k],k)})}
+   await txDone(tx)
+  }finally{db.close()}
+ }
+}
+async function importFull(o){
+ validateFull(o);
+ var before=await makeExport();
+ // Preserve the pre-import data as a separate file before any destructive writes.
+ save('reef-tools-data-before-import-'+stamp()+'.json',before);
+ try{
+  writeLocal(o.local);
+  await writeIdb(o.idb);
+  return {skipped:0};
+ }catch(err){
+  var rollbackErrors=[];
+  try{writeLocal(before.local)}catch(e){rollbackErrors.push('local data: '+e.message)}
+  try{await writeIdb(before.idb)}catch(e){rollbackErrors.push('photo/database data: '+e.message)}
+  if(rollbackErrors.length)throw new Error('Import failed ('+err.message+'). Automatic rollback was incomplete for '+rollbackErrors.join('; ')+'. Keep the safety file downloaded before the attempt.');
+  throw new Error('Import failed ('+err.message+'). Your previous browser data was restored. A safety file was also downloaded.');
+ }
+}
 async function handle(txt,name){
  var o=/^\s*</.test(txt)?fromHtml(txt):null;
  if(!o){try{o=JSON.parse(txt)}catch(e){}}
@@ -97,8 +125,8 @@ async function handle(txt,name){
  try{
   if(o.app==='reef-tools-data'){
    if(!confirm('Replace all Reef Tools data in this browser with '+name+'? A safety copy of your current data will be downloaded first.'))return;
-   var sk=await importFull(o);
-   MSG('Imported '+name+'.'+(sk?' '+sk+' item(s) could not be saved, possibly because the browser is full.':'')+' Reload the Reef Tools pages to see your data.');
+   await importFull(o);
+   MSG('Imported '+name+'. All included data was restored. A safety copy was downloaded first. Reload the Reef Tools pages to see your data.');
   }
   else if(Array.isArray(o)||o.app==='reef-water-tracker'||Array.isArray(o.log)) mergeLog(Array.isArray(o)?o:o.log);
   else if(o.app==='reef-fish-guide') mergeOwned('fish-own',o.owned,'fish');
