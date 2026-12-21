@@ -165,7 +165,7 @@ function calcK(k){
  if(!(V>0)){o.innerHTML='<p class="mu">Enter your system litres above.</p>';return}
  const per=x=>x*V*pr[1],g=x=>amt(x,pr[2]);let h='';
  if(!isNaN(c)&&!isNaN(t)){
-  if(t>c){const dd=t-c,days=Math.max(1,Math.ceil(dd/q.mx-1e-9)),tot=per(dd);
+  if(t>c){const dd=t-c,maxDaily=ReefCalc.maxDailyIncrease(k,pr[0]),days=Math.max(1,Math.ceil(dd/maxDaily-1e-9)),tot=per(dd);
    h+=`<div class="rec good"><b>Raise ${q.n.toLowerCase()} by ${+dd.toFixed(1)} ${q.u}</b><p>Add about <b>${g(tot)}</b> of ${pr[0]} in total, over ${days} day${days>1?'s':''} (${g(tot/days)} per day, never more than +${maxDaily} ${q.u} per day). Dissolve in RODI water, add slowly into strong flow, and retest 24 hours after each dose.</p></div>`;
    if(k==='alk')h+=`<p class="mu">During ongoing calcification, calcium and alkalinity are consumed together at roughly this ratio; this is not a requirement to pair every correction. Check calcium afterwards.</p>`;
    if(k==='ca')h+=`<p class="mu">Check magnesium first: if it is low, this calcium may not hold. This raise needs about ${(dd/7).toFixed(1)} dKH of alkalinity to match when corals use it.</p>`;
