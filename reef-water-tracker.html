@@ -91,13 +91,13 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="dm"><label><span>Length (<span id="uL">cm</span>)</span><input id="L" type="number" step="any"></label><label><span>Width (<span id="uW">cm</span>)</span><input id="W" type="number" step="any"></label><label><span>Depth (<span id="uH">cm</span>)</span><input id="H" type="number" step="any"></label></div>
 <div class="two"><label><span>Sump or extra water (<span id="uS">litres</span>)</span><input id="sump" type="number" min="0" step="any" value="0"></label><label><span>Or enter total volume in <span id="uT">litres</span> (optional)</span><input id="lit" type="number" min="0" step="any" placeholder="Overrides the size above"></label></div>
 <p class="vol" id="vol"></p>
-<p>Working volume is an estimate. It uses a flat 10% allowance for rock and sand and does not account for the water actually displaced by your rock, substrate and equipment. If you know your real system volume, enter it as total volume. Your tank settings are saved on this device. Choose the coral group above to match your tank. Ranges come from the Reef Coral Guide. Units only change what you see and type in; readings, backups and CSV exports are always stored in metric.</p></div></details>
+<p>Working volume is an estimate. It uses a flat 10% allowance for rock and sand and does not account for the water actually displaced by your rock, substrate and equipment. If you know your real system volume, enter it as total volume. Your tank settings are saved on this device. Choose the coral group above to match your tank. Ranges come from the Reef Coral Guide. Units only change what you see and type in; readings, backups and CSV exports are always stored in metric. Salinity in SG is an approximation anchored at 35 ppt = 1.0264; actual SG depends on the instrument’s calibration/reference temperature. For best accuracy, use ppt and calibrate with a 35 ppt seawater standard.</p></div></details>
 
 <div class="ph"><h3>Tank parameters</h3>
 <label class="mu" style="display:flex;gap:10px;align-items:center;margin:0 0 8px">Test date<input id="dt" type="date" style="width:auto"></label>
 <p class="mu" id="ln" style="margin:0 0 8px"></p>
 <div class="w"><table><tr><th>Parameter</th><th>Your reading</th><th>Ideal</th><th>Tolerated</th><th>Status</th></tr><tbody id="rows"></tbody></table></div>
-<p><span id="gn"></span>Ideal is where to aim. Tolerated is what the coral can survive for short periods, so a reading outside it is flagged as very low or very high. Stability matters more than hitting exact numbers: avoid swings in alkalinity of more than 1 dKH per day, and in temperature of more than <span id="dr">1 °C</span> per day.</p>
+<p><span id="gn"></span>Ideal is a practical operating target, not a biological boundary. Tolerated ranges are broad warning guides, not guarantees of safety for every species. Stability and gradual acclimation matter more than chasing a decimal value. Avoid rapid temperature changes; the daily 1 °C figure is a conservative alert guide, not a universal safe-change threshold.</p>
 <div class="row"><button class="btn p" id="save" type="button">Save to log</button></div></div>
 
 <div class="ph"><h3>What to do, in order of priority</h3><div id="out"></div></div>
@@ -117,7 +117,8 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 const $=id=>document.getElementById(id);
 const localDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const GURL='reef-coral-guide.html';
-const K=.00074,s2p=g=>(g-1)/K;
+// Approximate reef-aquarium conversion anchored to 35 ppt = SG 1.0264. SG depends on instrument reference/calibration temperature; prefer ppt or calibrate with a 35 ppt seawater standard.
+const K=.0264/35,s2p=g=>(g-1)/K;
 const P=[{k:'sal',n:'Salinity',u:'ppt'},{k:'temp',n:'Temperature',u:'°C',s:.1},{k:'ph',n:'pH',u:'',s:.01},{k:'alk',n:'Alkalinity',u:'dKH',s:.1},{k:'ca',n:'Calcium',u:'ppm',s:1},{k:'mg',n:'Magnesium',u:'ppm',s:5},{k:'no3',n:'Nitrate',u:'ppm',s:.5},{k:'po4',n:'Phosphate',u:'ppm',s:.01},{k:'nh3',n:'Ammonia',u:'ppm',s:.01},{k:'no2',n:'Nitrite',u:'ppm',s:.01}];
 const N={nh3:[0,.05,0,.1],no2:[0,.05,0,.1]};
 // [ideal low, ideal high, tolerated low, tolerated high] (Soft, LPS, SPS from the Reef Coral Guide)
