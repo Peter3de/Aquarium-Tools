@@ -161,7 +161,7 @@ function shrink(file){return new Promise(function(res,rej){var im=new Image(),u=
 function dbOpen(){return new Promise(function(r){try{var rq=indexedDB.open('reef-inverts',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('p',{keyPath:'id'})};rq.onsuccess=function(){db=rq.result;r()};rq.onerror=function(){r()}}catch(e){r()}})}
 function dbAll(){return new Promise(function(r){if(!db)return r([]);try{var q=db.transaction('p').objectStore('p').getAll();q.onsuccess=function(){r(q.result||[])};q.onerror=function(){r([])}}catch(e){r([])}})}
 function dbDo(fn){return new Promise(function(r){if(!db)return r(false);try{var tx=db.transaction('p','readwrite');fn(tx.objectStore('p'));tx.oncomplete=function(){r(true)};tx.onerror=tx.onabort=function(){r(false)}}catch(e){r(false)}})}
-function load(){return dbAll().then(function(all){photos={};all.sort(function(a,b){return a.t-b.t}).forEach(function(p){(photos[p.fish]=photos[p.fish]||[]).push(p)})})}
+function load(){return dbAll().then(function(all){photos={};all.sort(function(a,b){return a.t-b.t}).forEach(function(p){(photos[p.invert||p.fish]=photos[p.invert||p.fish]||[]).push(p)})})}
 $('chips').onclick=function(e){var c=e.target.getAttribute&&e.target.getAttribute('data-c');if(c){filt=c;render()}};
 $('q').oninput=function(){qs=this.value.trim().toLowerCase();render()};
 $('grid').addEventListener('change',function(e){var i=e.target.getAttribute('data-o');if(i!==null){own[F[i][0]]=e.target.checked?1:0;saveOwn();chips();if(filt==='Owned')render()}});
@@ -173,7 +173,7 @@ $('dlg').addEventListener('click',function(e){var t=e.target;
 $('dlg').addEventListener('change',function(e){var t=e.target;
  if(t.id==='od'){own[F[cur][0]]=t.checked?1:0;saveOwn();render()}
  if(t.id==='pf'&&t.files[0]){var m=$('pm');m.textContent='Saving photo…';
-  shrink(t.files[0]).then(function(d){return dbDo(function(s){s.put({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),fish:F[cur][0],t:Date.now(),d:d})})}).then(function(ok){if(!ok)throw 0;return load()}).then(function(){open(cur);render()}).catch(function(){var m2=$('pm');if(m2)m2.textContent='Couldn’t save that photo. Try a different image.'})}});
+  shrink(t.files[0]).then(function(d){return dbDo(function(s){s.put({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),invert:F[cur][0],t:Date.now(),d:d})})}).then(function(ok){if(!ok)throw 0;return load()}).then(function(){open(cur);render()}).catch(function(){var m2=$('pm');if(m2)m2.textContent='Couldn’t save that photo. Try a different image.'})}});
 $('bc').onclick=function(){var t=JSON.stringify({app:'reef-invert-guide',version:1,owned:Object.keys(own).filter(function(k){return own[k]})});$('bt').value=t;$('bt').select();
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){$('bm').textContent='Backup copied.'},function(){$('bm').textContent='Copy the text in the box and keep it somewhere safe.'});else $('bm').textContent='Copy the text in the box and keep it somewhere safe.'};
 $('br').onclick=function(){var o;try{o=JSON.parse($('bt').value)}catch(e){$('bm').textContent='That is not a Reef Invert Guide backup.';return}
