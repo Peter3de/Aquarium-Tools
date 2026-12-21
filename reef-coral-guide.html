@@ -185,25 +185,25 @@ if(!f){el.innerHTML="";return}
 var n=L.n||1,cu=f===CUSTOMFX,P=parUnder(0),W=340,H=290,ml=46,mr=14,mt=12,mb=42,D=L.cm,rw=Math.max(150,P*1.08),sx=rw<=250?50:rw<=600?100:rw<=1200?200:500,xm=Math.ceil(rw/sx)*sx;
 var X=function(v){return ml+(W-ml-mr)*Math.min(v,xm)/xm},Y=function(d){return mt+(H-mt-mb)*d/D};
 var B=[[50,150,"Soft and LPS","#2f9e8f"],[150,250,"Montipora and high-light LPS","#d9a21b"],[250,450,"Acropora and SPS","#d6226f"]];
-var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chart of PAR against depth in the tank">';
+var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chart of estimated PAR against depth in the tank">';
 B.forEach(function(b){o+='<rect x="'+X(b[0])+'" y="'+Y(0)+'" width="'+(X(b[1])-X(b[0]))+'" height="'+(Y(D)-Y(0))+'" fill="'+b[3]+'" opacity=".2"/>'});
 o+='<rect x="'+ml+'" y="'+mt+'" width="'+(W-ml-mr)+'" height="'+(H-mt-mb)+'" fill="none" stroke="currentColor" opacity=".35"/>';
 for(var v=0;v<=xm;v+=sx)o+='<text x="'+X(v)+'" y="'+(H-mb+14)+'" font-size="10" text-anchor="middle" fill="currentColor">'+v+'</text>';
 var st=D>80?20:10;for(var d=0;d<=D;d+=st)o+='<text x="'+(ml-6)+'" y="'+(Y(d)+3)+'" font-size="10" text-anchor="end" fill="currentColor">'+d+'</text><line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(d)+'" y2="'+Y(d)+'" stroke="currentColor" opacity=".1"/>';
-o+='<text x="'+(ml+(W-ml-mr)/2)+'" y="'+(H-6)+'" font-size="11" text-anchor="middle" fill="currentColor">PAR (µmol/m²/s)</text><text transform="translate(11 '+(mt+(H-mt-mb)/2)+') rotate(-90)" font-size="11" text-anchor="middle" fill="currentColor">Depth below surface (cm)</text>';
+o+='<text x="'+(ml+(W-ml-mr)/2)+'" y="'+(H-6)+'" font-size="11" text-anchor="middle" fill="currentColor">Estimated PAR (µmol/m²/s)</text><text transform="translate(11 '+(mt+(H-mt-mb)/2)+') rotate(-90)" font-size="11" text-anchor="middle" fill="currentColor">Depth below surface (cm)</text>';
 function pl(fn,dash){var pts=[];for(var j=0;j<=40;j++){var dd=D*j/40;pts.push(X(fn(dd)).toFixed(1)+","+Y(dd).toFixed(1))}return '<polyline points="'+pts.join(" ")+'" fill="none" stroke="currentColor" stroke-width="'+(dash?1.5:2.5)+'"'+(dash?' stroke-dasharray="5 4" opacity=".6"':'')+'/>'}
 o+=pl(parAvg,1)+pl(parUnder,0);
 [450,250,150,50].forEach(function(v){var r=gBand(parUnder,v,Infinity);if(P>v&&r&&r[1]<D){var dd=r[1];o+='<circle cx="'+X(v)+'" cy="'+Y(dd)+'" r="3.5" fill="currentColor"/><text x="'+(X(v)>W-mr-44?X(v)-6:X(v)+6)+'" y="'+(Y(dd)+3)+'"'+(X(v)>W-mr-44?' text-anchor="end"':'')+' font-size="10" fill="currentColor">'+Math.round(dd)+' cm</text>'}});
 o+='</svg>';
 var lg='<div class="lg">';B.forEach(function(b){var r=gBand(parUnder,b[0],b[1]);lg+='<div><i style="background:'+b[3]+'"></i>'+b[2]+" ("+b[0]+"–"+b[1]+" PAR): "+(r?Math.round(r[0])+"–"+Math.round(r[1])+" cm deep under a light":"not reached under a light in this tank")+"</div>"});lg+="</div>";
-el.innerHTML='<div class="ch">Depth versus PAR</div>'+o+lg+'<p>Solid line: directly under a light, starting at about '+Math.round(P)+' PAR at the surface'+(cu?" (scaled to your meter reading)":" with "+n+(n>1?" lights":" light")+" at "+L.pct+"%")+', mounted '+gH()+' cm above the water. Dashed line: the average across the whole tank. Assumes clear water.</p>'}
+el.innerHTML='<div class="ch">Estimated PAR by depth</div>'+o+lg+'<p>Solid line: estimated PAR directly under a light, starting at about '+Math.round(P)+' PAR at the surface'+(cu?" (scaled to your meter reading)":" with "+n+(n>1?" lights":" light")+" at "+L.pct+"%")+', mounted '+gH()+' cm above the water. Dashed line: the average across the whole tank. Assumes clear water.</p>'}
 function tnote(){var v=L.len*L.wid*L.cm/1000*.9,s="Water volume is about "+Math.round(v)+" L ("+Math.round(v*.264)+" US gal), using a flat 10% allowance for rock and sand. It does not account for the water actually displaced by your rock, substrate and equipment. This matches the Reef Water Tracker before any sump.";
 if(L.i>=0&&L.i<LT.length-1){var g=grid(),n=g[0]*g[1],have=L.n||1;s+=" Recommended: "+n+" × "+LT[L.i][0]+" ("+g[0]+" along the length, "+g[1]+" across the width). "+(have<n?"You have "+have+", so some areas will be dimmer.":have>n?"You have "+have+", more than this tank needs. Lower the intensity if corals pale.":"Your number of lights matches.")}return s}
 function pos(i){var r=PP[i],lo=r[0],hi=r[1],k=.008,m,s='<div class="ph"><h3>Position and lighting</h3><dl><dt>PAR needed</dt><dd>'+lo+'–'+hi+' µmol/m²/s</dd>';
 var P0=gFx()?parUnder(0):null;
 if(P0==null){m=(hi<=120?"Lower third of the tank, or shaded rockwork":hi<=250?"Middle of the tank":"Upper third, close to the light")+". Choose your light at the top of the page to get a depth in cm."}
 else{var b=gBand(parUnder,lo,hi);
-if(P0<lo)m="Too dim for this coral. Your light gives about "+Math.round(P0)+" PAR even at the surface directly under a light.";
+if(P0<lo)m="Too dim for this coral. Your light gives an estimated +Math.round(P0)+" PAR even at the surface directly under a light.";
 else if(!b)m="Too bright for this coral, even at the bottom. Lower the intensity or raise the light.";
 else{var top=b[0],bot=b[1],f=(top+bot)/2/L.cm,z=f<.33?"upper third":f<.66?"middle":"lower third";m=Math.round(top)+"–"+Math.round(bot)+" cm ("+Math.round(top*.394)+"–"+Math.round(bot*.394)+" in) below the surface directly under a light, in the "+z+" of your tank. Between lights or near the glass, place it a little higher. The Coral Planner shows the light at each spot."}}
 return s+'<dt>Position</dt><dd>'+m+'</dd></dl><p>Acclimate new corals at about half the target PAR for two weeks.</p></div>'}
