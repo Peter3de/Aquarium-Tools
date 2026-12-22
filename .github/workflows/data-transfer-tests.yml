@@ -18,6 +18,7 @@ on:
       - '.github/workflows/data-transfer-tests.yml'
   pull_request:
     paths:
+      - 'reef-coral-planner.html'
       - 'reef-data-transfer-core.js'
       - 'reef-data-transfer-tests.js'
       - 'reef-storage-core.js'
