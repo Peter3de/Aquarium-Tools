@@ -8,10 +8,12 @@ on:
       - 'reef-data-transfer-tests.js'
       - 'reef-storage-core.js'
       - 'reef-storage-core-tests.js'
+      - 'reef-coral-planner.html'
       - 'reef-fish-guide.html'
       - 'reef-tools.html'
       - 'reef-invert-guide.html'
       - 'reef-coral-guide.html'
+      - 'reef-coral-planner.html'
       - 'sw.js'
       - '.github/workflows/data-transfer-tests.yml'
   pull_request:
