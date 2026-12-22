@@ -114,3 +114,14 @@ This is a rendering safeguard, not a complete backup-size or schema validator. F
 - `setJSON(key, value)`: serialises JSON and rejects values that do not produce JSON.
 
 The adapters receive their providers by dependency injection and do not access browser globals. The IndexedDB adapter wraps an already-open database and exposes asynchronous `get`, `getAll`, `put`, `delete` and `clear` operations; each operation waits for transaction completion and propagates request/transaction errors. It supports both inline key-path stores (Fish/Invert) and out-of-line keyed stores (Coral preferences/Planner) by accepting an optional explicit key on `put`. The adapters are not yet loaded by application pages, do not change existing persistence behaviour, and do not perform migrations. `reef-storage-core-tests.js` exercises both adapters with fake providers; real-browser IndexedDB transaction testing and standalone/combined-page integration remain outstanding.
+
+
+## Existing IndexedDB connection behaviour (integration audit)
+
+The current pages open the databases independently:
+
+- Coral Guide caches a promise for the `coralprefs` connection and rejects on open failure; its `pput`/`pget` methods have separate transaction wrappers.
+- Coral Planner opens `reef-planner` and resolves failed open/read/write operations as empty/null/false values.
+- Fish and Invert Guides open their respective databases and use separate `dbAll`/`dbDo` wrappers; failures are generally converted to empty arrays or `false`.
+
+The new adapter deliberately has a stricter error contract: failed requests and transactions reject. When integrating it, page-level code must decide how to show storage failure to the user rather than silently interpreting a failed read as an empty photo collection. Existing connection-opening and upgrade code remains page-owned for now; the adapter accepts an already-open database. No page has been switched to it yet.
