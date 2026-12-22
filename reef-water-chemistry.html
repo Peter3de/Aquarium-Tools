@@ -119,6 +119,11 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <script src="reef-calculation-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+let storageNoticeEl;
+function storageNotice(message){
+ if(!storageNoticeEl){storageNoticeEl=document.createElement('p');storageNoticeEl.id='storage-notice';storageNoticeEl.setAttribute('role','alert');storageNoticeEl.setAttribute('aria-live','assertive');storageNoticeEl.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid var(--bad);border-radius:10px;background:var(--badbg);color:var(--bad);font-weight:600';const main=document.querySelector('main');if(main)main.prepend(storageNoticeEl)}
+ storageNoticeEl.textContent=message;
+}
 const K=.00074;
 const G=[['mixed','Mixed reef'],['soft','Soft corals'],['lps','LPS'],['sps','SPS'],['fowlr','Fish only']];
 // [ideal low, ideal high] from the Reef Coral Guide
@@ -234,8 +239,8 @@ try{const sp=JSON.parse(localStorage.getItem('rc-prod')||'{}');Object.keys(PR).f
 $('calcs').oninput=calcAll;$('bal').oninput=calcAll;
 function syncCur(){['alk','ca','mg'].forEach(k=>{const v=$('i_'+k).value;$('c_'+k).value=v;$('bl_'+k).value=v});calcAll()}
 ['alk','ca','mg'].forEach(k=>$('i_'+k).addEventListener('input',syncCur));
-$('calcs').onchange=()=>{try{const sp={};Object.keys(PR).forEach(k=>sp[k]=+$('p_'+k).value);localStorage.setItem('rc-prod',JSON.stringify(sp))}catch(e){}calcAll()};
-$('cv').oninput=()=>{try{localStorage.setItem('rc-vol',$('cv').value)}catch(e){}calcAll()};
+$('calcs').onchange=()=>{try{const sp={};Object.keys(PR).forEach(k=>sp[k]=+$('p_'+k).value);localStorage.setItem('rc-prod',JSON.stringify(sp))}catch(e){storageNotice('Could not save your product selections. They will not be remembered after this page is closed.')}calcAll()};
+$('cv').oninput=()=>{try{localStorage.setItem('rc-vol',$('cv').value)}catch(e){storageNotice('Could not save your system volume. It will not be remembered after this page is closed.')}calcAll()};
 // Fill from the Reef Water Tracker (same browser storage when both pages are on the same site)
 function applyTracker(log,t,manual,src){
  const st=$('trk');
