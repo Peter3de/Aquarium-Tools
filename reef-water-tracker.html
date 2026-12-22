@@ -115,6 +115,11 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <script src="reef-calculation-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+let storageNoticeEl;
+function storageNotice(message){
+ if(!storageNoticeEl){storageNoticeEl=document.createElement('p');storageNoticeEl.id='storage-notice';storageNoticeEl.setAttribute('role','alert');storageNoticeEl.setAttribute('aria-live','assertive');storageNoticeEl.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid var(--bad);border-radius:10px;background:var(--badbg);color:var(--bad);font-weight:600';const main=document.querySelector('main');if(main)main.prepend(storageNoticeEl)}
+ storageNoticeEl.textContent=message;
+}
 const localDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const GURL='reef-coral-guide.html';
 // Approximate reef-aquarium conversion anchored to 35 ppt = SG 1.0264. SG depends on instrument reference/calibration temperature; prefer ppt or calibrate with a 35 ppt seawater standard.
@@ -274,18 +279,18 @@ function buildView(){$('pn').innerHTML='<button class="chip" type="button" data-
 $('pn').onclick=e=>{const t=e.target,d=t.dataset||{};
   if(d.p){Object.keys(PANELS).forEach(k=>VW[k]=d.p==='full')}
   else if(d.k){VW[d.k]=t.checked}else return;
-  try{localStorage.setItem('reef-view',JSON.stringify(VW))}catch(x){}
+  try{localStorage.setItem('reef-view',JSON.stringify(VW))}catch(x){storageNotice('Could not save your panel preferences.')}
   buildView();applyView();drawGraphs()};
 $('gr').onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r==null)return;GR=+r;drawGraphs()};
-$('gt').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;GS[c]=!GS[c];try{localStorage.setItem('reef-charts',JSON.stringify(GS))}catch(x){}drawGraphs()};
+$('gt').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;GS[c]=!GS[c];try{localStorage.setItem('reef-charts',JSON.stringify(GS))}catch(x){storageNotice('Could not save your chart preferences.')}drawGraphs()};
 buildView();applyView();
 function renderLog(){
  if(!LOG.length){$('log').innerHTML='<p class="mu">No saved readings yet. Fill in your results and select Save to log.</p>';return}
  const ab={sal:'Sal',temp:'Temp',ph:'pH',alk:'Alk',ca:'Ca',mg:'Mg',no3:'NO₃',po4:'PO₄',nh3:'NH₃',no2:'NO₂'};
  $('log').innerHTML=[...LOG].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="le"><div class="lh"><b>${e.d}</b><button class="btn s" data-d="${e.d}" aria-label="Delete entry ${e.d}">Delete</button></div><div class="lg">${P.map(q=>`<span title="${q.n}"><i>${ab[q.k]}${q.k==='sal'?' ('+(SU==='sg'?'SG':'ppt')+')':''}</i>${e.v[q.k]==null?'–':ev(q.k,e.v[q.k])}</span>`).join('')}</div></div>`).join('')}
-function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG))}catch(e){}}
+function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG));return true}catch(e){storageNotice('Could not save your water log. Your browser may be out of storage or blocking site data. Download a backup if your existing log is important.');return false}}
 // Tank settings: volumes are stored in litres so they survive a unit change.
-function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}))}catch(e){}}
+function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}));return true}catch(e){storageNotice('Could not save your tank settings. Changes may be lost when you close or reload this page.');return false}}
 function loadTank(){try{const t=JSON.parse(localStorage.getItem('reef-tank')||'null');if(!t)return;
  if(Array.isArray(t.D)&&t.D.length===3&&t.D.every(v=>v>0))D=t.D;
  const sL=t.sumpL??(parseFloat(t.sump)||0);
@@ -308,13 +313,13 @@ $('un').onchange=()=>{
   cv('lit',toUS?(v=>v/GAL):(v=>v*GAL));
  }
  UNIT=toUS?'us':'metric';
- try{localStorage.setItem('reef-units',UNIT)}catch(e){}
+ try{localStorage.setItem('reef-units',UNIT)}catch(e){storageNotice('Could not save your unit preference.')}
  labels();showDims();ranges();renderLog();update();saveTank()};
 $('chips').onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){GP=g;ranges();update()}};
 ['sump','lit','dt',...P.map(p=>'i_'+p.k)].forEach(id=>$(id).oninput=update);
 $('save').onclick=()=>{const v={};P.forEach(p=>{const e=$('i_'+p.k).value;if(e==='')return;const n=parseFloat(e);v[p.k]=p.k==='sal'?+toP(n).toFixed(1):p.k==='temp'?+inC(n).toFixed(2):n});
- if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});persist();renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
-$('log').onclick=e=>{const d=e.target.dataset.d;if(d){LOG=LOG.filter(x=>x.d!==d);persist();renderLog();update()}};
+ if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);const prior=old?{...old.v}:null;if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});if(!persist()){if(old)old.v=prior;else LOG=LOG.filter(e=>e.d!==dy);renderLog();update();$('ln').textContent='Save failed. Your log was not changed.';return}renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
+$('log').onclick=e=>{const d=e.target.dataset.d;if(d){const prior=LOG;LOG=LOG.filter(x=>x.d!==d);if(!persist()){LOG=prior;renderLog();return}renderLog();update()}};
 function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=ev(p.k,v)});$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
 try{UNIT=localStorage.getItem('reef-units')==='us'?'us':'metric'}catch(e){UNIT='metric'}
 $('un').value=UNIT;
@@ -344,7 +349,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   return m.size?[...m.values()]:null}
  function restore(txt){let o;try{o=JSON.parse(txt)}catch(e){msg('That is not a Reef Water Tracker backup.');return}
   const en=clean(o);if(!en){msg('No readings were found in that backup.');return}
-  const ds=new Set(en.map(e=>e.d));LOG=LOG.filter(e=>!ds.has(e.d)).concat(en);persist();renderLog();update();
+  const ds=new Set(en.map(e=>e.d)),prior=LOG;LOG=LOG.filter(e=>!ds.has(e.d)).concat(en);if(!persist()){LOG=prior;renderLog();update();msg('Restore failed: the browser could not save the restored log. Your existing log was kept.');return}renderLog();update();
   $('bkt').value='';$('bkt').hidden=true;
   msg('Restored '+en.length+(en.length===1?' entry':' entries')+'. Any entries with the same date were replaced.')}
  $('rs').onclick=()=>{const x=$('bkt');if(!x.hidden&&x.value.trim()){restore(x.value);return}
