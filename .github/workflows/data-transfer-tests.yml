@@ -8,23 +8,29 @@ on:
       - 'reef-data-transfer-tests.js'
       - 'reef-storage-core.js'
       - 'reef-storage-core-tests.js'
+      - 'reef-water-tracker.html'
+      - 'reef-water-chemistry.html'
       - 'reef-coral-planner.html'
       - 'reef-fish-guide.html'
-      - 'reef-tools.html'
       - 'reef-invert-guide.html'
       - 'reef-coral-guide.html'
-      - 'reef-coral-planner.html'
+      - 'reef-tools.html'
       - 'sw.js'
-      - '.github/workflows/data-transfer-tests.yml'
-  pull_request:
+      - '.github/workflows/data-transfer-tests.yml'  pull_request:
     paths:
-      - 'reef-coral-planner.html'
       - 'reef-data-transfer-core.js'
       - 'reef-data-transfer-tests.js'
       - 'reef-storage-core.js'
       - 'reef-storage-core-tests.js'
+      - 'reef-water-tracker.html'
+      - 'reef-water-chemistry.html'
+      - 'reef-coral-planner.html'
+      - 'reef-fish-guide.html'
+      - 'reef-invert-guide.html'
+      - 'reef-coral-guide.html'
+      - 'reef-tools.html'
+      - 'sw.js'
       - '.github/workflows/data-transfer-tests.yml'
-
 permissions:
   contents: read
 
