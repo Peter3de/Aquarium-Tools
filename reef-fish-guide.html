@@ -126,7 +126,7 @@ var F=[
 ];
 var own={},filt='All',qs='',photos={},cur=-1,db=null,storageError='';
 try{own=JSON.parse(localStorage.getItem('fish-own')||'{}')||{}}catch(e){own={}}
-function saveOwn(){try{localStorage.setItem('fish-own',JSON.stringify(own))}catch(e){}}
+function saveOwn(){try{localStorage.setItem('fish-own',JSON.stringify(own));return true}catch(e){$('bm').textContent='Could not save your owned fish. The change has been reverted; check browser storage settings.';return false}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function safePhoto(s){return typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)?s:''}
 function art(f,i){var ry={t:44,l:17,r:32}[f[12]]||32,rx={t:54,l:66,r:58}[f[12]]||58,cx=96,cy=75,c1=f[10],c2=f[11];
  var s='<svg viewBox="0 0 200 150" role="img" aria-label="Stylised '+esc(f[0])+'"><defs><clipPath id="cp'+i+'"><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'"/></clipPath></defs>';
@@ -168,14 +168,14 @@ function dbPut(photo){return storage().put('p',photo)}
 function load(){return dbAll().then(function(all){photos={};all.sort(function(a,b){return a.t-b.t}).forEach(function(p){(photos[p.fish]=photos[p.fish]||[]).push(p)})})}
 $('chips').onclick=function(e){var c=e.target.getAttribute&&e.target.getAttribute('data-c');if(c){filt=c;render()}};
 $('q').oninput=function(){qs=this.value.trim().toLowerCase();render()};
-$('grid').addEventListener('change',function(e){var i=e.target.getAttribute('data-o');if(i!==null){own[F[i][0]]=e.target.checked?1:0;saveOwn();chips();if(filt==='Owned')render()}});
+$('grid').addEventListener('change',function(e){var i=e.target.getAttribute('data-o');if(i!==null){var name=F[i][0],prior=own[name];own[name]=e.target.checked?1:0;if(!saveOwn()){if(prior)own[name]=prior;else delete own[name];render();return}chips();if(filt==='Owned')render()}});
 $('grid').addEventListener('click',function(e){if(e.target.closest('.own'))return;var c=e.target.closest('.card');if(c)open(+c.getAttribute('data-i'))});
 $('dlg').addEventListener('click',function(e){var t=e.target;
  if(t===$('dlg')||t.id==='cl')$('dlg').close();
  var rm=t.getAttribute&&t.getAttribute('data-rm');
  if(rm)dbDelete(rm).then(load).then(function(){storageError='';open(cur);render()}).catch(function(){storageError='Could not remove the photo. Your saved data has not been cleared.';render()})});
 $('dlg').addEventListener('change',function(e){var t=e.target;
- if(t.id==='od'){own[F[cur][0]]=t.checked?1:0;saveOwn();render()}
+ if(t.id==='od'){var name=F[cur][0],prior=own[name];own[name]=t.checked?1:0;if(!saveOwn()){if(prior)own[name]=prior;else delete own[name];t.checked=!!prior;render();return}render()}
  if(t.id==='pf'&&t.files[0]){var m=$('pm');m.textContent='Saving photo…';
   shrink(t.files[0]).then(function(d){return dbPut({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),fish:F[cur][0],t:Date.now(),d:d})}).then(load).then(function(){storageError='';open(cur);render()}).catch(function(){var m2=$('pm');if(m2)m2.textContent='Couldn’t save that photo. Try a different image.'})}});
 $('bc').onclick=function(){var t=JSON.stringify({app:'reef-fish-guide',version:1,owned:Object.keys(own).filter(function(k){return own[k]})});$('bt').value=t;$('bt').select();
@@ -183,7 +183,7 @@ $('bc').onclick=function(){var t=JSON.stringify({app:'reef-fish-guide',version:1
 $('br').onclick=function(){var o;try{o=JSON.parse($('bt').value)}catch(e){$('bm').textContent='That is not a Reef Fish Guide backup.';return}
  var names=F.map(function(f){return f[0]}),a=o&&Array.isArray(o.owned)?o.owned.filter(function(n){return names.indexOf(n)>=0}):null;
  if(!a){$('bm').textContent='No owned fish were found in that backup.';return}
- a.forEach(function(n){own[n]=1});saveOwn();render();$('bm').textContent='Restored '+a.length+(a.length===1?' fish.':' fish.')};
+ var prior=Object.assign({},own);a.forEach(function(n){own[n]=1});if(!saveOwn()){own=prior;render();return}render();$('bm').textContent='Restored '+a.length+(a.length===1?' fish.':' fish.')};
 render();dbOpen().then(load).then(function(){storageError='';render()}).catch(function(){storageError='Fish photo storage could not be read. Your saved photos have not been deleted. Reload the page or check browser storage settings.';render()});
 })();
 </script>
