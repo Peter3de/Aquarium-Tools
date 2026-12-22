@@ -21,6 +21,9 @@ await test('rejects malformed local data map',()=>{const o=valid();o.local=[];re
 await test('rejects unknown local storage keys',()=>{const o=valid();o.local['user-secret']='x';rejects(o,/unsupported local data item/)});
 await test('rejects unlisted keys that merely share a Reef Tools prefix',()=>{const o=valid();o.local['reef-experimental']='x';rejects(o,/unsupported local data item/)});
 await test('accepts Water Tracker chart, view and unit preferences',()=>{const o=valid();o.local['reef-charts']='{}';o.local['reef-view']='{}';o.local['reef-units']='metric';assert.equal(accepts(o),true)});
+await test('rejects malformed JSON in a saved local data item',()=>{const o=valid();o.local['reef-tank']='{broken';rejects(o,/malformed JSON/)});
+await test('accepts valid JSON local data values',()=>{const o=valid();o.local['reef-tank']='{\"volume\":425}';assert.equal(accepts(o),true)});
+await test('rejects unknown IndexedDB databases',()=>{const o=valid();o.idb['reef-unknown']={all:[]};rejects(o,/unsupported database/)});
 await test('rejects non-string local storage values',()=>{const o=valid();o.local['reef-log']=[];rejects(o,/unsupported local data item/)});
 await test('requires every known IndexedDB store payload',()=>{const o=valid();delete o.idb['reef-fish'];rejects(o,/missing reef-fish/)});
 await test('rejects malformed photo arrays',()=>{const o=valid();o.idb['reef-fish'].all={};rejects(o,/photo list/)});
@@ -80,5 +83,5 @@ await test('completes restore when both storage writes succeed',async()=>{
  });
  assert.deepEqual(state,{local:'new',idb:'new'});
 });
-console.log('\n'+passed+'/27 data-transfer tests passed.');
+console.log('\n'+passed+'/30 data-transfer tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
