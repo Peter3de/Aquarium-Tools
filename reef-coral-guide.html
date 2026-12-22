@@ -85,6 +85,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <footer>Illustrations are stylised placeholders, not photographs. Add your own photo to any coral from its details; photos stay in this browser. Care notes are general guidance for typical reef tanks.<br><!--reef-contact--><span class="rcon">Questions or feedback? <button type="button" class="rmail">Email Peter</button> · <button type="button" class="rcopy">Copy address</button> <span class="rst" role="status" aria-live="polite"></span></span><style>.rcon button{background:none;border:0;padding:0;margin:0;color:var(--ac);font:600 13px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}.rcon button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.rcon .rst{margin-left:6px}</style><script>(function(){var r=function(x){return x.split("").reverse().join("")},A=function(){return r("ede.retep")+"@"+r("moc.liamg")},b=document.querySelector(".rcon");if(!b)return;b.querySelector(".rmail").addEventListener("click",function(){var t=document.createElement("a");t.href="mailto:"+A()+"?subject="+encodeURIComponent("Reef Tools");document.body.appendChild(t);t.click();t.remove()});b.querySelector(".rcopy").addEventListener("click",function(){var s=b.querySelector(".rst"),d=function(m){s.textContent=m;setTimeout(function(){s.textContent=""},2500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(A()).then(function(){d("Address copied.")},function(){d("Could not copy.")});else d("Could not copy.")})})()</script><noscript> (Turn on JavaScript to show the contact options.)</noscript><!--/reef-contact--><br>© 2026 Peter Ede</footer>
 <dialog id="dlg"></dialog>
 <script type="application/json" id="emb"></script>
+<script src="reef-storage-core.js"></script>
 <script>
 // name, scientific, group, form, color1, color2, care, light, flow, feeding, behaviour, placement, tip
 var C=[
@@ -269,8 +270,8 @@ try{own=JSON.parse(localStorage.getItem("own")||"{}")}catch(e){}
 try{vr=cleanVr(JSON.parse(localStorage.getItem("vr")||"{}"))}catch(e){}
 var PDB=null,UI=null,FH=null,RH=null,FQ=Promise.resolve(),SS={ls:0};
 function pdb(){if(!PDB)PDB=new Promise(function(res,rej){try{var r=indexedDB.open('coralprefs',1);r.onupgradeneeded=function(){r.result.createObjectStore('s')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}});return PDB}
-function pput(v,k){return pdb().then(function(d){return new Promise(function(res,rej){var t=d.transaction('s','readwrite');t.objectStore('s').put(v,k||'data');t.oncomplete=res;t.onerror=function(){rej(t.error)}})})}
-function pget(k){return pdb().then(function(d){return new Promise(function(res,rej){var q=d.transaction('s').objectStore('s').get(k||'data');q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})})}
+function pput(v,k){return pdb().then(function(d){return ReefStorageCore.createIndexedDbAdapter(d).put('s',v,k||'data')})}
+function pget(k){return pdb().then(function(d){return ReefStorageCore.createIndexedDbAdapter(d).get('s',k||'data')})}
 function msg(t){var e=document.getElementById('dst');if(e)e.textContent=t}
 function stat(){var s=SS,p=['Browser storage: '+(s.ls?'working':'blocked')];if(s.db!==undefined)p.push('database: '+(s.db?'working':'blocked'));if(FH)p.push('save file: '+(s.fl?'saved':'not saved'));
 msg('Saved at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'. '+p.join(', ')+'.'+(!s.ls&&!s.db&&!(FH&&s.fl)?' Your browser is not keeping data, so use a save file or Copy backup.':''))}
