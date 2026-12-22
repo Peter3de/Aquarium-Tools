@@ -16,7 +16,8 @@ on:
       - 'reef-coral-guide.html'
       - 'reef-tools.html'
       - 'sw.js'
-      - '.github/workflows/data-transfer-tests.yml'  pull_request:
+      - '.github/workflows/data-transfer-tests.yml'
+  pull_request:
     paths:
       - 'reef-data-transfer-core.js'
       - 'reef-data-transfer-tests.js'
@@ -31,6 +32,7 @@ on:
       - 'reef-tools.html'
       - 'sw.js'
       - '.github/workflows/data-transfer-tests.yml'
+
 permissions:
   contents: read
 
