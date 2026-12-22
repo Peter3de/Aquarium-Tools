@@ -61,6 +61,19 @@ The full transfer page exports:
 
 The importer also recognises some older individual-tool backups. Those formats are not equivalent to a full-app backup and may omit photos or other tool data. There is no documented or tested migration from an earlier whole-app backup version to v2: full-app files with any version other than 2 are rejected before writes. Do not label an older file as v2 or attempt an automatic conversion without first identifying its exact historical schema and adding fixture-based migration tests.
 
+## Record shapes and identity findings
+
+The source-page audit confirms these more specific contracts:
+
+- **Water Tracker readings:** `reef-log` is an array of `{d, v}` entries. `d` is a calendar-date string (`YYYY-MM-DD`) and is the current upsert identity; `v` is a map of numeric readings keyed by `sal`, `temp`, `ph`, `alk`, `ca`, `mg`, `no3`, `po4`, `nh3` and `no2`. Saving an existing date updates supplied readings and retains earlier values for blank fields. This is not yet a stable cross-device record ID.
+- **Water Tracker tank settings:** `reef-tank` stores `D` (three dimensions), `sumpL`, `litL`, `su` and `gp`. Volumes are stored in litres; display units are separate in `reef-units`.
+- **Coral Guide snapshot:** `{v:1,t,fav,own,vr,L}`. `fav` and `own` use numeric catalogue indexes as object keys; `vr` uses the same indexes for arrays of custom variety names; `L` stores light/tank settings. The app sanitises these values against the current catalogue, so numeric indexes are not safe permanent cloud identifiers if catalogue ordering changes.
+- **Coral Guide photos:** `cph` is an object keyed by coral display name, with JPEG data URLs as values. Display names are more readable than numeric indexes but can change or collide; future migration should introduce stable species/catalogue IDs and an explicit alias map.
+- **Coral Planner:** `reef-plan` stores settings plus `placed`, an array of `{j,x,d}`; `j` is a coral catalogue index, and `x` / `d` are placement coordinates. The separate Planner backup uses coral names in its portable representation and resolves them back to current indexes on restore. This name-based mapping should be preserved and tested when catalogue entries are renamed.
+- **Fish and Invert photos:** records have generated string `id`, owner name (`fish` or `invert`), numeric millisecond timestamp `t`, and JPEG data URL `d`. Invert reads retain compatibility with legacy `fish` owner fields. The generated IDs are suitable as local record keys but should be retained unchanged during migration; do not regenerate them during sync.
+
+**Migration implication:** do not treat current catalogue indexes, display names, or dates as interchangeable global IDs. A future canonical schema should add stable IDs while preserving the original source identity and a reversible mapping. Existing local records should be migrated in place or copied with a verified rollback path; do not silently rewrite the current v2 backup format.
+
 ## Risks and migration requirements
 
 1. **No single source of truth:** Coral Guide state is mirrored in localStorage and IndexedDB; Planner reads the Coral Guide snapshot. Future repository methods must define which copy is authoritative and how to recover from divergence.
