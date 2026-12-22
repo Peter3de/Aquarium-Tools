@@ -264,10 +264,11 @@ for(i=0;i<5;i++){x=100+(i-2)*26;o+='<line x1="100" y1="100" x2="'+x+'" y2="62" s
 }
 return '<svg viewBox="0 0 200 150" role="img" aria-label="Illustration of '+f+' coral growth form" xmlns="http://www.w3.org/2000/svg">'+o+'</svg>'
 }
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-x]");if(a&&window.top===window.self)a.removeAttribute("target")},true);var PH={};try{PH=ReefStorageCore.createLocalAdapter(localStorage).getJSON("cph",{})||{}}catch(e){}function phSave(){try{ReefStorageCore.createLocalAdapter(localStorage).setJSON("cph",PH);return 1}catch(e){return 0}}function safePhoto(s){return typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)?s:''}function pic(c,i){var src=safePhoto(PH[c[0]]);return src?'<img class="cph" alt="Your photo of '+esc(c[0])+'" src="'+src+'">':art(c[3],c[4],c[5],i+1)}var vr={},fav={},own={},grp=(function(){var h=location.hash.slice(1).toLowerCase();return h=="soft"?"Soft":h=="lps"?"LPS":h=="sps"?"SPS":"All"})(),term="";
-try{fav=JSON.parse(localStorage.getItem("fav")||"{}")}catch(e){}
-try{own=JSON.parse(localStorage.getItem("own")||"{}")}catch(e){}
-try{vr=cleanVr(JSON.parse(localStorage.getItem("vr")||"{}"))}catch(e){}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-x]");if(a&&window.top===window.self)a.removeAttribute("target")},true);var PH={};try{PH=ReefStorageCore.createLocalAdapter(localStorage).getJSON("cph",{})||{}}catch(e){}function phSave(){try{ReefStorageCore.createLocalAdapter(localStorage).setJSON("cph",PH);return 1}catch(e){return 0}}function safePhoto(s){return typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)?s:''}function pic(c,i){var src=safePhoto(PH[c[0]]);return src?'<img class="cph" alt="Your photo of '+esc(c[0])+'" src="'+src+'">':art(c[3],c[4],c[5],i+1)}var vr={},fav={},own={},startupDataBad=false,grp=(function(){var h=location.hash.slice(1).toLowerCase();return h=="soft"?"Soft":h=="lps"?"LPS":h=="sps"?"SPS":"All"})(),term="";
+function readStartupMap(k){var raw=localStorage.getItem(k);if(raw===null||raw==="")return {};var v=JSON.parse(raw);if(!v||typeof v!=="object"||Array.isArray(v))throw new Error("invalid "+k);return v}
+try{fav=readStartupMap("fav")}catch(e){startupDataBad=true}
+try{own=readStartupMap("own")}catch(e){startupDataBad=true}
+try{var rawVr=localStorage.getItem("vr"),parsedVr=rawVr===null||rawVr===""?{}:JSON.parse(rawVr);if(!parsedVr||typeof parsedVr!=="object"||Array.isArray(parsedVr))throw new Error("invalid varieties");vr=cleanVr(parsedVr)}catch(e){startupDataBad=true}
 var PDB=null,UI=null,FH=null,RH=null,FQ=Promise.resolve(),SS={ls:0};
 function pdb(){if(!PDB)PDB=new Promise(function(res,rej){try{var r=indexedDB.open('coralprefs',1);r.onupgradeneeded=function(){r.result.createObjectStore('s')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}});return PDB}
 function pput(v,k){return pdb().then(function(d){return ReefStorageCore.createIndexedDbAdapter(d).put('s',v,k||'data')})}
@@ -291,6 +292,7 @@ function link(h,load,force){var ls=null;try{ls=JSON.parse(localStorage.getItem('
 function loadP(){var ls=null,localBad=false;try{ls=JSON.parse(localStorage.getItem('reefdata')||'null')}catch(e){localBad=true}
 try{localStorage.setItem('reeftest','1');localStorage.removeItem('reeftest');SS.ls=1}catch(e){SS.ls=0}
 if(!SS.ls)msg('This browser is not keeping data for this page. Use Create save file or Copy backup.');
+if(startupDataBad){msg('One or more Coral Guide browser data records are malformed. They have not been overwritten. Restore a known-good backup before continuing.');return}
 if(localBad){msg('The Coral Guide browser backup is damaged or malformed. It has not been overwritten. Restore a known-good backup before continuing.');return}
 var ed=null,embedBad=false;try{ed=JSON.parse(document.getElementById('emb').textContent||'null')}catch(e){embedBad=true}
 if(embedBad){msg('The saved Coral Guide page data could not be read. It has not been imported. Use a known-good backup.');return}
