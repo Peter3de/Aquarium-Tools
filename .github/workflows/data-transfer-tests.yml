@@ -11,6 +11,7 @@ on:
       - 'reef-fish-guide.html'
       - 'reef-tools.html'
       - 'reef-invert-guide.html'
+      - 'reef-coral-guide.html'
       - 'sw.js'
       - '.github/workflows/data-transfer-tests.yml'
   pull_request:
