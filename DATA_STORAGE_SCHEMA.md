@@ -74,6 +74,12 @@ The source-page audit confirms these more specific contracts:
 
 **Migration implication:** do not treat current catalogue indexes, display names, or dates as interchangeable global IDs. A future canonical schema should add stable IDs while preserving the original source identity and a reversible mapping. Existing local records should be migrated in place or copied with a verified rollback path; do not silently rewrite the current v2 backup format.
 
+## Imported photo safety
+
+Full-backup values are user-controlled input and must not be treated as trusted HTML. The Coral, Fish and Invert Guide photo renderers now accept only the JPEG data-URL format produced by the app's own image-resize flow (`data:image/jpeg;base64,...`). The Coral Guide also escapes the photo URL and display name before inserting them into an HTML attribute. The Planner similarly checks its stored tank-photo value before placing it in SVG markup. Invalid or unexpected photo values are ignored at display time; they are not automatically deleted from a user's backup.
+
+This is a rendering safeguard, not a complete backup-size or schema validator. Future import work should also validate parsed JSON shapes, enforce reasonable per-photo and total payload limits, reject duplicate photo IDs, and test malicious/malformed photo values in both standalone and combined app contexts.
+
 ## Risks and migration requirements
 
 1. **No single source of truth:** Coral Guide state is mirrored in localStorage and IndexedDB; Planner reads the Coral Guide snapshot. Future repository methods must define which copy is authoritative and how to recover from divergence.
