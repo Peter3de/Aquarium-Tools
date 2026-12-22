@@ -101,3 +101,16 @@ This is a rendering safeguard, not a complete backup-size or schema validator. F
 - Simulate localStorage quota failure and IndexedDB transaction failure; confirm original data can be restored. (Automated fake-adapter tests cover simulated localStorage quota failure, IndexedDB write failure, successful rollback, and incomplete rollback reporting. Real-browser quota/transaction fault injection remains outstanding.)
 - Confirm an export/import on the combined app shell produces the same result as the standalone pages.
 - Confirm browser file handles are excluded from portable export or intentionally omitted as device-specific metadata.
+
+
+## Shared storage adapter foundation
+
+`reef-storage-core.js` introduces an injected, provider-neutral adapter for the existing localStorage API:
+
+- `getRaw(key)`: returns the stored string or `null` when absent.
+- `setRaw(key, value)`: accepts strings only and lets provider/quota errors propagate.
+- `remove(key)`: removes only the named key.
+- `getJSON(key, fallback)`: returns the fallback only for a missing key; malformed JSON throws instead of silently replacing user data.
+- `setJSON(key, value)`: serialises JSON and rejects values that do not produce JSON.
+
+The adapter receives its Storage-compatible provider by dependency injection and does not access browser globals. It is not yet loaded by the application pages, does not change existing persistence behaviour, and does not perform migrations. The new `reef-storage-core-tests.js` suite covers its contract with a fake in-memory provider. IndexedDB support and standalone/combined-page integration remain separate follow-up tasks.
