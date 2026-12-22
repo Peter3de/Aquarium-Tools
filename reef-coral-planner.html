@@ -202,7 +202,7 @@ var N={E:"Sweeper tentacles can reach about 10 cm (4 in) at night, and further f
 var K=.008,CUST=LT.length-1;
 var S={len:122,dep:61,n:2,H:24,li:CUST,pct:100,par:300,lx:null,placed:[],ov:55,gd:true,bg:null};
 var own={},undo=null,sel=-1,drag=null,db=null,GL=null;
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function safePhoto(s){return typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)?s:''}
 // ---------- Coral Guide settings ----------
 function readGuide(){try{var g=JSON.parse(localStorage.getItem('reefdata')||'null');return g&&typeof g==='object'?g:null}catch(e){return null}}
 function applyGuide(){GL=readGuide();own={};
@@ -246,7 +246,7 @@ function initSvg(){var s=$('svg'),top=-(S.H+12),h=S.dep-top;
  var fs=Math.max(2.2,S.len/48);
  s.innerHTML='<defs><clipPath id="tc"><rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'"/></clipPath></defs>'
  +'<rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'" fill="#0b2a52" opacity=".55"/>'
- +(S.bg?'<image href="'+S.bg+'" x="0" y="0" width="'+S.len+'" height="'+S.dep+'" preserveAspectRatio="none"/>':'')
+ +(safePhoto(S.bg)?'<image href="'+safePhoto(S.bg)+'" x="0" y="0" width="'+S.len+'" height="'+S.dep+'" preserveAspectRatio="none"/>':'')
  +'<g id="hz" clip-path="url(#tc)"></g>'
  +'<rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'" fill="none" stroke="currentColor" stroke-width="'+(fs/6)+'" opacity=".7"/>'
  +'<line x1="0" y1="0" x2="'+S.len+'" y2="0" stroke="currentColor" stroke-width="'+(fs/3)+'"/>'
