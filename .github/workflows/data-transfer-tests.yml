@@ -8,13 +8,13 @@ on:
       - 'reef-data-transfer-tests.js'
       - 'reef-storage-core.js'
       - 'reef-storage-core-tests.js'
-      - 'reef-storage-core.js'
-      - 'reef-storage-core-tests.js'
       - '.github/workflows/data-transfer-tests.yml'
   pull_request:
     paths:
       - 'reef-data-transfer-core.js'
       - 'reef-data-transfer-tests.js'
+      - 'reef-storage-core.js'
+      - 'reef-storage-core-tests.js'
       - '.github/workflows/data-transfer-tests.yml'
 
 permissions:
