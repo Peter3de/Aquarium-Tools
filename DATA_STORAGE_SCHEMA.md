@@ -59,7 +59,7 @@ The full transfer page exports:
 - `idb.reef-fish.all` and `idb.reef-inverts.all` contain all records from their keyed stores.
 - The importer recognises this full format, makes a pre-import export, removes only the explicitly allowlisted Reef Tools localStorage keys, restores local values, and then writes the known IndexedDB stores.
 
-The importer also recognises some older individual-tool backups. Those formats are not equivalent to a full-app backup and may omit photos or other tool data.
+The importer also recognises some older individual-tool backups. Those formats are not equivalent to a full-app backup and may omit photos or other tool data. There is no documented or tested migration from an earlier whole-app backup version to v2: full-app files with any version other than 2 are rejected before writes. Do not label an older file as v2 or attempt an automatic conversion without first identifying its exact historical schema and adding fixture-based migration tests.
 
 ## Risks and migration requirements
 
