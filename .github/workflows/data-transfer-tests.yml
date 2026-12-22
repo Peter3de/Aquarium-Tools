@@ -10,6 +10,7 @@ on:
       - 'reef-storage-core-tests.js'
       - 'reef-fish-guide.html'
       - 'reef-tools.html'
+      - 'reef-invert-guide.html'
       - 'sw.js'
       - '.github/workflows/data-transfer-tests.yml'
   pull_request:
