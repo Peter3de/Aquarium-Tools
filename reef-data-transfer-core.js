@@ -7,7 +7,8 @@
   function validPhotoData(v){return typeof v==='string'&&v.length<=4194304&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)}
   function validateFull(o,localKeys,idbDefs,isOwnedLocalKey){
     if(!o||o.app!=='reef-tools-data'||o.version!==2||!o.local||typeof o.local!=='object'||Array.isArray(o.local)||!o.idb||typeof o.idb!=='object'||Array.isArray(o.idb))throw new Error('Unsupported or incomplete Reef Tools backup. No data has been changed.');
-    Object.keys(o.local).forEach(function(k){if(!isOwnedLocalKey(k)||typeof o.local[k]!=='string')throw new Error('The backup contains an unsupported local data item ('+k+'). No data has been changed.')});
+    Object.keys(o.local).forEach(function(k){if(!isOwnedLocalKey(k)||typeof o.local[k]!=='string')throw new Error('The backup contains an unsupported local data item ('+k+'). No data has been changed.');var raw=o.local[k].trim();if(raw.charAt(0)==='{'||raw.charAt(0)==='['){try{JSON.parse(raw)}catch(e){throw new Error('The saved data for '+k+' contains malformed JSON. No data has been changed.')}}});
+    Object.keys(o.idb).forEach(function(k){if(!idbDefs.some(function(d){return d.n===k}))throw new Error('The backup contains an unsupported database ('+k+'). No data has been changed.')});
     idbDefs.forEach(function(d){
       var src=o.idb[d.n];if(!src||typeof src!=='object'||Array.isArray(src))throw new Error('The backup is missing '+d.n+'. No data has been changed.');
       if(d.keyed){
