@@ -102,7 +102,7 @@ await test('reports both failures when local and IndexedDB rollback both fail',a
  const before={local:{'reef-log':'old'},idb:{fish:'old'}},incoming={local:{'reef-log':'new'},idb:{fish:'new'}};
  let localAttempts=0,idbAttempts=0;
  await assert.rejects(()=>restoreWithRollback(incoming,before,{
-  writeLocal(){localAttempts++;throw new Error(localAttempts===1?'initial local write failed':'local rollback failed')},
+  writeLocal(){localAttempts++;if(localAttempts===2)throw new Error('local rollback failed')},
   async writeIdb(){idbAttempts++;throw new Error(idbAttempts===1?'initial database write failed':'database rollback failed')}
  }),err=>{
   assert.match(err.message,/Automatic rollback was incomplete/);
@@ -111,7 +111,7 @@ await test('reports both failures when local and IndexedDB rollback both fail',a
   return true;
  });
  assert.equal(localAttempts,2);
- assert.equal(idbAttempts,1);
+ assert.equal(idbAttempts,2);
 });
 console.log('\n'+passed+'/32 data-transfer tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
