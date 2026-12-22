@@ -143,14 +143,14 @@ function match(f,i){var g=G[f[2]];
  if(filt!=='All'&&filt!=='Owned'&&g!==filt)return false;
  if(qs&&(f[0]+' '+f[1]+' '+g).toLowerCase().indexOf(qs)<0)return false;return true}
 function card(f,i){var ph=(photos[f[0]]||[])[0];
- return '<div class="wrap"><label class="own" title="I own this fish"><input type="checkbox" data-o="'+i+'" aria-label="I own '+esc(f[0])+'"'+(own[f[0]]?' checked':'')+'></label><button class="card" data-i="'+i+'" type="button">'+(ph?'<img class="cph" src="'+ph.d+'" alt="'+esc(f[0])+'">':art(f,i))+'<span class="t"><b>'+esc(f[0])+'</b><i>'+esc(f[1])+'</i><span class="pill">'+f[5]+'</span> <span class="pill">'+f[4]+' L minimum</span></span></button></div>'}
+ return '<div class="wrap"><label class="own" title="I own this fish"><input type="checkbox" data-o="'+i+'" aria-label="I own '+esc(f[0])+'"'+(own[f[0]]?' checked':'')+'></label><button class="card" data-i="'+i+'" type="button">'+(ph?'<img class="cph" src="'+esc(ph.d)+'" alt="'+esc(f[0])+'">':art(f,i))+'<span class="t"><b>'+esc(f[0])+'</b><i>'+esc(f[1])+'</i><span class="pill">'+f[5]+'</span> <span class="pill">'+f[4]+' L minimum</span></span></button></div>'}
 function chips(){var n=Object.keys(own).filter(function(k){return own[k]}).length;
  $('chips').innerHTML=['All','Owned'].concat(G).map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===filt)+'">'+esc(c)+(c==='Owned'?' ('+n+')':'')+'</button>'}).join('')}
 function render(){var out=[];F.forEach(function(f,i){if(match(f,i))out.push(card(f,i))});
  $('grid').innerHTML=out.join('');$('empty').hidden=out.length>0;chips()}
 function row(k,v){return '<dt>'+k+'</dt><dd>'+esc(v)+'</dd>'}
 function open(i){cur=i;var f=F[i],ps=photos[f[0]]||[];
- var im=ps.length?ps.map(function(p,k){return '<img class="cph" src="'+p.d+'" alt="'+esc(f[0])+' photo '+(k+1)+'"><div class="pho" style="margin-top:8px;padding:0 18px"><button class="btn" type="button" data-rm="'+p.id+'">Remove photo '+(k+1)+'</button></div>'}).join(''):art(f,i);
+ var im=ps.length?ps.map(function(p,k){return '<img class="cph" src="'+esc(p.d)+'" alt="'+esc(f[0])+' photo '+(k+1)+'"><div class="pho" style="margin-top:8px;padding:0 18px"><button class="btn" type="button" data-rm="'+p.id+'">Remove photo '+(k+1)+'</button></div>'}).join(''):art(f,i);
  $('dlg').innerHTML=im+'<div class="in"><h2>'+esc(f[0])+'</h2><p class="sci">'+esc(f[1])+'</p>'
  +'<label class="ownrow"><input type="checkbox" id="od"'+(own[f[0]]?' checked':'')+'> <span>I own this fish</span></label>'
  +(ps.length<4?'<div class="pho"><label class="btn" style="text-align:center;cursor:pointer">'+(ps.length?'Add another photo':'Add my photo')+'<input type="file" accept="image/*" id="pf"></label></div><p class="mu" id="pm" role="status"></p>':'<p class="mu">You have added the maximum of four photos. Remove one to add another.</p>')
