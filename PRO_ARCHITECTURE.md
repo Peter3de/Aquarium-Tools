@@ -132,8 +132,12 @@ The first implementation should introduce interfaces and tests without requiring
 
 ### Phase 1 — Introduce a platform layer (no accounts or billing yet)
 
+**Initial implementation note:** `reef-storage-core.js` now exposes an injected localStorage adapter (`getRaw`, `setRaw`, `remove`, `getJSON`, `setJSON`). It has no browser-global dependency, performs no automatic repair of malformed JSON, and propagates quota/provider errors. Its tests run separately in CI. Existing pages do not yet load or call this module; this is an isolated foundation, not an integrated storage migration.
+
 - [ ] Add a small shared platform module with stable interfaces: `ReefStorage`, `ReefEntitlements`, `ReefAccount` and `ReefSync`.
-- [ ] Implement `ReefStorage` as an adapter over existing localStorage and IndexedDB; do not migrate user data yet.
+- [x] Add the first provider-neutral localStorage adapter (`reef-storage-core.js`) with raw-string and JSON access; it does not migrate data or change existing tool storage calls.
+- [ ] Add and test an IndexedDB adapter over the existing databases/stores; do not create new databases or migrate user data yet.
+- [ ] Integrate the shared adapter into standalone and combined pages only after parity and browser-context tests.
 - [ ] Implement a default Free entitlement provider that works offline and requires no account.
 - [ ] Replace hard-coded Pro checks (when introduced) with named feature capabilities, not scattered plan-name comparisons.
 - [ ] Add tests for missing browser storage, quota errors, offline mode and older saved data.
