@@ -83,5 +83,20 @@ await test('completes restore when both storage writes succeed',async()=>{
  });
  assert.deepEqual(state,{local:'new',idb:'new'});
 });
-console.log('\n'+passed+'/30 data-transfer tests passed.');
+await test('rolls back partial IndexedDB writes and localStorage after a later database failure',async()=>{
+ const before={local:{'reef-log':'old'},idb:{fish:'old',inverts:'old'}};
+ const incoming={local:{'reef-log':'new'},idb:{fish:'new',inverts:'new'}};
+ const state={local:'old',fish:'old',inverts:'old'};let attempts=0;
+ await assert.rejects(()=>restoreWithRollback(incoming,before,{
+  writeLocal(data){state.local=data['reef-log']},
+  async writeIdb(data){
+   attempts++;
+   if(attempts===1){state.fish=data.fish;state.inverts=data.inverts;throw new Error('later database transaction failed after partial writes')}
+   state.fish=data.fish;state.inverts=data.inverts;
+  }
+ }),/previous browser data was restored/);
+ assert.deepEqual(state,{local:'old',fish:'old',inverts:'old'});
+ assert.equal(attempts,2);
+});
+console.log('\n'+passed+'/31 data-transfer tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
