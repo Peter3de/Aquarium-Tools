@@ -1,4 +1,4 @@
-const CACHE = 'reef-tools-v23';
+const CACHE = 'reef-tools-v24';
 const CORE = [
   './',
   './index.html',
