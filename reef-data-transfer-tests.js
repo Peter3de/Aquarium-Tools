@@ -113,5 +113,20 @@ await test('reports both failures when local and IndexedDB rollback both fail',a
  assert.equal(localAttempts,2);
  assert.equal(idbAttempts,2);
 });
-console.log('\n'+passed+'/32 data-transfer tests passed.');
+await test('rolls back localStorage when a multi-key write fails part-way through',async()=>{
+ const before={local:{'reef-log':'old-log','reef-tank':'old-tank'},idb:{fish:'old'}};
+ const incoming={local:{'reef-log':'new-log','reef-tank':'new-tank'},idb:{fish:'new'}};
+ const state={'reef-log':'old-log','reef-tank':'old-tank',idb:'old'};let attempts=0;
+ await assert.rejects(()=>restoreWithRollback(incoming,before,{
+  writeLocal(data){
+   attempts++;
+   if(attempts===1){state['reef-log']=data['reef-log'];throw new Error('simulated failure after first local key')}
+   state['reef-log']=data['reef-log'];state['reef-tank']=data['reef-tank'];
+  },
+  async writeIdb(data){state.idb=data.fish}
+ }),/previous browser data was restored/);
+ assert.deepEqual(state,{'reef-log':'old-log','reef-tank':'old-tank',idb:'old'});
+ assert.equal(attempts,2);
+});
+console.log('\n'+passed+'/33 data-transfer tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
