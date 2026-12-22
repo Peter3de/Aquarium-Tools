@@ -347,7 +347,7 @@ document.getElementById("fv").onclick=function(){var old=fav[i];if(fav[i])delete
 document.getElementById("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 document.getElementById("q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();draw()});
 chips();draw();
-(function(){try{var s=JSON.parse(localStorage.getItem("lt")||"null");if(s&&typeof s.i=="number"){L=cleanL(s)}}catch(e){}
+(function(){try{var raw=localStorage.getItem("lt"),s=raw===null||raw===""?null:JSON.parse(raw);if(s!==null){if(!s||typeof s!=="object"||Array.isArray(s)||typeof s.i!=="number")throw new Error("invalid layout");L=cleanL(s)}}catch(e){startupDataBad=true}
 var sel=document.getElementById("ls"),lp=document.getElementById("lp"),lc=document.getElementById("lc"),lm=document.getElementById("lm"),lw=document.getElementById("lw"),lpw=document.getElementById("lpw"),lv=document.getElementById("lv"),sm=document.getElementById("lsum"),ln=document.getElementById("ln"),lnw=document.getElementById("lnw"),ts=document.getElementById("lts"),ll=document.getElementById("ll"),lwd=document.getElementById("lwd"),nt=document.getElementById("lnote"),lhh=document.getElementById("lhh");
 ts.innerHTML='<option value="-1">Custom size</option>'+TK.map(function(x,n){return '<option value="'+n+'">'+x[0]+'</option>'}).join("");
 sel.innerHTML='<option value="-1">Choose your light</option>'+LT.map(function(x,n){return '<option value="'+n+'">'+x[0]+'</option>'}).join("");
