@@ -98,5 +98,20 @@ await test('rolls back partial IndexedDB writes and localStorage after a later d
  assert.deepEqual(state,{local:'old',fish:'old',inverts:'old'});
  assert.equal(attempts,2);
 });
-console.log('\n'+passed+'/31 data-transfer tests passed.');
+await test('reports both failures when local and IndexedDB rollback both fail',async()=>{
+ const before={local:{'reef-log':'old'},idb:{fish:'old'}},incoming={local:{'reef-log':'new'},idb:{fish:'new'}};
+ let localAttempts=0,idbAttempts=0;
+ await assert.rejects(()=>restoreWithRollback(incoming,before,{
+  writeLocal(){localAttempts++;throw new Error(localAttempts===1?'initial local write failed':'local rollback failed')},
+  async writeIdb(){idbAttempts++;throw new Error(idbAttempts===1?'initial database write failed':'database rollback failed')}
+ }),err=>{
+  assert.match(err.message,/Automatic rollback was incomplete/);
+  assert.match(err.message,/local data: local rollback failed/);
+  assert.match(err.message,/photo\/database data: database rollback failed/);
+  return true;
+ });
+ assert.equal(localAttempts,2);
+ assert.equal(idbAttempts,1);
+});
+console.log('\n'+passed+'/32 data-transfer tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
