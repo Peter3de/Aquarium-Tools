@@ -76,5 +76,5 @@ await test('completes restore when both storage writes succeed',async()=>{
  });
  assert.deepEqual(state,{local:'new',idb:'new'});
 });
-console.log('\n'+passed+'/21 data-transfer tests passed.');
+console.log('\n'+passed+'/23 data-transfer tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
