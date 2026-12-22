@@ -5,9 +5,9 @@ const LOCAL=['reef-log','reef-tank','reef-charts','reef-view','reef-units','rc-p
 const IDB=[{n:'coralprefs',s:'s',keys:['data']},{n:'reef-planner',s:'b',keys:['bg']},{n:'reef-fish',s:'p',keyed:true},{n:'reef-inverts',s:'p',keyed:true}];
 const ours=k=>LOCAL.includes(k);
 const valid=()=>({app:'reef-tools-data',version:2,exported:'2026-12-21T00:00:00.000Z',local:{'reef-log':'[]','reef-tank':'{}'},idb:{
-  coralprefs:{data:{v:1}},'reef-planner':{bg:'data:image/png;base64,abc'},
-  'reef-fish':{all:[{id:'f1',fish:'Clownfish',t:1,d:'data:image/png;base64,abc'}]},
-  'reef-inverts':{all:[{id:'i1',invert:'Cleaner shrimp',t:2,d:'data:image/png;base64,def'}]}
+  coralprefs:{data:{v:1}},'reef-planner':{bg:'data:image/jpeg;base64,abc'},
+  'reef-fish':{all:[{id:'f1',fish:'Clownfish',t:1,d:'data:image/jpeg;base64,abc'}]},
+  'reef-inverts':{all:[{id:'i1',invert:'Cleaner shrimp',t:2,d:'data:image/jpeg;base64,def'}]}
 }});
 let passed=0;
 async function test(name,fn){try{await fn();passed++;console.log('PASS '+name)}catch(e){console.error('FAIL '+name+' — '+e.message);process.exitCode=1}}
@@ -24,12 +24,16 @@ await test('accepts Water Tracker chart, view and unit preferences',()=>{const o
 await test('rejects non-string local storage values',()=>{const o=valid();o.local['reef-log']=[];rejects(o,/unsupported local data item/)});
 await test('requires every known IndexedDB store payload',()=>{const o=valid();delete o.idb['reef-fish'];rejects(o,/missing reef-fish/)});
 await test('rejects malformed photo arrays',()=>{const o=valid();o.idb['reef-fish'].all={};rejects(o,/photo list/)});
+await test('rejects non-JPEG photo data',()=>{const o=valid();o.idb['reef-fish'].all[0].d='data:image/png;base64,abc';rejects(o,/photo record/)});
+await test('rejects oversized photo payloads',()=>{const o=valid();o.idb['reef-fish'].all[0].d='data:image/jpeg;base64,'+'A'.repeat(4194304);rejects(o,/photo record/)});
+await test('rejects duplicate photo IDs',()=>{const o=valid();o.idb['reef-fish'].all.push({...o.idb['reef-fish'].all[0],fish:'Another fish'});rejects(o,/photo record/)});
+await test('rejects non-JPEG Planner background photos',()=>{const o=valid();o.idb['reef-planner'].bg='data:image/png;base64,abc';rejects(o,/Planner photo is invalid/)});
 await test('rejects photo records without IDs',()=>{const o=valid();delete o.idb['reef-fish'].all[0].id;rejects(o,/photo record/)});
 await test('rejects photo records without owners',()=>{const o=valid();delete o.idb['reef-fish'].all[0].fish;rejects(o,/photo record/)});
 await test('rejects photo records without image data',()=>{const o=valid();delete o.idb['reef-inverts'].all[0].d;rejects(o,/photo record/)});
 await test('rejects null photo timestamps',()=>{const o=valid();o.idb['reef-fish'].all[0].t=null;rejects(o,/photo record/)});
 await test('rejects string photo timestamps',()=>{const o=valid();o.idb['reef-fish'].all[0].t='123';rejects(o,/photo record/)});
-await test('accepts legacy invert records using fish owner field',()=>{const o=valid();o.idb['reef-inverts'].all[0]={id:'i2',fish:'Legacy invert',t:2,d:'data:image/png;base64,xyz'};assert.equal(accepts(o),true)});
+await test('accepts legacy invert records using fish owner field',()=>{const o=valid();o.idb['reef-inverts'].all[0]={id:'i2',fish:'Legacy invert',t:2,d:'data:image/jpeg;base64,xyz'};assert.equal(accepts(o),true)});
 await test('rejects malformed Coral Guide snapshot',()=>{const o=valid();o.idb.coralprefs.data=[];rejects(o,/Coral Guide backup is invalid/)});
 await test('rejects non-string Planner background photo',()=>{const o=valid();o.idb['reef-planner'].bg={};rejects(o,/Coral Planner photo is invalid/)});
 await test('restores previous data after simulated localStorage quota failure',async()=>{
@@ -76,5 +80,5 @@ await test('completes restore when both storage writes succeed',async()=>{
  });
  assert.deepEqual(state,{local:'new',idb:'new'});
 });
-console.log('\n'+passed+'/23 data-transfer tests passed.');
+console.log('\n'+passed+'/27 data-transfer tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
