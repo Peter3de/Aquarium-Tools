@@ -6,6 +6,10 @@ on:
     paths:
       - 'reef-data-transfer-core.js'
       - 'reef-data-transfer-tests.js'
+      - 'reef-storage-core.js'
+      - 'reef-storage-core-tests.js'
+      - 'reef-storage-core.js'
+      - 'reef-storage-core-tests.js'
       - '.github/workflows/data-transfer-tests.yml'
   pull_request:
     paths:
@@ -28,3 +32,5 @@ jobs:
           node-version: 20
       - name: Run backup validation tests
         run: node reef-data-transfer-tests.js
+      - name: Run storage adapter tests
+        run: node reef-storage-core-tests.js
