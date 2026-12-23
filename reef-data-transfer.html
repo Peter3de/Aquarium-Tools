@@ -87,9 +87,12 @@ function mergeOwned(key,names,label){if(!Array.isArray(names)){MSG('No owned lis
  var n=0;names.forEach(function(x){if(typeof x==='string'&&x.length&&x.length<=200){cur[x]=1;n++}});
  writeLocalBatch({[key]:JSON.stringify(cur)});MSG('Imported '+n+' owned '+label+'. Reload the page to see them.')}
 function applyCoral(s){
- if(!s||typeof s!=='object'||Array.isArray(s)||!s.fav||typeof s.fav!=='object'||Array.isArray(s.fav)||!s.own||typeof s.own!=='object'||Array.isArray(s.own)||!s.vr||typeof s.vr!=='object'||Array.isArray(s.vr)||!s.L||typeof s.L!=='object'||Array.isArray(s.L)){throw new Error('Coral Guide backup structure is invalid; nothing was imported.')}
- var stamp=Date.now(),data={v:1,t:stamp,fav:s.fav,own:s.own,vr:s.vr,L:s.L},values;
- try{values={fav:JSON.stringify(s.fav),own:JSON.stringify(s.own),vr:JSON.stringify(s.vr),lt:JSON.stringify(s.L),reefdata:JSON.stringify(data)}}catch(e){throw new Error('Coral Guide backup could not be encoded; nothing was imported.')}
+ if(!s||typeof s!=='object'||Array.isArray(s)||!s.fav||typeof s.fav!=='object'||Array.isArray(s.fav)||!s.own||typeof s.own!=='object'||Array.isArray(s.own)||!s.vr||typeof s.vr!=='object'||Array.isArray(s.vr)||(s.L!==undefined&&(!s.L||typeof s.L!=='object'||Array.isArray(s.L)))){throw new Error('Coral Guide backup structure is invalid; nothing was imported.')}
+ var layout=s.L;
+ if(!layout){try{layout=JSON.parse(localStorage.getItem('lt')||'null')}catch(e){layout=null}}
+ if(!layout||typeof layout!=='object'||Array.isArray(layout))layout={i:-1,n:1,pct:100,len:122,wid:61,cm:61,par:300,h:-1};
+ var stamp=Date.now(),data={v:1,t:stamp,fav:s.fav,own:s.own,vr:s.vr,L:layout},values;
+ try{values={fav:JSON.stringify(s.fav),own:JSON.stringify(s.own),vr:JSON.stringify(s.vr),lt:JSON.stringify(layout),reefdata:JSON.stringify(data)}}catch(e){throw new Error('Coral Guide backup could not be encoded; nothing was imported.')}
  writeLocalBatch(values);MSG('Imported Coral Guide selections. This older file has no photos.')}
 
 function validateFull(o){return ReefDataTransferCore.validateFull(o,LOCAL,IDB,ours)}
