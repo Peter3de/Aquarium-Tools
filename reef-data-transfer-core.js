@@ -4,7 +4,7 @@
   if(root)root.ReefDataTransferCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
-  function validPhotoData(v){return typeof v==='string'&&v.length<=4194304&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)}
+  function validPhotoData(v){if(typeof v!=='string'||v.length>4194304||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v))return false;var b=v.slice(23);if(!b||b.length%4!==0)return false;try{var raw=typeof atob==='function'?atob(b):Buffer.from(b,'base64').toString('binary');return raw.length>=4&&raw.charCodeAt(0)===255&&raw.charCodeAt(1)===216&&raw.charCodeAt(2)===255&&raw.charCodeAt(raw.length-2)===255&&raw.charCodeAt(raw.length-1)===217}catch(e){return false}}
   function validateFull(o,localKeys,idbDefs,isOwnedLocalKey){
     if(!o||o.app!=='reef-tools-data'||o.version!==2||!o.local||typeof o.local!=='object'||Array.isArray(o.local)||!o.idb||typeof o.idb!=='object'||Array.isArray(o.idb))throw new Error('Unsupported or incomplete Reef Tools backup. No data has been changed.');
     Object.keys(o.local).forEach(function(k){if(!isOwnedLocalKey(k)||typeof o.local[k]!=='string')throw new Error('The backup contains an unsupported local data item ('+k+'). No data has been changed.');var raw=o.local[k].trim();if(raw.charAt(0)==='{'||raw.charAt(0)==='['){try{JSON.parse(raw)}catch(e){throw new Error('The saved data for '+k+' contains malformed JSON. No data has been changed.')}}});
