@@ -71,7 +71,7 @@ function writeLocalBatch(values){
  var before={},keys=Object.keys(values),written=[];
  keys.forEach(function(k){before[k]=localStorage.getItem(k)});
  try{keys.forEach(function(k){localStorage.setItem(k,values[k]);written.push(k)})}
- catch(e){var rollbackErrors=[];keys.forEach(function(k){try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(x){rollbackErrors.push(k)}});
+ catch(e){var rollbackErrors=[];written.forEach(function(k){try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(x){rollbackErrors.push(k)}});
   throw new Error('Storage failed while importing. '+(rollbackErrors.length?'Rollback was incomplete for: '+rollbackErrors.join(', ')+'.':'Previous values were restored.')+' '+(e&&e.message?e.message:'Storage error'))}
 }
 function mergeLog(list){if(!Array.isArray(list)){MSG('No readings were found in that file.');return}var add=[];list.forEach(function(e){if(!e||typeof e.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.d)||!e.v||typeof e.v!=='object'||Array.isArray(e.v))return;var v={};SALT.forEach(function(k){var n=Number(e.v[k]);if(e.v[k]!==''&&e.v[k]!==null&&isFinite(n))v[k]=n});if(Object.keys(v).length)add.push({d:e.d,v:v})});
