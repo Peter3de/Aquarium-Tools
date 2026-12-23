@@ -74,7 +74,7 @@ function writeLocalBatch(values){
  catch(e){var rollbackErrors=[];written.forEach(function(k){try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(x){rollbackErrors.push(k)}});
   throw new Error('Storage failed while importing. '+(rollbackErrors.length?'Rollback was incomplete for: '+rollbackErrors.join(', ')+'.':'Previous values were restored.')+' '+(e&&e.message?e.message:'Storage error'))}
 }
-function mergeLog(list){if(!Array.isArray(list)){MSG('No readings were found in that file.');return}var add=[];list.forEach(function(e){if(!e||typeof e.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.d)||!e.v||typeof e.v!=='object'||Array.isArray(e.v))return;var v={};SALT.forEach(function(k){var n=Number(e.v[k]);if(e.v[k]!==''&&e.v[k]!==null&&isFinite(n))v[k]=n});if(Object.keys(v).length)add.push({d:e.d,v:v})});
+function validDayKey(d){if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;var p=d.split('-').map(Number),t=new Date(Date.UTC(p[0],p[1]-1,p[2]));return t.getUTCFullYear()===p[0]&&t.getUTCMonth()===p[1]-1&&t.getUTCDate()===p[2]}\nfunction mergeLog(list){if(!Array.isArray(list)){MSG('No readings were found in that file.');return}var add=[];list.forEach(function(e){if(!e||!validDayKey(e.d)||!e.v||typeof e.v!=='object'||Array.isArray(e.v))return;var v={};SALT.forEach(function(k){var n=Number(e.v[k]);if(e.v[k]!==''&&e.v[k]!==null&&isFinite(n))v[k]=n});if(Object.keys(v).length)add.push({d:e.d,v:v})});
  if(!add.length){MSG('No readings were found in that file.');return}
  var cur;try{cur=JSON.parse(localStorage.getItem('reef-log')||'[]')}catch(e){throw new Error('Existing Water Tracker data is malformed; nothing was imported.')}
  if(!Array.isArray(cur))throw new Error('Existing Water Tracker data is invalid; nothing was imported.');
@@ -84,7 +84,7 @@ function mergeLog(list){if(!Array.isArray(list)){MSG('No readings were found in 
 function mergeOwned(key,names,label){if(!Array.isArray(names)){MSG('No owned list was found in that file.');return}
  var cur;try{cur=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){throw new Error('Existing owned data is malformed; nothing was imported.')}
  if(!cur||typeof cur!=='object'||Array.isArray(cur))throw new Error('Existing owned data is invalid; nothing was imported.');
- var n=0;names.forEach(function(x){if(typeof x==='string'&&x.length&&x.length<=200){cur[x]=1;n++}});
+ var n=0;names.forEach(function(x){if(typeof x==='string'&&x.length&&x.length<=200&&x!=='__proto__'&&x!=='prototype'&&x!=='constructor'){Object.defineProperty(cur,x,{value:1,writable:true,enumerable:true,configurable:true});n++}});
  writeLocalBatch({[key]:JSON.stringify(cur)});MSG('Imported '+n+' owned '+label+'. Reload the page to see them.')}
 function applyCoral(s){
  if(!s||typeof s!=='object'||Array.isArray(s)||!s.fav||typeof s.fav!=='object'||Array.isArray(s.fav)||!s.own||typeof s.own!=='object'||Array.isArray(s.own)||!s.vr||typeof s.vr!=='object'||Array.isArray(s.vr)||(s.L!==undefined&&(!s.L||typeof s.L!=='object'||Array.isArray(s.L)))){throw new Error('Coral Guide backup structure is invalid; nothing was imported.')}
