@@ -4,6 +4,8 @@ on:
   push:
     branches: [reef-tools-pro-calculation-fixes]
     paths:
+      - 'reef-calculation-engine.js'
+      - 'reef-calculation-tests.js'
       - 'reef-data-transfer-core.js'
       - 'reef-data-transfer-tests.js'
       - 'reef-storage-core.js'
@@ -46,6 +48,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Run shared calculation tests
+        run: node reef-calculation-tests.js
       - name: Run backup validation tests
         run: node reef-data-transfer-tests.js
       - name: Run storage adapter tests
