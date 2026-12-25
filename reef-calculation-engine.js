@@ -4,6 +4,7 @@
  const PURE_FACTORS={alk:.030,ca:.00367,mg:.00836};
  const PARAMETER_DAILY_LIMITS={alk:1,ca:20,mg:50};
  const PRODUCT_FACTORS={
+ 'Sodium bicarbonate (food or lab grade)':.030,'Sodium carbonate, anhydrous (food or lab grade)':.0189,
  'Red Sea Reef Foundation B (liquid)':.1,'Red Sea Reef Foundation B (powder)':.0303,'Seachem Reef Builder (powder)':.0286,
  'Calcium chloride dihydrate (food or lab grade)':.00367,'Calcium chloride anhydrous (food or lab grade)':.00277,
  'Red Sea Reef Foundation A (liquid)':.005,'Red Sea Reef Foundation A (powder)':.00278,'Seachem Reef Advantage Calcium (powder)':.00278,
