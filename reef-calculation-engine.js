@@ -37,4 +37,5 @@
   return {passed:tests.filter(t=>t.pass).length,failed:tests.filter(t=>!t.pass).length,tests};
  }
  root.ReefCalc={version:'1.0.0',PURE_FACTORS,PARAMETER_DAILY_LIMITS,PRODUCT_FACTORS,maxDailyIncrease,planDose,waterChangePlan,runSelfTests};
-})(typeof window!=='undefined'?window:this);
+ if(typeof module!=='undefined'&&module.exports)module.exports=root.ReefCalc;
+})(typeof window!=='undefined'?window:globalThis);
