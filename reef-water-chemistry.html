@@ -181,10 +181,10 @@ const WTOL={alk:.2,ca:5,mg:20};
 function calcK(k){
  const q=PR[k],c=parseFloat($('c_'+k).value),t=parseFloat($('t_'+k).value),f=parseFloat($('f_'+k).value),d=parseFloat($('d_'+k).value),V=parseFloat($('cv').value),pr=q.prod[+$('p_'+k).value],o=$('o_'+k);
  if(!(V>0)){o.innerHTML='<p class="mu">Enter your system litres above.</p>';return}
- const per=x=>x*V*pr[1],g=x=>amt(x,pr[2]);let h='';
+ const dose=x=>ReefCalc.planDose(k,x,V,pr[0]),g=x=>amt(x,pr[2]);let h='';
  if(!isNaN(c)&&!isNaN(t)){
-  if(t>c){const dd=t-c,maxDaily=ReefCalc.maxDailyIncrease(k,pr[0]),days=Math.max(1,Math.ceil(dd/maxDaily-1e-9)),tot=per(dd);
-   h+=`<div class="rec good"><b>Raise ${q.n.toLowerCase()} by ${+dd.toFixed(1)} ${q.u}</b><p>Add about <b>${g(tot)}</b> of ${pr[0]} in total, over ${days} day${days>1?'s':''} (${g(tot/days)} per day, never more than +${maxDaily} ${q.u} per day). Dissolve in RODI water, add slowly into strong flow, and retest 24 hours after each dose.</p></div>`;
+  if(t>c){const dd=t-c,dp=dose(dd),maxDaily=dp.maxIncrease,days=dp.days,tot=dp.total;
+   h+=`<div class="rec good"><b>Raise ${q.n.toLowerCase()} by ${+dd.toFixed(1)} ${q.u}</b><p>Add about <b>${g(tot)}</b> of ${pr[0]} in total, over ${days} day${days>1?'s':''} (${g(dp.perDay)} per day, never more than +${maxDaily} ${q.u} per day). Dissolve in RODI water, add slowly into strong flow, and retest 24 hours after each dose.</p></div>`;
    if(k==='alk')h+=`<p class="mu">During ongoing calcification, calcium and alkalinity are consumed together at roughly this ratio; this is not a requirement to pair every correction. Check calcium afterwards.</p>`;
    if(k==='ca')h+=`<p class="mu">Assess magnesium independently and correct it only if a reliable test confirms it is low. The 7 ppm calcium per 1 dKH alkalinity relationship describes ongoing calcification, not a requirement to pair correction doses. Add supplements separately and follow product-specific spacing instructions.</p>`;
    if(k==='alk'&&pr[1]<.02)h+=`<p class="mu">Sodium carbonate raises pH more than sodium bicarbonate. Add it in smaller, slower steps.</p>`}
@@ -194,7 +194,7 @@ function calcK(k){
   else h+=`<div class="rec good"><b>Already at target.</b></div>`;
   if(k==='mg'){const x=parseFloat($('x_mg').value);if(x>0)h+=`<p class="mu">At your target, magnesium to calcium is ${(t/x).toFixed(1)}:1. About 3:1 is a natural-seawater comparison, not a strict target; prioritise the individual parameter ranges.</p>`}
  }else h+='<p class="mu">Enter current and target readings for a raise or lower.</p>';
- if(d>0){const dm=per(d),dailyLimit=ReefCalc.maxDailyIncrease(k,pr[0]);
+ if(d>0){const maintenance=dose(d),dm=maintenance.total,dailyLimit=maintenance.maxIncrease;
   h+=`<div class="rec"><b>Daily maintenance estimate</b><p>To replace ${+d.toFixed(2)} ${q.u} per day, the calculated amount is about <b>${g(dm)}</b> of ${pr[0]} per day (${g(dm*7)} per week). Split routine additions into small doses or use a dosing pump, and adjust from repeat testing.</p>`;
   if(d>dailyLimit+1e-9)h+=`<p class="high">This estimated daily consumption exceeds the ${dailyLimit} ${q.u}/day planning limit for the selected product. Verify the test, system volume and consumption estimate; do not automatically add the full amount. Follow the current product label.</p>`;
   if(k==='alk')h+=`<p>For ongoing calcification, calcium consumption is often about ${(d*7).toFixed(0)} ppm per day. This is a comparison for tracking demand, not an instruction to dose calcium automatically or at the same time.</p>`;
@@ -225,7 +225,7 @@ function bal(){
   if(isNaN(c)){rows+=`<tr><td>${q.n}</td><td>–</td><td>${fm(k,tg[k])} ${q.u}</td><td colspan="2" class="mu">Enter a current reading</td></tr>`;return}
   const dd=tg[k]-c;
   if(Math.abs(dd)<=tol[k])a='<span class="ok">On target</span>';
-  else if(dd>0){const pr=q.prod[+$('p_'+k).value],tot=dd*V*pr[1],maxDaily=ReefCalc.maxDailyIncrease(k,pr[0]),days=Math.max(1,Math.ceil(dd/maxDaily-1e-9));a=`<span class="low">Raise</span> by ${fm(k,dd)} ${q.u}: add ${amt(tot,pr[2])} of ${pr[0]} over ${days} day${days>1?'s':''} (${amt(tot/days,pr[2])} a day; max +${maxDaily} ${q.u}/day)`}
+  else if(dd>0){const pr=q.prod[+$('p_'+k).value],dp=ReefCalc.planDose(k,dd,V,pr[0]),maxDaily=dp.maxIncrease;a=`<span class="low">Raise</span> by ${fm(k,dd)} ${q.u}: add ${amt(dp.total,dp.unit)} of ${pr[0]} over ${dp.days} day${dp.days>1?'s':''} (${amt(dp.perDay,dp.unit)} a day; max +${maxDaily} ${q.u}/day)`}
   else{const f=parseFloat($('f_'+k).value);
    if(!isNaN(f)&&c>f&&tg[k]>=f){const st=wcPlan(c,tg[k],f,q.mx,WTOL[k]);a=`<span class="high">Lower</span> by ${fm(k,-dd)} ${q.u}: ${wcText(st,V,q,f)}`}
    else a=`<span class="high">Lower</span> by ${fm(k,-dd)} ${q.u}: pause dosing and let corals use it down`}
