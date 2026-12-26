@@ -91,13 +91,13 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="dm"><label><span>Length (<span id="uL">cm</span>)</span><input id="L" type="number" step="any"></label><label><span>Width (<span id="uW">cm</span>)</span><input id="W" type="number" step="any"></label><label><span>Depth (<span id="uH">cm</span>)</span><input id="H" type="number" step="any"></label></div>
 <div class="two"><label><span>Sump or extra water (<span id="uS">litres</span>)</span><input id="sump" type="number" min="0" step="any" value="0"></label><label><span>Or enter total volume in <span id="uT">litres</span> (optional)</span><input id="lit" type="number" min="0" step="any" placeholder="Overrides the size above"></label></div>
 <p class="vol" id="vol"></p>
-<p>Working volume is an estimate. It uses a flat 10% allowance for rock and sand and does not account for the water actually displaced by your rock, substrate and equipment. If you know your real system volume, enter it as total volume. Your tank settings are saved on this device. Choose the coral group above to match your tank. Ranges come from the Reef Coral Guide. Units only change what you see and type in; readings, backups and CSV exports are always stored in metric.</p></div></details>
+<p>Working volume is an estimate. It uses a flat 10% allowance for rock and sand and does not account for the water actually displaced by your rock, substrate and equipment. If you know your real system volume, enter it as total volume. Your tank settings are saved on this device. Choose the coral group above to match your tank. Ranges come from the Reef Coral Guide. Units only change what you see and type in; readings, backups and CSV exports are always stored in metric. Salinity in SG is an approximation anchored at 35 ppt = 1.0264; actual SG depends on the instrument’s calibration/reference temperature. For best accuracy, use ppt and calibrate with a 35 ppt seawater standard.</p></div></details>
 
 <div class="ph"><h3>Tank parameters</h3>
 <label class="mu" style="display:flex;gap:10px;align-items:center;margin:0 0 8px">Test date<input id="dt" type="date" style="width:auto"></label>
 <p class="mu" id="ln" style="margin:0 0 8px"></p>
 <div class="w"><table><tr><th>Parameter</th><th>Your reading</th><th>Ideal</th><th>Tolerated</th><th>Status</th></tr><tbody id="rows"></tbody></table></div>
-<p><span id="gn"></span>Ideal is where to aim. Tolerated is what the coral can survive for short periods, so a reading outside it is flagged as very low or very high. Stability matters more than hitting exact numbers: avoid swings in alkalinity of more than 1 dKH per day, and in temperature of more than <span id="dr">1 °C</span> per day.</p>
+<p><span id="gn"></span>Ideal is a practical operating target, not a biological boundary. Tolerated ranges are broad warning guides, not guarantees of safety for every species. Stability and gradual acclimation matter more than chasing a decimal value. For nitrate and phosphate, a single low or undetectable result is not automatically a problem; confirm the trend and consider coral condition, feeding and the wider system before changing nutrients.  Do not chase a fixed nitrate-to-phosphate ratio. <a href="https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/" target="_blank" rel="noopener">Randy Holmes-Farley’s 2025 nutrient discussion</a> illustrates how broad the workable range can be for a mature mixed reef; the narrower bands here are practical starting points, not a universal consensus. Avoid rapid temperature changes; the daily 1 °C figure is a conservative alert guide, not a universal safe-change threshold.</p>
 <div class="row"><button class="btn p" id="save" type="button">Save to log</button></div></div>
 
 <div class="ph"><h3>What to do, in order of priority</h3><div id="out"></div></div>
@@ -112,11 +112,18 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <p>Saved on this device only. With two or more entries, the tracker estimates how fast alkalinity, calcium and magnesium are used.</p></div></details>
 </main>
 <footer>Guidelines only. Dose amounts are the pure-chemical equivalents; for commercial products follow the label. Change parameters slowly, retest after each adjustment, and confirm odd readings with a second test kit. SG and ppt are converted at about 25 °C (1.025 SG is roughly 34 ppt).<br><!--reef-contact--><span class="rcon">Questions or feedback? <button type="button" class="rmail">Email Peter</button> · <button type="button" class="rcopy">Copy address</button> <span class="rst" role="status" aria-live="polite"></span></span><style>.rcon button{background:none;border:0;padding:0;margin:0;color:var(--ac);font:600 13px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}.rcon button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.rcon .rst{margin-left:6px}</style><script>(function(){var r=function(x){return x.split("").reverse().join("")},A=function(){return r("ede.retep")+"@"+r("moc.liamg")},b=document.querySelector(".rcon");if(!b)return;b.querySelector(".rmail").addEventListener("click",function(){var t=document.createElement("a");t.href="mailto:"+A()+"?subject="+encodeURIComponent("Reef Tools");document.body.appendChild(t);t.click();t.remove()});b.querySelector(".rcopy").addEventListener("click",function(){var s=b.querySelector(".rst"),d=function(m){s.textContent=m;setTimeout(function(){s.textContent=""},2500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(A()).then(function(){d("Address copied.")},function(){d("Could not copy.")});else d("Could not copy.")})})()</script><noscript> (Turn on JavaScript to show the contact options.)</noscript><!--/reef-contact--><br>© 2026 Peter Ede</footer>
+<script src="reef-calculation-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+let storageNoticeEl;
+function storageNotice(message){
+ if(!storageNoticeEl){storageNoticeEl=document.createElement('p');storageNoticeEl.id='storage-notice';storageNoticeEl.setAttribute('role','alert');storageNoticeEl.setAttribute('aria-live','assertive');storageNoticeEl.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid var(--bad);border-radius:10px;background:var(--badbg);color:var(--bad);font-weight:600';const main=document.querySelector('main');if(main)main.prepend(storageNoticeEl)}
+ storageNoticeEl.textContent=message;
+}
 const localDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const GURL='reef-coral-guide.html';
-const K=.00074,s2p=g=>(g-1)/K;
+// Approximate reef-aquarium conversion anchored to 35 ppt = SG 1.0264. SG depends on instrument reference/calibration temperature; prefer ppt or calibrate with a 35 ppt seawater standard.
+const K=.0264/35,s2p=g=>(g-1)/K;
 const P=[{k:'sal',n:'Salinity',u:'ppt'},{k:'temp',n:'Temperature',u:'°C',s:.1},{k:'ph',n:'pH',u:'',s:.01},{k:'alk',n:'Alkalinity',u:'dKH',s:.1},{k:'ca',n:'Calcium',u:'ppm',s:1},{k:'mg',n:'Magnesium',u:'ppm',s:5},{k:'no3',n:'Nitrate',u:'ppm',s:.5},{k:'po4',n:'Phosphate',u:'ppm',s:.01},{k:'nh3',n:'Ammonia',u:'ppm',s:.01},{k:'no2',n:'Nitrite',u:'ppm',s:.01}];
 const N={nh3:[0,.05,0,.1],no2:[0,.05,0,.1]};
 // [ideal low, ideal high, tolerated low, tolerated high] (Soft, LPS, SPS from the Reef Coral Guide)
@@ -124,11 +131,11 @@ const R={
 soft:{...N,temp:[24,26,22,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.3,7.9,8.4],alk:[7,11,6,12,7,9],ca:[400,440,380,460],mg:[1280,1380,1200,1420],no3:[2,10,.5,20],po4:[.03,.1,.01,.2]},
 lps:{...N,temp:[24,26,23,28],sal:[34,35,s2p(1.024),s2p(1.027)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,9],ca:[400,450,380,470],mg:[1280,1380,1250,1420],no3:[2,10,1,15],po4:[.03,.1,.02,.15]},
 sps:{...N,temp:[25,26,24,27],sal:[34,35,s2p(1.024),s2p(1.026)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,8.5],ca:[420,450,400,470],mg:[1300,1400,1280,1420],no3:[1,5,.5,10],po4:[.01,.05,.005,.1]},
-mixed:{...N,temp:[25,26,24,27],sal:[34,35,s2p(1.024),s2p(1.026)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,8.5],ca:[420,440,400,460],mg:[1300,1380,1280,1420],no3:[2,5,1,10],po4:[.03,.05,.02,.1]},
-fowlr:{...N,temp:[24,27,23,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.4,8,8.5],alk:[7,11,6,12],ca:[380,450,350,480],mg:[1250,1400,1200,1450],no3:[0,20,0,40],po4:[0,.2,0,.5]}};
+mixed:{...N,temp:[25,26,24,27],sal:[34,35,s2p(1.024),s2p(1.026)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,8.5],ca:[420,440,400,460],mg:[1300,1380,1280,1420],no3:[2,10,1,10],po4:[.03,.1,.02,.1]},
+fowlr:{...N,temp:[24,27,23,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.4,8,8.5],alk:[7,11,6,12],ca:[350,450,350,480],mg:[1150,1350,1150,1450],no3:[0,20,0,40],po4:[0,.2,0,.5]}};
 const G=[['mixed','Mixed reef'],['soft','Soft corals'],['lps','LPS'],['sps','SPS'],['fowlr','Fish only']];
 const TK=[["30 × 30 × 30 cm nano cube",30,30,30],["45 × 45 × 45 cm cube",45,45,45],["60 × 45 × 45 cm",60,45,45],["90 × 45 × 45 cm",90,45,45],["120 × 50 × 50 cm",120,50,50],["4 × 2 × 2 ft (122 × 61 × 61 cm)",122,61,61],["5 × 2 × 2 ft (152 × 61 × 61 cm)",152,61,61],["6 × 2 × 2 ft (183 × 61 × 61 cm)",183,61,61],["6 × 3 × 2.5 ft (183 × 91 × 76 cm)",183,91,76],["8 × 3 × 2.5 ft (244 × 91 × 76 cm)",244,91,76]];
-const F={alk:.030,ca:.00367,mg:.00836},M={alk:1,ca:20,mg:50};
+const F=ReefCalc.PURE_FACTORS,M=ReefCalc.PARAMETER_DAILY_LIMITS;
 const CH={alk:'sodium bicarbonate (food or lab grade)',ca:'calcium chloride dihydrate (food or lab grade)',mg:'magnesium chloride hexahydrate (food or lab grade)'};
 // ---- Units: stored values are always metric; these helpers convert only for display and typed input ----
 const GAL=3.785411784,INCH=2.54,OZ=28.3495,LB=453.592;
@@ -161,11 +168,10 @@ function syncPre(){let t=-1;TK.forEach((x,n)=>{if(x[1]==D[0]&&x[2]==D[1]&&x[3]==
 function dimCh(fromPre){if(fromPre&&+$('pre').value>=0){const q=TK[+$('pre').value];D=[q[1],q[2],q[3]];showDims()}else{D=['L','W','H'].map((id,i)=>Math.max(20,inCm(+$(id).value)||[60,45,45][i]));syncPre()}update()}
 function vol(){const l=inL(parseFloat($('lit').value));if(l>0)return l;return D[0]*D[1]*D[2]/1000*.9+(inL(parseFloat($('sump').value))||0)}
 function ranges(){P.forEach(p=>{const r=R[GP][p.k],z=p.k==='nh3'||p.k==='no2';const ue=$('u_'+p.k);if(ue)ue.textContent=un(p);$('ri_'+p.k).textContent=z?'0':rg(p,r[0],r[1])+(r[4]?' (optimal '+rg(p,r[4],r[5])+')':'');$('rt_'+p.k).textContent=z?'under 0.1 ppm':rg(p,r[2],r[3])});
- $('dr').textContent=TD();
- document.querySelectorAll('.chip[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GP));
- const nf=GP==='fowlr'||GP==='mixed';$('gl').href=GURL+(nf?'':'#'+GP);$('gl').textContent=nf?'Coral Guide':'See '+G.find(g=>g[0]===GP)[1]+' in the Guide';$('gn').textContent=GP==='mixed'?'Mixed reef uses the narrowest overlap of the Soft, LPS and SPS ranges, so every coral group is covered. ':''}
+  document.querySelectorAll('.chip[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GP));
+ const nf=GP==='fowlr'||GP==='mixed';$('gl').href=GURL+(nf?'':'#'+GP);$('gl').textContent=nf?'Coral Guide':'See '+G.find(g=>g[0]===GP)[1]+' in the Guide';$('gn').textContent=GP==='mixed'?'Mixed reef uses shared operating ranges intended to suit a range of coral types. Nutrient bands are practical guides, not universal limits. ':GP==='fowlr'?'For fish-only systems, calcium and magnesium are usually monitored rather than routinely dosed. Live rock, coralline algae and calcareous invertebrates can still use them; dose only when reliable tests and livestock demand justify it. ':''}
 
-function dose(k,d,V){const days=Math.max(1,Math.ceil(d/M[k]-1e-9)),tot=d*V*F[k];return{days,tot,per:tot/days}}
+function dose(k,d,V){const p=ReefCalc.planDose(k,d,V);return{days:p.days,tot:p.total,per:p.perDay}}
 function split(k,d,V,u){const o=dose(k,d,V);return `Raise by ${d.toFixed(k==='alk'?1:0)} ${u}. Dissolve about ${f(o.tot)} of ${CH[k]} in total, added over ${o.days} day${o.days>1?'s':''} (${f(o.per)} per day, never more than +${M[k]} ${u} per day). Retest 24 hours after each dose.`}
 
 function rec(p,x,s,V,ex){
@@ -175,13 +181,14 @@ function rec(p,x,s,V,ex){
  else if(k==='temp')m=s==='low'?`Check heater size and thermostat. Raise gradually, no more than ${TD()} per day.`:'Improve cooling: a fan across the surface, lid ventilation, or a chiller. Check pumps and lights for extra heat.';
  else if(k==='ph')m=s==='low'?'Low pH is usually low alkalinity or high indoor CO₂. Ventilate the room, run the skimmer on fresh air, and confirm alkalinity is in range.':'High pH can follow overdosing alkalinity or kalkwasser. Pause dosing and retest.';
  else if(k==='alk'||k==='ca'||k==='mg'){
-  if(s==='low')m=split(k,id-x,V,p.u)+(k==='mg'?' Fix magnesium first; low magnesium stops calcium and alkalinity from holding.':' Dose alkalinity and calcium on separate days or in separate parts of the tank. If magnesium is also low, fix that first.');
-  else{m=`Pause ${p.n.toLowerCase()} dosing until it falls back into range.`;if(ex){const fr={alk:7,ca:420,mg:1290}[k],pc=Math.max(1,Math.floor(Math.min(20,M[k]/(x-fr)*100)));m+=` It’s outside what corals tolerate, so also do ${/^(8|11|18)/.test(String(pc))?'an':'a'} ${pc}% water change (about ${vs(V*pc/100)}) with new salt water, which lowers it by about ${((x-fr)*pc/100).toFixed(k==='alk'?1:0)} ${p.u}. Repeat the next day if it is still too high, and never lower it by more than ${M[k]} ${p.u} in a day.`}}}
+  if(s==='low')m=split(k,id-x,V,p.u)+(k==='mg'?' Check magnesium independently; low magnesium can increase the likelihood of unwanted calcium-carbonate precipitation, but it does not create a mandatory dosing order.':' For ongoing consumption, calcium and alkalinity are generally used together; make separate corrections and never add concentrated solutions together. If magnesium is also low, assess and correct it separately.');
+  else{m=`Pause ${p.n.toLowerCase()} dosing and confirm the result with a repeat test. Assess this parameter independently; do not automatically change the other supplements.`;if(ex)m+=` This is outside the broad tolerated guide. If a water change is appropriate, first measure the freshly mixed salt water for ${p.n.toLowerCase()}: a water change only lowers the tank value when the replacement water is lower. Use the measured new-water value and keep the change gradual; this Tracker does not assume a fixed salt-mix composition.`}}
  else if(k==='no3'){
-  if(s==='high'){const pc=Math.min(30,Math.max(10,Math.round((1-id/x)*100)));m=`Do a ${pc}% water change (about ${vs(V*pc/100)}) and repeat weekly until in range. Also review feeding, skimmer performance and filter socks, and consider carbon.`}
-  else m='Nitrate is low for corals. Feed a little more or add fish food; corals can pale when nitrate and phosphate both bottom out.'}
- else if(k==='po4')m=s==='high'?'Do a 15–20% water change and use phosphate-removing media (GFO) in a reactor. Lower slowly, no faster than about 0.05 ppm per day, to avoid shocking corals.':'Phosphate is low. Feed a little more and ease off GFO, carbon or heavy skimming.';
- else m='Toxic to fish and corals. Do a 25–30% water change now, check for dead livestock or overfeeding, and confirm the biofilter is healthy. Consider an ammonia detoxifier while you fix it.';
+  if(s==='high'){m=ex?'Nitrate is above the broad tolerated guide. Confirm the result, review feeding and accumulated waste, and assess export. If it remains high, plan gradual changes; avoid abrupt reductions or increasing carbon dosing solely from one test.':'Nitrate is above the preferred band but within the broad tolerated guide. Confirm the trend and review feeding and waste export; one reading does not call for an automatic water change or dosing adjustment.'}
+  else m='Nitrate is below the preferred band. A single low or undetectable result is not automatically harmful. Confirm it with repeat testing and consider coral condition, feeding and other nutrient sources before changing anything.'}
+ else if(k==='po4')m=s==='high'?(ex?'Phosphate is above the broad tolerated guide. Confirm the result and trend, then review inputs and export. If reduction is needed, make gradual changes and monitor closely; avoid rapid phosphate removal.':'Phosphate is above the preferred band but within the broad tolerated guide. Confirm the trend before changing media or export; a single result does not require an automatic correction.'):'Phosphate is below the preferred band. A single low or undetectable result is not automatically harmful. Confirm it and consider coral condition and feeding before changing export or adding nutrients.';
+ else if(k==='nh3'){m='Any confirmed detectable ammonia deserves prompt attention. Repeat the test with a reliable method and check whether it reports total ammonia or free ammonia; toxicity depends strongly on pH and temperature. Increase aeration, inspect for dead livestock or trapped waste, check filtration and feeding, and if confirmed or fish are distressed, use a suitably matched partial water change with conditioned, temperature- and salinity-matched water. Do not rely on an ammonia detoxifier as a substitute for correcting the cause, and check whether it interferes with your test method.';}
+ else if(k==='no2'){m='Confirm the result and check the biofilter, recent livestock additions and any ammonia reading. Nitrite is generally less acutely toxic in seawater than in freshwater because chloride competes with nitrite uptake, but a rising reading can still indicate an immature or disrupted biofilter. Maintain aeration and stable conditions; investigate the cause rather than automatically applying a large water change.';}
  if(k==='nh3'||k==='no2')ex=true;
  return{k,ex,c:ex?'bad':c,t:`${ex?'⚠ ':''}${p.n}: ${fx(x)}${u} <span class="st ${ex?'ext':s}">${ex&&k!=='nh3'&&k!=='no2'?'Very ':''}${s==='low'?'Low':'High'}</span> (ideal ${fx(r[0])}–${fx(r[1])})`,m}}
 
@@ -189,7 +196,7 @@ function maint(k,x,V){
  const dt=$('dt').value,prev=LOG.filter(e=>e.d<dt&&e.v[k]!=null).sort((a,b)=>b.d.localeCompare(a.d))[0];
  if(!prev)return null;const days=(new Date(dt)-new Date(prev.d))/864e5;if(days<.5)return null;
  const c=(prev.v[k]-x)/days;if(c<=0)return null;const p=P.find(q=>q.k===k);
- return `${p.n}: dropping about ${c.toFixed(k==='alk'?2:1)} ${p.u} per day since ${prev.d}. Maintenance dose is roughly ${f(c*V*F[k])} of ${CH[k]} per day, split into several small doses or a dosing pump. This assumes you added nothing in between; if you did, real use is higher.`}
+ return `${p.n}: dropping about ${c.toFixed(k==='alk'?2:1)} ${p.u} per day since ${prev.d}. Maintenance dose is roughly ${f(c*V*F[k])} of ${CH[k]} per day, split into several small doses or a dosing pump. This is only a net-change estimate and assumes no dosing, water changes or other inputs/outputs between tests. If anything changed the parameter in between, the estimate may not represent actual biological consumption.`}
 
 function update(){
  const V=vol(),val={},recs=[];
@@ -272,18 +279,18 @@ function buildView(){$('pn').innerHTML='<button class="chip" type="button" data-
 $('pn').onclick=e=>{const t=e.target,d=t.dataset||{};
   if(d.p){Object.keys(PANELS).forEach(k=>VW[k]=d.p==='full')}
   else if(d.k){VW[d.k]=t.checked}else return;
-  try{localStorage.setItem('reef-view',JSON.stringify(VW))}catch(x){}
+  try{localStorage.setItem('reef-view',JSON.stringify(VW))}catch(x){storageNotice('Could not save your panel preferences.')}
   buildView();applyView();drawGraphs()};
 $('gr').onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r==null)return;GR=+r;drawGraphs()};
-$('gt').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;GS[c]=!GS[c];try{localStorage.setItem('reef-charts',JSON.stringify(GS))}catch(x){}drawGraphs()};
+$('gt').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;GS[c]=!GS[c];try{localStorage.setItem('reef-charts',JSON.stringify(GS))}catch(x){storageNotice('Could not save your chart preferences.')}drawGraphs()};
 buildView();applyView();
 function renderLog(){
  if(!LOG.length){$('log').innerHTML='<p class="mu">No saved readings yet. Fill in your results and select Save to log.</p>';return}
  const ab={sal:'Sal',temp:'Temp',ph:'pH',alk:'Alk',ca:'Ca',mg:'Mg',no3:'NO₃',po4:'PO₄',nh3:'NH₃',no2:'NO₂'};
  $('log').innerHTML=[...LOG].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="le"><div class="lh"><b>${e.d}</b><button class="btn s" data-d="${e.d}" aria-label="Delete entry ${e.d}">Delete</button></div><div class="lg">${P.map(q=>`<span title="${q.n}"><i>${ab[q.k]}${q.k==='sal'?' ('+(SU==='sg'?'SG':'ppt')+')':''}</i>${e.v[q.k]==null?'–':ev(q.k,e.v[q.k])}</span>`).join('')}</div></div>`).join('')}
-function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG))}catch(e){}}
+function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG));return true}catch(e){storageNotice('Could not save your water log. Your browser may be out of storage or blocking site data. Download a backup if your existing log is important.');return false}}
 // Tank settings: volumes are stored in litres so they survive a unit change.
-function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}))}catch(e){}}
+function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}));return true}catch(e){storageNotice('Could not save your tank settings. Changes may be lost when you close or reload this page.');return false}}
 function loadTank(){try{const t=JSON.parse(localStorage.getItem('reef-tank')||'null');if(!t)return;
  if(Array.isArray(t.D)&&t.D.length===3&&t.D.every(v=>v>0))D=t.D;
  const sL=t.sumpL??(parseFloat(t.sump)||0);
@@ -306,13 +313,13 @@ $('un').onchange=()=>{
   cv('lit',toUS?(v=>v/GAL):(v=>v*GAL));
  }
  UNIT=toUS?'us':'metric';
- try{localStorage.setItem('reef-units',UNIT)}catch(e){}
+ try{localStorage.setItem('reef-units',UNIT)}catch(e){storageNotice('Could not save your unit preference.')}
  labels();showDims();ranges();renderLog();update();saveTank()};
 $('chips').onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){GP=g;ranges();update()}};
 ['sump','lit','dt',...P.map(p=>'i_'+p.k)].forEach(id=>$(id).oninput=update);
 $('save').onclick=()=>{const v={};P.forEach(p=>{const e=$('i_'+p.k).value;if(e==='')return;const n=parseFloat(e);v[p.k]=p.k==='sal'?+toP(n).toFixed(1):p.k==='temp'?+inC(n).toFixed(2):n});
- if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});persist();renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
-$('log').onclick=e=>{const d=e.target.dataset.d;if(d){LOG=LOG.filter(x=>x.d!==d);persist();renderLog();update()}};
+ if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);const prior=old?{...old.v}:null;if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});if(!persist()){if(old)old.v=prior;else LOG=LOG.filter(e=>e.d!==dy);renderLog();update();$('ln').textContent='Save failed. Your log was not changed.';return}renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
+$('log').onclick=e=>{const d=e.target.dataset.d;if(d){const prior=LOG;LOG=LOG.filter(x=>x.d!==d);if(!persist()){LOG=prior;renderLog();return}renderLog();update()}};
 function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=ev(p.k,v)});$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
 try{UNIT=localStorage.getItem('reef-units')==='us'?'us':'metric'}catch(e){UNIT='metric'}
 $('un').value=UNIT;
@@ -342,7 +349,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   return m.size?[...m.values()]:null}
  function restore(txt){let o;try{o=JSON.parse(txt)}catch(e){msg('That is not a Reef Water Tracker backup.');return}
   const en=clean(o);if(!en){msg('No readings were found in that backup.');return}
-  const ds=new Set(en.map(e=>e.d));LOG=LOG.filter(e=>!ds.has(e.d)).concat(en);persist();renderLog();update();
+  const ds=new Set(en.map(e=>e.d)),prior=LOG;LOG=LOG.filter(e=>!ds.has(e.d)).concat(en);if(!persist()){LOG=prior;renderLog();update();msg('Restore failed: the browser could not save the restored log. Your existing log was kept.');return}renderLog();update();
   $('bkt').value='';$('bkt').hidden=true;
   msg('Restored '+en.length+(en.length===1?' entry':' entries')+'. Any entries with the same date were replaced.')}
  $('rs').onclick=()=>{const x=$('bkt');if(!x.hidden&&x.value.trim()){restore(x.value);return}

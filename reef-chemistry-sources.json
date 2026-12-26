@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Research register for Reef Tools Pro water-chemistry explanations and calculator claims. References are research sources, not blanket endorsements or permission to reproduce copyrighted material.",
+  "lastReviewed": "2026-12-21",
+  "sourcePolicy": {
+    "primaryReefChemistry": "Randy Holmes-Farley is a principal reef-aquarium chemistry reference for relevant topics.",
+    "crossCheck": "Check scientific principles against marine chemistry literature and practical recommendations against current manufacturer documentation.",
+    "copyright": "Use sources to verify facts and develop original explanations. Link and attribute. Do not reproduce substantial text, images, diagrams, tables or distinctive expression without permission.",
+    "endorsement": "Citation or attribution does not imply that an author reviewed, approved or endorses Reef Tools Pro."
+  },
+  "sources": [
+    {
+      "id": "RHF-OPT-2014",
+      "author": "Randy Holmes-Farley",
+      "title": "Optimal Parameters for a Coral Reef Aquarium",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/optimal-parameters-for-a-coral-reef-aquarium-by-randy-holmes-farley.79/",
+      "topics": [
+        "salinity",
+        "temperature",
+        "pH",
+        "alkalinity",
+        "calcium",
+        "magnesium",
+        "nitrate",
+        "phosphate",
+        "potassium",
+        "trace elements"
+      ],
+      "use": "Primary reef-aquarium reference for broad parameter ranges and discussion of why targets are not universal.",
+      "caution": "The article has been updated over time. Record the version/date consulted. Its recommendations must not be presented as universal guarantees."
+    },
+    {
+      "id": "RHF-ALK-2015",
+      "author": "Randy Holmes-Farley",
+      "title": "What is Alkalinity?",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/what-is-alkalinity.8/",
+      "topics": [
+        "alkalinity",
+        "carbonate",
+        "bicarbonate",
+        "testing"
+      ],
+      "use": "Explain alkalinity as acid-neutralising capacity and its relationship to carbonate chemistry and coral calcification.",
+      "caution": "Avoid simplifying total alkalinity to only carbonate and bicarbonate in every water matrix; reef aquarium context should be stated."
+    },
+    {
+      "id": "RHF-CAALK-2015",
+      "author": "Randy Holmes-Farley",
+      "title": "The Many Methods for Supplementing Calcium and Alkalinity",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/the-many-methods-for-supplementing-calcium-and-alkalinity.11/",
+      "topics": [
+        "calcium",
+        "alkalinity",
+        "two-part dosing",
+        "kalkwasser",
+        "calcium reactors",
+        "supplementation"
+      ],
+      "use": "Compare balanced supplementation methods and distinguish routine maintenance from one-off corrections.",
+      "caution": "Do not turn a balanced maintenance ratio into a requirement to correct every isolated calcium or alkalinity deviation together."
+    },
+    {
+      "id": "RHF-CAALK-DEMAND-2024",
+      "author": "Randy Holmes-Farley",
+      "title": "When Do Calcium and Alkalinity Demand Not Exactly Balance?",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/when-do-calcium-and-alkalinity-demand-not-exactly-balance.954/",
+      "topics": [
+        "calcium consumption",
+        "alkalinity consumption",
+        "calcification",
+        "dosing ratios"
+      ],
+      "use": "Support explanation of expected linked consumption and reasons real aquaria may depart from ideal calcium-carbonate stoichiometry.",
+      "caution": "Use as a caveat against treating the 7 ppm Ca per 1 dKH relationship as an exact universal observed-tank rule."
+    },
+    {
+      "id": "RHF-PH-2015",
+      "author": "Randy Holmes-Farley",
+      "title": "pH And The Reef Aquarium",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/ph-and-the-reef-aquarium.7/",
+      "topics": [
+        "pH",
+        "carbon dioxide",
+        "alkalinity",
+        "aeration",
+        "dosing"
+      ],
+      "use": "Explain the relationship between dissolved CO2, alkalinity and pH; inform diagnostic guidance for low or high pH.",
+      "caution": "pH is not simply an output of alkalinity alone in a real aquarium. CO2 exchange and additives matter; avoid advising users to chase pH with buffers."
+    },
+    {
+      "id": "RHF-NO3-2015",
+      "author": "Randy Holmes-Farley",
+      "title": "Nitrate in the Reef Aquarium",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/nitrate-in-the-reef-aquarium.10/",
+      "topics": [
+        "nitrate",
+        "nutrients",
+        "nitrogen"
+      ],
+      "use": "Explain nitrate behaviour, nutrient management and the risks of driving nutrients excessively low.",
+      "caution": "Parameter ranges have evolved in reef-keeping discussions; compare dated recommendations with newer material and avoid rigid universal targets."
+    },
+    {
+      "id": "RHF-PO4-2015",
+      "author": "Randy Holmes-Farley",
+      "title": "Phosphate in the Reef Aquarium",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/phosphate-in-the-reef-aquarium.9/",
+      "topics": [
+        "phosphate",
+        "nutrients",
+        "calcification"
+      ],
+      "use": "Explain phosphate's biological role, algae implications and potential effects on calcification.",
+      "caution": "Avoid treating zero phosphate as a desirable target or implying one exact phosphate range suits every aquarium."
+    },
+    {
+      "id": "RHF-MG-KALK-2026",
+      "author": "Randy Holmes-Farley",
+      "title": "Why Can’t I Mix Magnesium into Kalkwasser?",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/why-can%E2%80%99t-i-mix-magnesium-into-kalkwasser.1171/",
+      "topics": [
+        "magnesium",
+        "kalkwasser",
+        "precipitation",
+        "solubility"
+      ],
+      "use": "Current explanation of magnesium hydroxide precipitation in high-pH kalkwasser solution.",
+      "caution": "Do not mix magnesium into kalkwasser stock unless a formulation has been specifically validated."
+    },
+    {
+      "id": "RHF-TRACE-2025",
+      "author": "Randy Holmes-Farley",
+      "title": "Randy's Thoughts on Trace Elements",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/randys-thoughts-on-trace-elements.951/",
+      "topics": [
+        "trace elements",
+        "testing",
+        "supplementation"
+      ],
+      "use": "Inform cautious treatment of trace-element testing and dosing.",
+      "caution": "Trace-element recommendations require separate evidence and should not be converted into blanket dosing advice."
+    },
+    {
+      "id": "REDSEA-FOUNDATION",
+      "author": "Red Sea",
+      "title": "Reef Care Program / Foundation product documentation",
+      "publisher": "Red Sea",
+      "url": "https://redseafish.com/reef-care-program/",
+      "topics": [
+        "product concentration",
+        "calcium",
+        "alkalinity",
+        "magnesium",
+        "dosing limits"
+      ],
+      "use": "Verify exact product-specific concentration, mixing and label directions.",
+      "caution": "Product formulations and labels can change by region and over time. Prefer the current product label or manufacturer technical sheet."
+    },
+    {
+      "id": "SEACHEM-MG",
+      "author": "Seachem",
+      "title": "Reef Advantage Magnesium",
+      "publisher": "Seachem",
+      "url": "https://www.seachem.com/reef-advantage-magnesium.php",
+      "topics": [
+        "magnesium",
+        "product concentration",
+        "dosing limits"
+      ],
+      "use": "Verify product composition, dose calculation and maximum daily increase.",
+      "caution": "Use the current label directions and product formulation; do not apply pure-salt factors to a commercial blend."
+    },
+    {
+      "id": "SEACHEM-CA",
+      "author": "Seachem",
+      "title": "Reef Advantage Calcium",
+      "publisher": "Seachem",
+      "url": "https://www.seachem.com/reef-advantage-calcium.php",
+      "topics": [
+        "calcium",
+        "product concentration"
+      ],
+      "use": "Verify product-specific calcium dosing factor and label instructions.",
+      "caution": "Confirm the current product label before publishing calculated amounts."
+    },
+    {
+      "id": "SEACHEM-ALK",
+      "author": "Seachem",
+      "title": "Reef Builder",
+      "publisher": "Seachem",
+      "url": "https://www.seachem.com/reef-builder.php",
+      "topics": [
+        "alkalinity",
+        "product concentration"
+      ],
+      "use": "Verify product-specific alkalinity dosing factor and label instructions.",
+      "caution": "Confirm the current product label before publishing calculated amounts."
+    },
+    {
+      "id": "BRS-PAR-UNDERWATER",
+      "author": "Bulk Reef Supply",
+      "title": "Does PAR Testing Under Water Really Matter?",
+      "publisher": "Bulk Reef Supply",
+      "url": "https://www.bulkreefsupply.com/content/post/does-par-testing-under-water-really-matter-brstv-investigates",
+      "topics": [
+        "PAR",
+        "measurement methodology"
+      ],
+      "use": "Reference for distinction between manufacturer/air PAR and underwater aquarium measurements.",
+      "caution": "Lighting evidence only; not a water-chemistry authority."
+    },
+    {
+      "id": "RHF-NUTRIENT-TARGETS-2025",
+      "author": "Randy Holmes-Farley",
+      "title": "Randy’s Thoughts on Nutrient Target Ranges",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/",
+      "topics": [
+        "nitrate",
+        "phosphate",
+        "nutrient targets",
+        "nutrient export",
+        "nutrient availability"
+      ],
+      "use": "Current context for nutrient-target variability; gives a personal operating approach for mature mixed reefs of nitrate 5–50 ppm and phosphate 0.06–0.3 ppm, while explaining that coral types, ammonia availability and particulate foods matter.",
+      "caution": "This is a mature mixed-reef approach, not a universal target or a direct specification for every coral group. It differs from narrower operating bands used by this app; present both context and uncertainty rather than claiming consensus."
+    },
+    {
+      "id": "RHF-NITRATE-ORGANIC-CARBON",
+      "author": "Randy Holmes-Farley",
+      "title": "Nitrate in the Reef Aquarium",
+      "publisher": "Reef2Reef",
+      "url": "https://www.reef2reef.com/ams/nitrate-in-the-reef-aquarium.10/",
+      "topics": [
+        "nitrate",
+        "organic carbon dosing",
+        "ethanol",
+        "vinegar",
+        "denitrification",
+        "skimming"
+      ],
+      "use": "Explain the mechanisms and trade-offs of nitrate export, including organic carbon dosing.",
+      "caution": "Do not turn qualitative mechanisms into a universal dose formula; actual bacterial assimilation, denitrification and oxygen demand vary by aquarium."
+    },
+    {
+      "id": "BRS-NUTRIENT-CONTROL",
+      "author": "Bulk Reef Supply",
+      "title": "Nutrient Control — Additives",
+      "publisher": "Bulk Reef Supply",
+      "url": "https://www.bulkreefsupply.com/calcium-alkalinity-trace-elements/nutrient-control.html",
+      "topics": [
+        "carbon dosing",
+        "skimming",
+        "aeration",
+        "oxygen",
+        "bacterial bloom",
+        "nutrient export"
+      ],
+      "use": "Practical safety context for carbon dosing, including skimmer operation, circulation, aeration and signs of excessive bacterial growth.",
+      "caution": "Commercial retailer guidance; use as practical secondary context alongside chemistry references and product instructions."
+    }
+  ],
+  "claimReviewStatus": "Preliminary nutrient and export guidance review implemented; not a completed claim-by-claim validation. See CHEMISTRY_REVIEW.md."
+}

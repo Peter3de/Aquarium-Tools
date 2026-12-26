@@ -88,7 +88,7 @@ header{position:static}
 
 <header>
 <h1>Reef <span>Coral</span> Planner</h1>
-<p class="mu" id="src"></p>
+<p class="mu" id="src"></p><p class="mu" id="parprov" role="status">Choose a light to see the source basis and confidence of its PAR estimate.</p>
 </header>
 <main>
 <section class="rps" aria-label="Tank and lighting">
@@ -116,9 +116,10 @@ header{position:static}
 <section class="ph" id="detail"></section>
 <section id="list"></section>
 <details class="lt"><summary>My saved data</summary><div class="lb"><p class="mu">Your layout and settings stay in this browser. Copy a backup to keep a safe copy or move it to another device. Photos are not part of the backup.</p><textarea id="bt" rows="3" aria-label="Backup text" placeholder="Paste a backup here, then select Restore backup."></textarea><div class="row"><button class="btn" id="bc" type="button">Copy backup</button><button class="btn" id="br" type="button">Restore backup</button></div><p class="mu" id="bm" role="status"></p></div></details>
-<p class="mu">This is a front view, so it can’t show how far a coral sits from the glass. Light and spacing are estimates. They assume clear water and lights in one row, with light that spreads out and weakens with distance from each light, calibrated from a published or measured reading for each fixture. Treat the result as a starting point, then watch your corals for pale or brown colour and move them if needed.</p>
+<p class="mu">This is a front view, so it can’t show how far a coral sits from the glass. Light and spacing are estimates. They assume clear water and lights in one row, with light that spreads out and weakens with distance from each light. Treat the result as a starting point, then watch your corals for pale or brown colour and move them if needed.</p><details class="lt"><summary>PAR model: sources, confidence and limitations</summary><div class="lb"><p><b>Important:</b> this is a predictive model, not a measured PAR map of your aquarium. It uses a simplified beam-spread calculation calibrated from a single reference point per fixture. It does not reproduce a full underwater measurement grid, channel-specific spectrum, aquascape shadowing, water colour/clarity, glass reflection, surface agitation or every mounting configuration.</p><p><b>Confidence varies by fixture.</b> Some presets are informed by BRS underwater tests, while others use manufacturer specifications, community readings or estimates. Even where BRS has tested a model, the planner’s single-point anchor and heatmap are not presented as BRS raw test data.</p><ul><li><a href="https://www.bulkreefsupply.com/content/post/does-par-testing-under-water-really-matter-brstv-investigates" target="_blank" rel="noopener">BRS: why underwater PAR testing matters</a></li><li><a href="https://www.bulkreefsupply.com/content/post/brstv-investigates-lighting-showdown-distribution" target="_blank" rel="noopener">BRS: underwater grid testing and light distribution</a></li><li><a href="https://www.bulkreefsupply.com/content/post/brstv-investigates-aqua-illumination-prime-hd" target="_blank" rel="noopener">BRS: AI Prime HD PAR testing</a></li><li><a href="https://www.bulkreefsupply.com/content/post/brstv-investigates-hydra32-vs-hydra64" target="_blank" rel="noopener">BRS: Hydra 32HD PAR testing</a></li><li><a href="https://www.bulkreefsupply.com/content/post/par-spectrum-and-everything-in-between-this-is-the-red-sea-reefled-brstv-investigates" target="_blank" rel="noopener">BRS: Red Sea ReefLED 90 underwater testing</a></li><li><a href="https://www.bulkreefsupply.com/content/post/brstv-investigates-orphek-atlantik-v4" target="_blank" rel="noopener">BRS: Orphek Atlantik V4 testing</a></li><li><a href="https://www.bulkreefsupply.com/content/post/how-to-use-a-par-meter" target="_blank" rel="noopener">BRS: how to measure PAR in your own aquarium</a></li></ul><p>For the most reliable result, select Custom and enter your own underwater PAR reading at a known position, then verify at coral height with a suitable meter. The preset confidence and source basis are shown above.</p></div></details>
 </main>
 <footer>General guidance only. Always acclimate new corals slowly.<br><!--reef-contact--><span class="rcon">Questions or feedback? <button type="button" class="rmail">Email Peter</button> · <button type="button" class="rcopy">Copy address</button> <span class="rst" role="status" aria-live="polite"></span></span><style>.rcon button{background:none;border:0;padding:0;margin:0;color:var(--ac);font:600 13px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}.rcon button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.rcon .rst{margin-left:6px}</style><script>(function(){var r=function(x){return x.split("").reverse().join("")},A=function(){return r("ede.retep")+"@"+r("moc.liamg")},b=document.querySelector(".rcon");if(!b)return;b.querySelector(".rmail").addEventListener("click",function(){var t=document.createElement("a");t.href="mailto:"+A()+"?subject="+encodeURIComponent("Reef Tools");document.body.appendChild(t);t.click();t.remove()});b.querySelector(".rcopy").addEventListener("click",function(){var s=b.querySelector(".rst"),d=function(m){s.textContent=m;setTimeout(function(){s.textContent=""},2500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(A()).then(function(){d("Address copied.")},function(){d("Could not copy.")});else d("Could not copy.")})})()</script><noscript> (Turn on JavaScript to show the contact options.)</noscript><!--/reef-contact--><br>© 2026 Peter Ede</footer>
+<script src="reef-storage-core.js"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -170,7 +171,7 @@ var PP=[[50,150],[75,200],[40,100],[75,150],[50,150],[75,150],[75,150],[75,150],
 var CL="SSSLLSEEEAPEPPAKKKKKALSLSLPLEAAAAEAAPKKKKS".split("");
 var D={EE:10,EA:10,EP:10,EK:10,ES:10,EL:12,AA:8,AP:6,AK:8,AS:6,AL:8,PP:3,PK:4,PS:5,PL:8,KK:5,KS:6,KL:10,SS:6,SL:8,LL:8};
 var LT=[["Kessil A80 Tuna Blue (nano)",230],["Kessil A160WE Tuna Sun",450],["AquaIllumination Prime 16 HD",400],["AquaIllumination Hydra 32",600],["EcoTech Radion XR15 G6",500],["Red Sea ReefLED 90",350],["Orphek Atlantik V4",550],["Fluval Marine 3.0",100],["VIPARSPECTRA 165W (budget)",250],["NICREW / hygger (budget, 30–65W)",130],["Custom: I have a PAR meter",0]];
-var HT=[[15,20,0],[20,30,0],[20,25,1],[20,30,1],[15,30,0],[20,30,0],[20,30,0],[5,15,0],[25,40,0],[10,20,0]];
+var HT=[[15,20,0],[20,30,0],[20,25,1],[36,36,2],[15,30,0],[21.5,21.5,2],[20,30,0],[5,15,0],[25,40,0],[10,20,0]];
 // ---- Light model v2 (2026-12-19). Keep this block IDENTICAL in reef-coral-guide.html and reef-coral-planner.html ----
 // Each fixture is calibrated from one reference reading: p = PAR directly under ONE fixture at 100%,
 // measured with the light h cm above the water and the sensor d cm below the surface.
@@ -179,17 +180,17 @@ var HT=[[15,20,0],[20,30,0],[20,25,1],[20,30,1],[15,30,0],[20,30,0],[20,30,0],[5
 // hm = typical mounting height in cm (middle of the recommended range). q = where the reference reading came from.
 // Order must match LT (the light list) exactly. Custom (PAR meter) is handled by CUSTOMFX.
 var FX=[
-{p:145,h:15,d:7.6,a:5,cx:30,cy:30,hm:18,q:"a hobbyist PAR meter reading"},
-{p:350,h:25,d:0,a:5,cx:50,cy:50,hm:25,q:"an estimate scaled from the A80 reading"},
-{p:100,h:22,d:61,a:20,cx:45,cy:45,hm:23,q:"the manufacturer's published figure"},
-{p:600,h:25,d:0,a:20,cx:60,cy:60,hm:25,q:"an estimate, not yet verified"},
-{p:175,h:22,d:20,a:20,cx:60,cy:60,hm:23,q:"a hobbyist PAR meter reading"},
-{p:500,h:21,d:0,a:24.5,cx:75,cy:60,hm:25,q:"the manufacturer's published figures"},
-{p:550,h:6,d:43,a:20,cx:90,cy:60,hm:25,q:"a published PAR chart"},
-{p:376,h:0,d:8,a:9.6,cx:120,cy:45,hm:10,q:"the manufacturer's published figures"},
-{p:250,h:33,d:0,a:20,cx:60,cy:60,hm:33,q:"an estimate, not yet verified"},
-{p:130,h:15,d:0,a:10,cx:45,cy:30,hm:15,q:"an estimate, not yet verified"}];
-var CUSTOMFX={p:1,h:0,d:0,a:20,cx:60,cy:60,hm:25,q:"your PAR meter"};
+{p:145,h:15,d:7.6,a:5,cx:30,cy:30,hm:18,c:"Low",q:"Community/hobbyist reference; original calibration record not archived.",ref:"https://www.reef2reef.com/threads/par-level-results-for-2-x-kessil-a80%E2%80%99s-on-a-20-gallon-tank.1050689/"},
+{p:350,h:25,d:0,a:5,cx:50,cy:50,hm:25,c:"Very low",q:"Scaled estimate from the A80; not a direct A160 underwater measurement.",ref:"https://www.reef2reef.com/threads/kessil-leds-intensity-and-par.493581/page-3"},
+{p:100,h:22,d:61,a:20,cx:45,cy:45,hm:23,c:"Medium-low",q:"BRS underwater testing informs setup and coverage; this model anchor remains approximate.",ref:"https://www.bulkreefsupply.com/content/post/brstv-investigates-aqua-illumination-prime-hd"},
+{p:600,h:25,d:0,a:20,cx:60,cy:60,hm:25,c:"Medium-low",q:"BRS Hydra 32HD testing informs setup and coverage; this model anchor remains approximate.",ref:"https://www.bulkreefsupply.com/content/post/brstv-investigates-hydra32-vs-hydra64"},
+{p:175,h:22,d:20,a:20,cx:60,cy:60,hm:23,c:"Very low",q:"Modelled estimate; no XR15 G6 underwater PAR map is attached to this entry.",ref:""},
+{p:500,h:21,d:0,a:24.5,cx:75,cy:60,hm:25,c:"Medium",q:"BRS underwater grid tests inform the model; the surface anchor is extrapolated, not a copied test point.",ref:"https://www.bulkreefsupply.com/content/post/par-spectrum-and-everything-in-between-this-is-the-red-sea-reefled-brstv-investigates"},
+{p:550,h:6,d:43,a:20,cx:90,cy:60,hm:25,c:"Medium-low",q:"BRS Atlantik V4 testing informs spread; the single-point model anchor remains approximate.",ref:"https://www.bulkreefsupply.com/content/post/brstv-investigates-orphek-atlantik-v4"},
+{p:376,h:0,d:8,a:9.6,cx:120,cy:45,hm:10,c:"Low",q:"Manufacturer/retailer-derived reference; the underlying PAR chart is not archived here.",ref:""},
+{p:250,h:33,d:0,a:20,cx:60,cy:60,hm:33,c:"Very low",q:"Unverified estimate; no model-specific underwater measurement dataset is attached.",ref:""},
+{p:130,h:15,d:0,a:10,cx:45,cy:30,hm:15,c:"Very low",q:"Generic estimate across different NICREW/hygger models; not fixture-specific.",ref:""}];
+var CUSTOMFX={p:1,h:0,d:0,a:20,cx:60,cy:60,hm:25,c:"Tank-specific",q:"Uses your own meter reading; accuracy depends on meter, location and tank conditions.",ref:"https://www.bulkreefsupply.com/content/post/how-to-use-a-par-meter"};
 var LMN=1.33,LMK=.0005;
 function lmZ(f,h,d){return Math.max(1,h+f.a+d/LMN)}
 function lmPeak(f,h,d){var r=lmZ(f,f.h,f.d)/lmZ(f,h,d);return f.p*r*r*Math.exp(-LMK*(d-f.d))}
@@ -201,8 +202,8 @@ function lmAt(f,h,pct,xs,x,y,d){var t=0;for(var i=0;i<xs.length;i++)t+=lmOne(f,h
 var N={E:"Sweeper tentacles can reach about 10 cm (4 in) at night, and further for bubble coral. Keep a clear gap from other corals. Colonies of the same species can touch, but different Euphyllia can sting each other.",A:"Acans and Lobophyllia extend sweeper tentacles overnight. Leave a gap of 6–8 cm (2–3 in) from neighbours.",P:"A peaceful coral. It sits happily close to other peaceful corals and most SPS.",K:"SPS need room to grow and strong flow. Keep clear of leathers, sweepers and aggressive LPS.",S:"This coral spreads over rock and neighbours. Give it its own patch of rock with a bare gap around it.",L:"Leathers and tree corals release chemicals into the water. Run activated carbon and keep them away from SPS."};
 var K=.008,CUST=LT.length-1;
 var S={len:122,dep:61,n:2,H:24,li:CUST,pct:100,par:300,lx:null,placed:[],ov:55,gd:true,bg:null};
-var own={},undo=null,sel=-1,drag=null,db=null,GL=null;
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var own={},undo=null,sel=-1,drag=null,db=null,dbAdapter=null,GL=null,reefLocal=ReefStorageCore.createLocalAdapter(localStorage);
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function safePhoto(s){return typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)?s:''}
 // ---------- Coral Guide settings ----------
 function readGuide(){try{var g=JSON.parse(localStorage.getItem('reefdata')||'null');return g&&typeof g==='object'?g:null}catch(e){return null}}
 function applyGuide(){GL=readGuide();own={};
@@ -210,8 +211,8 @@ function applyGuide(){GL=readGuide();own={};
   if(GL.L){var L=GL.L;if(L.len>0)S.len=+L.len;if(L.cm>0)S.dep=+L.cm;S.n=Math.max(1,+L.n||1);S.pct=+L.pct||100;S.par=+L.par||300;S.li=(L.i>=0&&L.i<LT.length)?+L.i:CUST;S.H=(+L.h>=0)?+L.h:defaultH();S.lx=null}}
 }
 function defaultH(){if(S.li>=0&&S.li<HT.length){var h=HT[S.li];return Math.round((h[0]+h[1])/2)}return 24}
-function save(){clampAll();try{localStorage.setItem('reef-plan',JSON.stringify({gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.lx,ov:S.ov,placed:S.placed}))}catch(e){}}
-function loadPlan(){var p=null;try{p=JSON.parse(localStorage.getItem('reef-plan')||'null')}catch(e){}
+function save(){clampAll();try{reefLocal.setJSON('reef-plan',{gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.lx,ov:S.ov,placed:S.placed})}catch(e){msg('Could not save your planner layout: '+e.message)}}
+function loadPlan(){var p=null;try{p=reefLocal.getJSON('reef-plan',null)}catch(e){msg('Could not read your saved planner layout: '+e.message)}
  applyGuide();
  if(p){S.placed=Array.isArray(p.placed)?p.placed.filter(function(c){return c&&C[c.j]&&isFinite(c.x)&&isFinite(c.d)}):[];if(isFinite(p.ov))S.ov=+p.ov;
   if(p.gd===false){S.gd=false;['len','dep','n','H','li','pct','par'].forEach(function(k){if(isFinite(p[k]))S[k]=+p[k]});S.lx=Array.isArray(p.lx)?p.lx:null}}
@@ -246,7 +247,7 @@ function initSvg(){var s=$('svg'),top=-(S.H+12),h=S.dep-top;
  var fs=Math.max(2.2,S.len/48);
  s.innerHTML='<defs><clipPath id="tc"><rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'"/></clipPath></defs>'
  +'<rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'" fill="#0b2a52" opacity=".55"/>'
- +(S.bg?'<image href="'+S.bg+'" x="0" y="0" width="'+S.len+'" height="'+S.dep+'" preserveAspectRatio="none"/>':'')
+ +(safePhoto(S.bg)?'<image href="'+safePhoto(S.bg)+'" x="0" y="0" width="'+S.len+'" height="'+S.dep+'" preserveAspectRatio="none"/>':'')
  +'<g id="hz" clip-path="url(#tc)"></g>'
  +'<rect x="0" y="0" width="'+S.len+'" height="'+S.dep+'" fill="none" stroke="currentColor" stroke-width="'+(fs/6)+'" opacity=".7"/>'
  +'<line x1="0" y1="0" x2="'+S.len+'" y2="0" stroke="currentColor" stroke-width="'+(fs/3)+'"/>'
@@ -266,28 +267,28 @@ function drawCorals(){var g=$('cz');if(!g)return;var fs=+$('svg').style.getPrope
  +(k===sel?'<circle cx="'+c.x+'" cy="'+c.d+'" r="'+(r*1.45)+'" fill="none" stroke="currentColor" stroke-width="'+(r*.12)+'"/>':'')
  +'<text x="'+c.x+'" y="'+(c.d+r+fs*1.1)+'" font-size="'+fs+'" text-anchor="middle" fill="currentColor" stroke="#0b2a52" stroke-width="'+(fs/6)+'" paint-order="stroke" style="pointer-events:none">'+esc(cc[0].split(' ').slice(0,2).join(' '))+'</text></g>'});
  g.innerHTML=o}
-function drawLegend(){$('leg').innerHTML=[['#3b4a6b','Under 50 PAR'],['#2f9e8f','50–150: soft and LPS'],['#d9a21b','150–250: Montipora and bright LPS'],['#d6226f','250–450: Acropora and SPS'],['#8a1fa8','Over 450']].map(function(a){return '<span><i style="background:'+a[0]+'"></i>'+a[1]+'</span>'}).join('')+'<span>Ring: green good, amber slightly off, red wrong. Dashed ring: too close to a neighbour.</span>'}
+function drawLegend(){$('leg').innerHTML=[['#3b4a6b','Estimated under 50 PAR'],['#2f9e8f','Estimated 50–150: soft and LPS'],['#d9a21b','Estimated 150–250: Montipora and bright LPS'],['#d6226f','Estimated 250–450: Acropora and SPS'],['#8a1fa8','Estimated over 450']].map(function(a){return '<span><i style="background:'+a[0]+'"></i>'+a[1]+'</span>'}).join('')+'<span>Ring: green good, amber slightly off, red wrong. Dashed ring: too close to a neighbour.</span>'}
 function render(){clampAll();rescale();initSvg();drawHeat();drawCorals();drawLegend();showDetail();showList();fields()}
 // ---------- panels ----------
 function advice(k){var c=S.placed[k],j=c.j,p=parAt(c.x,c.d),st=stat(j,p),r=PP[j],t='';
- if(st.k==='ok')t='Light here is about '+Math.round(p)+' PAR, inside this coral’s range of '+r[0]+'–'+r[1]+'.';
- else{t='Light here is about '+Math.round(p)+' PAR, but it needs '+r[0]+'–'+r[1]+'. ';var dr=depthRange(j,c.x);
+ if(st.k==='ok')t='Estimated light here is about '+Math.round(p)+' PAR, inside this coral’s range of '+r[0]+'–'+r[1]+'.';
+ else{t='Estimated light here is about '+Math.round(p)+' PAR, but it needs '+r[0]+'–'+r[1]+'. ';var dr=depthRange(j,c.x);
   if(dr)t+='At this spot along the tank, try '+dr[0]+'–'+dr[1]+' cm below the surface.';
   else{var b=bestSpot(j,k);t+='No depth here suits it. Try about '+Math.round(b.x)+' cm from the left and '+Math.round(b.d)+' cm down.'}}
  return t}
 function showDetail(){var el=$('detail');if(sel<0||!S.placed[sel]){el.innerHTML='<h3>Selected coral</h3><p>Add a coral, then drag it into place. Select a coral to see advice for that spot.</p>';return}
  var c=S.placed[sel],cc=C[c.j],p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(sel);
- var h='<h3>'+esc(cc[0])+'</h3><p class="sci">'+esc(cc[1])+' · '+esc(cc[2])+'</p><dl><dt>Position</dt><dd>'+Math.round(c.x)+' cm from the left, '+Math.round(c.d)+' cm down</dd><dt>Light here</dt><dd>about '+Math.round(p)+' PAR ('+st.t.toLowerCase()+')</dd><dt>Needs</dt><dd>'+PP[c.j][0]+'–'+PP[c.j][1]+' PAR</dd><dt>Flow</dt><dd>'+esc(cc[8])+'</dd></dl><p>'+advice(sel)+'</p>';
+ var h='<h3>'+esc(cc[0])+'</h3><p class="sci">'+esc(cc[1])+' · '+esc(cc[2])+'</p><dl><dt>Position</dt><dd>'+Math.round(c.x)+' cm from the left, '+Math.round(c.d)+' cm down</dd><dt>Estimated light here</dt><dd>about '+Math.round(p)+' PAR ('+st.t.toLowerCase()+')</dd><dt>Needs</dt><dd>'+PP[c.j][0]+'–'+PP[c.j][1]+' PAR</dd><dt>Flow</dt><dd>'+esc(cc[8])+'</dd></dl><p>'+advice(sel)+'</p>';
  if(nb.length)h+='<p><b>Too close:</b> '+nb.map(function(n){return esc(n.n)+' ('+Math.round(n.dist)+' cm away, keep '+n.r+' cm or more)'}).join('; ')+'.</p>';
  h+='<p class="mu">'+esc(N[CL[c.j]]||'')+'</p><div class="row"><button class="btn" id="rm" type="button">Remove this coral</button></div>';
  el.innerHTML=h;$('rm').onclick=function(){S.placed.splice(sel,1);sel=-1;save();render()}}
 function showList(){var el=$('list');if(!S.placed.length){el.innerHTML='';return}
- var h='<div class="w"><table><tr><th>Coral</th><th>Depth</th><th>From left</th><th>PAR</th><th>Status</th></tr>';
+ var h='<div class="w"><table><tr><th>Coral</th><th>Depth</th><th>From left</th><th>Estimated PAR</th><th>Status</th></tr>';
  S.placed.forEach(function(c,k){var p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(k).length;h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+Math.round(c.d)+' cm</td><td>'+Math.round(c.x)+' cm</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb?', crowded':'')+'</td></tr>'});
  el.innerHTML=h+'</table></div>'}
 function fields(){$('len').value=S.len;$('dep').value=S.dep;$('nl').value=S.n;$('hh').value=S.H;$('lsel').value=S.li;$('pct').value=S.pct;$('par').value=S.par;$('ov').value=S.ov;
  var cu=S.li<0||S.li>=CUST;$('pw').style.display=cu?'none':'';$('mw').style.display=cu?'':'none';
- $('src').textContent=S.gd?(GL&&GL.L?'Tank size and lighting come from your Coral Guide. Change any box to override them.':'No saved Coral Guide settings found, so these are defaults. Change any box to set your own.'):'Using your own settings. Select “Use Coral Guide settings” to go back to the Guide’s.'}
+ $('src').textContent=S.gd?(GL&&GL.L?'Tank size and lighting come from your Coral Guide. Change any box to override them.':'No saved Coral Guide settings found, so these are defaults. Change any box to set your own.'):'Using your own settings. Select “Use Coral Guide settings” to go back to the Guide’s.';var pe=$('parprov'),ef=S.li<0?null:(S.li===CUST?CUSTOMFX:FX[S.li]);if(pe){pe.textContent=ef?'PAR data confidence: '+ef.c+'. '+ef.q:'Choose a light to see the source basis and confidence of its PAR estimate.';if(ef&&ef.ref){var pa=document.createElement('a');pa.href=ef.ref;pa.target='_blank';pa.rel='noopener';pa.textContent=' Open source';pe.appendChild(pa);}}}
 // ---------- events ----------
 function setup(){var o='';LT.forEach(function(l,i){o+='<option value="'+i+'">'+esc(l[0])+'</option>'});$('lsel').innerHTML=o}
 function fillAdd(){var o='<optgroup label="Corals you own (from the Guide)">',oo='',po='';C.forEach(function(c,j){var t='<option value="'+j+'">'+esc(c[0])+' ('+c[2]+')</option>';if(own[j])oo+=t;else po+=t});
@@ -315,7 +316,9 @@ $('svg').addEventListener('pointerdown',function(e){var g=e.target.closest&&e.ta
 window.addEventListener('pointermove',function(e){if(!drag)return;var p=toSvg(e);
  if(drag.t==='c'){var c=S.placed[drag.k];c.x=Math.min(S.len,Math.max(0,p.x));c.d=Math.min(S.dep,Math.max(0,p.y));drawCorals();showDetail();showList()}
  else{S.lx[drag.i]=Math.min(S.len,Math.max(0,p.x));S.gd=false;if(!drag.raf)drag.raf=requestAnimationFrame(function(){if(drag){drag.raf=0;drawHeat();drawCorals();showDetail();showList()}})}});
-window.addEventListener('pointerup',function(){if(!drag)return;var wasL=drag.t==='l';drag=null;save();if(wasL){fields();render()}});
+function endDrag(){if(!drag)return;var wasL=drag.t==='l';drag=null;save();if(wasL){fields();render()}}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
 // ---------- backup and restore ----------
 function snapshot(){return{app:'reef-coral-planner',version:1,settings:{gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.gd?null:S.lx,ov:S.ov},corals:S.placed.map(function(c){return{name:C[c.j][0],x:+(+c.x).toFixed(1),d:+(+c.d).toFixed(1)}})}}
 function bmsg(t){$('bm').textContent=t}
@@ -334,15 +337,15 @@ $('br').onclick=function(){var o;try{o=JSON.parse($('bt').value)}catch(e){bmsg('
  S.placed=placed;sel=-1;save();render();fillAdd();
  bmsg('Restored '+placed.length+(placed.length===1?' coral':' corals')+' and your settings.'+(skip?' Skipped '+skip+' that could not be read.':'')+' Select Undo above to bring back your previous layout.')};
 // photo (IndexedDB)
-function dbOpen(){return new Promise(function(r){try{var q=indexedDB.open('reef-planner',1);q.onupgradeneeded=function(){q.result.createObjectStore('b')};q.onsuccess=function(){db=q.result;r()};q.onerror=function(){r()}}catch(e){r()}})}
-function dbGet(){return new Promise(function(r){if(!db)return r(null);try{var q=db.transaction('b').objectStore('b').get('bg');q.onsuccess=function(){r(q.result||null)};q.onerror=function(){r(null)}}catch(e){r(null)}})}
-function dbSet(v){return new Promise(function(r){if(!db)return r(false);try{var tx=db.transaction('b','readwrite'),s=tx.objectStore('b');if(v)s.put(v,'bg');else s.delete('bg');tx.oncomplete=function(){r(true)};tx.onerror=tx.onabort=function(){r(false)}}catch(e){r(false)}})}
+function dbOpen(){return new Promise(function(resolve,reject){try{var q=indexedDB.open('reef-planner',1);q.onupgradeneeded=function(){if(!q.result.objectStoreNames.contains('b'))q.result.createObjectStore('b')};q.onsuccess=function(){db=q.result;try{dbAdapter=ReefStorageCore.createIndexedDbAdapter(db);resolve()}catch(e){reject(e)}};q.onerror=function(){reject(q.error||new Error('Could not open planner photo storage.'))};q.onblocked=function(){reject(new Error('Planner photo storage is blocked by another open tab.'))}}catch(e){reject(e)}})}
+function dbGet(){if(!dbAdapter)return Promise.reject(new Error('Planner photo storage is not available.'));return dbAdapter.get('b','bg')}
+function dbSet(v){if(!dbAdapter)return Promise.reject(new Error('Planner photo storage is not available.'));return v?dbAdapter.put('b',v,'bg'):dbAdapter.delete('b')}
 function shrink(file){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=function(){URL.revokeObjectURL(u);rej()};im.src=u})}
-$('bgf').addEventListener('change',function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){S.bg=d;return dbSet(d)}).then(function(){render();msg('Photo added. It is stretched to fit the tank area, so it should be a straight-on front photo cropped to exactly the aquarium (inside of the glass, water surface to base). If the corals or lights look out of line, crop it more closely and add it again, and check the length and depth boxes match your tank.')}).catch(function(){msg('Couldn’t use that photo. Try a different image.')});this.value=''});
-$('bgr').onclick=function(){S.bg=null;dbSet(null);render();msg('Photo removed.')};
+$('bgf').addEventListener('change',function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){return dbSet(d).then(function(){S.bg=d;render();msg('Photo added. It is stretched to fit the tank area, so it should be a straight-on front photo cropped to exactly the aquarium (inside of the glass, water surface to base). If the corals or lights look out of line, crop it more closely and add it again, and check the length and depth boxes match your tank.')})}).catch(function(e){msg('Could not save the tank photo: '+e.message)});this.value=''});
+$('bgr').onclick=function(){dbSet(null).then(function(){S.bg=null;render();msg('Photo removed.')}).catch(function(e){msg('Could not remove the tank photo: '+e.message)})};
 // start
 setup();loadPlan();fillAdd();render();
-dbOpen().then(dbGet).then(function(d){if(d){S.bg=d;render()}});
+dbOpen().then(dbGet).then(function(d){if(d){S.bg=safePhoto(d);render()}}).catch(function(e){msg('Tank photo storage is unavailable: '+e.message)});
 })();
 </script>
 <script src="pwa-register.js"></script>

@@ -42,14 +42,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:
 </div>
 <p id="msg" role="status"></p>
 </main>
+<script src="reef-data-transfer-core.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 function MSG(t){$('msg').textContent=t}
-var LOCAL=['reef-log','reef-tank','rc-prod','rc-vol','fav','own','vr','lt','reefdata','cph','reef-plan','fish-own','inv-own'];
+var LOCAL=['reef-log','reef-tank','reef-charts','reef-view','reef-units','rc-prod','rc-vol','fav','own','vr','lt','reefdata','cph','reef-plan','fish-own','inv-own'];
 var IDB=[{n:'coralprefs',s:'s',keys:['data']},{n:'reef-planner',s:'b',keys:['bg']},{n:'reef-fish',s:'p',keyed:true},{n:'reef-inverts',s:'p',keyed:true}];
 var SALT=['sal','temp','ph','alk','ca','mg','no3','po4','nh3','no2'];
-function ours(k){return LOCAL.indexOf(k)>=0||/^(reef-|rc-|fish-|inv-)/.test(k)}
+function ours(k){return LOCAL.indexOf(k)>=0}
 function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function stamp(){return localDay()}
 function req(r){return new Promise(function(res,rej){r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
@@ -66,30 +67,56 @@ function count(x){var log=[],cph={};try{log=JSON.parse(x.local['reef-log']||'[]'
 $('dl').onclick=async function(){try{var x=await makeExport();save('reef-tools-data-'+stamp()+'.json',x);MSG('Downloaded reef-tools-data-'+stamp()+'.json. Keep it somewhere safe.')}catch(e){MSG('Could not create the file: '+e.message)}};
 (async function(){try{var x=await makeExport();$('sum').textContent='This browser has: '+count(x).join(', ')+'.'}catch(e){$('sum').textContent='Could not check this browser’s data.'}})();
 function fromHtml(t){var doc=new DOMParser().parseFromString(t,'text/html'),e=doc.getElementById('emb');if(!e)return null;try{return JSON.parse(e.textContent)}catch(x){return null}}
-function mergeLog(list){var add=[];list.forEach(function(e){if(!e||typeof e.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.d)||!e.v||typeof e.v!=='object')return;var v={};SALT.forEach(function(k){var n=parseFloat(e.v[k]);if(isFinite(n))v[k]=n});if(Object.keys(v).length)add.push({d:e.d,v:v})});
+function writeLocalBatch(values){
+ var before={},keys=Object.keys(values),written=[];
+ keys.forEach(function(k){before[k]=localStorage.getItem(k)});
+ try{keys.forEach(function(k){localStorage.setItem(k,values[k]);written.push(k)})}
+ catch(e){var rollbackErrors=[];written.forEach(function(k){try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(x){rollbackErrors.push(k)}});
+  throw new Error('Storage failed while importing. '+(rollbackErrors.length?'Rollback was incomplete for: '+rollbackErrors.join(', ')+'.':'Previous values were restored.')+' '+(e&&e.message?e.message:'Storage error'))}
+}
+function validDayKey(d){if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;var p=d.split('-').map(Number),t=new Date(Date.UTC(p[0],p[1]-1,p[2]));return t.getUTCFullYear()===p[0]&&t.getUTCMonth()===p[1]-1&&t.getUTCDate()===p[2]}\nfunction mergeLog(list){if(!Array.isArray(list)){MSG('No readings were found in that file.');return}var add=[];list.forEach(function(e){if(!e||!validDayKey(e.d)||!e.v||typeof e.v!=='object'||Array.isArray(e.v))return;var v={};SALT.forEach(function(k){var n=Number(e.v[k]);if(e.v[k]!==''&&e.v[k]!==null&&isFinite(n))v[k]=n});if(Object.keys(v).length)add.push({d:e.d,v:v})});
  if(!add.length){MSG('No readings were found in that file.');return}
- var cur=[];try{cur=JSON.parse(localStorage.getItem('reef-log')||'[]')}catch(e){}
+ var cur;try{cur=JSON.parse(localStorage.getItem('reef-log')||'[]')}catch(e){throw new Error('Existing Water Tracker data is malformed; nothing was imported.')}
+ if(!Array.isArray(cur))throw new Error('Existing Water Tracker data is invalid; nothing was imported.');
  var ds={};add.forEach(function(e){ds[e.d]=1});
- localStorage.setItem('reef-log',JSON.stringify(cur.filter(function(e){return !ds[e.d]}).concat(add)));
+ writeLocalBatch({'reef-log':JSON.stringify(cur.filter(function(e){return !e||!ds[e.d]}).concat(add))});
  MSG('Imported '+add.length+' saved day(s) into the Water Tracker. Days with the same date were replaced.')}
 function mergeOwned(key,names,label){if(!Array.isArray(names)){MSG('No owned list was found in that file.');return}
- var cur={};try{cur=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
- var n=0;names.forEach(function(x){if(typeof x==='string'){cur[x]=1;n++}});
- localStorage.setItem(key,JSON.stringify(cur));MSG('Imported '+n+' owned '+label+'. Reload the page to see them.')}
-function applyCoral(s){s.t=Date.now();localStorage.setItem('fav',JSON.stringify(s.fav||{}));localStorage.setItem('own',JSON.stringify(s.own||{}));localStorage.setItem('vr',JSON.stringify(s.vr||{}));if(s.L)localStorage.setItem('lt',JSON.stringify(s.L));localStorage.setItem('reefdata',JSON.stringify(s));MSG('Imported Coral Guide selections. This older file has no photos.')}
-async function importFull(o){
- save('reef-tools-data-before-import-'+stamp()+'.json',await makeExport());
+ var cur;try{cur=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){throw new Error('Existing owned data is malformed; nothing was imported.')}
+ if(!cur||typeof cur!=='object'||Array.isArray(cur))throw new Error('Existing owned data is invalid; nothing was imported.');
+ var n=0;names.forEach(function(x){if(typeof x==='string'&&x.length&&x.length<=200&&x!=='__proto__'&&x!=='prototype'&&x!=='constructor'){Object.defineProperty(cur,x,{value:1,writable:true,enumerable:true,configurable:true});n++}});
+ writeLocalBatch({[key]:JSON.stringify(cur)});MSG('Imported '+n+' owned '+label+'. Reload the page to see them.')}
+function applyCoral(s){
+ if(!s||typeof s!=='object'||Array.isArray(s)||!s.fav||typeof s.fav!=='object'||Array.isArray(s.fav)||!s.own||typeof s.own!=='object'||Array.isArray(s.own)||!s.vr||typeof s.vr!=='object'||Array.isArray(s.vr)||(s.L!==undefined&&(!s.L||typeof s.L!=='object'||Array.isArray(s.L)))){throw new Error('Coral Guide backup structure is invalid; nothing was imported.')}
+ var layout=s.L;
+ if(!layout){try{layout=JSON.parse(localStorage.getItem('lt')||'null')}catch(e){layout=null}}
+ if(!layout||typeof layout!=='object'||Array.isArray(layout))layout={i:-1,n:1,pct:100,len:122,wid:61,cm:61,par:300,h:-1};
+ var stamp=Date.now(),data={v:1,t:stamp,fav:s.fav,own:s.own,vr:s.vr,L:layout},values;
+ try{values={fav:JSON.stringify(s.fav),own:JSON.stringify(s.own),vr:JSON.stringify(s.vr),lt:JSON.stringify(layout),reefdata:JSON.stringify(data)}}catch(e){throw new Error('Coral Guide backup could not be encoded; nothing was imported.')}
+ writeLocalBatch(values);MSG('Imported Coral Guide selections. This older file has no photos.')}
+
+function validateFull(o){return ReefDataTransferCore.validateFull(o,LOCAL,IDB,ours)}
+function writeLocal(data){
  for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(ours(k))localStorage.removeItem(k)}
- var skipped=0,L=o.local||{};
- Object.keys(L).forEach(function(k){if(!ours(k)||typeof L[k]!=='string'){skipped++;return}try{localStorage.setItem(k,L[k])}catch(e){skipped++}});
- var I=o.idb||{};
- for(var d of IDB){var src=I[d.n];if(!src)continue;var db=await openDb(d);
-  try{var tx=db.transaction(d.s,'readwrite'),st=tx.objectStore(d.s);
-   if(d.keyed){st.clear();(src.all||[]).forEach(function(r){if(r&&r.id)st.put(r)})}
-   else{d.keys.forEach(function(q){if(src[q]!==undefined)st.put(src[q],q);else st.delete(q)})}
-   await txDone(tx)}
-  finally{db.close()}}
- return skipped}
+ Object.keys(data||{}).forEach(function(k){localStorage.setItem(k,data[k])});
+}
+async function writeIdb(data){
+ for(var d of IDB){var src=data[d.n],db=await openDb(d);
+  try{var tx=db.transaction(d.s,'readwrite'),st=tx.objectStore(d.s);st.clear();
+   if(d.keyed){src.all.forEach(function(v){st.put(v)})}
+   else{d.keys.forEach(function(k){if(src[k]!==undefined)st.put(src[k],k)})}
+   await txDone(tx)
+  }finally{db.close()}
+ }
+}
+async function importFull(o){
+ validateFull(o);
+ var before=await makeExport();
+ // Preserve the pre-import data as a separate file before any destructive writes.
+ save('reef-tools-data-before-import-'+stamp()+'.json',before);
+ await ReefDataTransferCore.restoreWithRollback(o,before,{writeLocal:writeLocal,writeIdb:writeIdb});
+ return {skipped:0};
+}
 async function handle(txt,name){
  var o=/^\s*</.test(txt)?fromHtml(txt):null;
  if(!o){try{o=JSON.parse(txt)}catch(e){}}
@@ -97,8 +124,8 @@ async function handle(txt,name){
  try{
   if(o.app==='reef-tools-data'){
    if(!confirm('Replace all Reef Tools data in this browser with '+name+'? A safety copy of your current data will be downloaded first.'))return;
-   var sk=await importFull(o);
-   MSG('Imported '+name+'.'+(sk?' '+sk+' item(s) could not be saved, possibly because the browser is full.':'')+' Reload the Reef Tools pages to see your data.');
+   await importFull(o);
+   MSG('Imported '+name+'. All included data was restored. A safety copy was downloaded first. Reload the Reef Tools pages to see your data.');
   }
   else if(Array.isArray(o)||o.app==='reef-water-tracker'||Array.isArray(o.log)) mergeLog(Array.isArray(o)?o:o.log);
   else if(o.app==='reef-fish-guide') mergeOwned('fish-own',o.owned,'fish');
@@ -106,7 +133,7 @@ async function handle(txt,name){
   else if(o.app==='reef-coral-planner') MSG('This is a Coral Planner backup. Restore it on the Coral Planner page with its own Restore backup button.');
   else if(o.fav!==undefined&&o.own!==undefined) applyCoral(o);
   else MSG('That file was not recognised.');
- }catch(e){MSG('Import failed: '+e.message+'. If a safety copy was downloaded, your data from before the attempt is in that file.')}
+ }catch(e){MSG('Import failed: '+e.message)}
 }
 $('imp').onclick=function(){$('file').click()};
 $('file').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){handle(String(r.result),f.name)};r.readAsText(f)};

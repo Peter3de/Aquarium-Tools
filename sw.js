@@ -1,7 +1,8 @@
-const CACHE = 'reef-tools-v3';
+const CACHE = 'reef-tools-v46';
 const CORE = [
   './',
   './index.html',
+  './reef-tools.html',
   './reef-water-tracker.html',
   './reef-water-chemistry.html',
   './reef-coral-guide.html',
@@ -9,15 +10,22 @@ const CORE = [
   './reef-fish-guide.html',
   './reef-invert-guide.html',
   './reef-data-transfer.html',
+  './reef-data-transfer-core.js',
+  './reef-storage-core.js',
   './how-to-use.html',
   './manifest.json',
   './pwa-register.js',
+  './reef-calculation-engine.js',
+  './reef-calculation-tests.js',
+  './reef-par-sources.json',
+  './reef-chemistry-sources.json',
+  './reef-content-review.json',
   './fonts/Figtree.ttf',
   './fonts/BricolageGrotesque.ttf',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-512-maskable.png',
-  './apple-touch-icon.png'
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
+  './icons/apple-touch-icon.png',
   './reef-theme.css',
 ];
 
