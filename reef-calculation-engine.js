@@ -11,15 +11,18 @@
  'Magnesium chloride hexahydrate (food or lab grade)':.00836,'Magnesium sulfate heptahydrate (food or lab grade)':.01014,
  'Red Sea Reef Foundation C (liquid)':.01,'Red Sea Reef Foundation C (powder)':.006,'Seachem Reef Advantage Magnesium (powder)':.0125
  };
- function maxDailyIncrease(k,name){return k==='mg'&&/Seachem Reef Advantage Magnesium/i.test(name||'')?25:(PARAMETER_DAILY_LIMITS[k]||0)}
+ function maxDailyIncrease(k,name){if(!Object.prototype.hasOwnProperty.call(PARAMETER_DAILY_LIMITS,k))return 0;return k==='mg'&&/Seachem Reef Advantage Magnesium/i.test(name||'')?25:PARAMETER_DAILY_LIMITS[k]}
  function planDose(k,delta,litres,name){
-  if(!PURE_FACTORS[k]||!Number.isFinite(delta)||delta<0||!Number.isFinite(litres)||litres<=0)throw new Error('A valid parameter, non-negative change and positive system volume are required.');
-  const factor=PRODUCT_FACTORS[name]||PURE_FACTORS[k],unit=PRODUCT_FACTORS[name]?(/liquid/i.test(name)?'mL':'g'):'g',limit=maxDailyIncrease(k,name),days=Math.max(1,Math.ceil(delta/limit-1e-9)),total=delta*litres*factor;
+  if(!Object.prototype.hasOwnProperty.call(PURE_FACTORS,k)||!Number.isFinite(delta)||delta<0||!Number.isFinite(litres)||litres<=0)throw new Error('A valid parameter, non-negative change and positive system volume are required.');
+  if(name!=null&&name!==''&&!Object.prototype.hasOwnProperty.call(PRODUCT_FACTORS,name))throw new Error('Unknown dosing product. Select a recognised product or leave the product blank for the pure-compound estimate.');
+  const hasProduct=Object.prototype.hasOwnProperty.call(PRODUCT_FACTORS,name),factor=hasProduct?PRODUCT_FACTORS[name]:PURE_FACTORS[k],unit=hasProduct&&/liquid/i.test(name)?'mL':'g',limit=maxDailyIncrease(k,name);
+  if(!(limit>0))throw new Error('No safe planning limit is defined for this parameter.');
+  const days=Math.max(1,Math.ceil(delta/limit-1e-9)),total=delta*litres*factor;
   return {days,total,perDay:total/days,maxIncrease:limit,factor,unit};
  }
  function waterChangePlan(current,target,newWater,maxDaily,tolerance,maxChanges){
-  const max=maxChanges||10,steps=[];let value=current;
-  if(![current,target,newWater,maxDaily,tolerance].every(Number.isFinite)||maxDaily<=0||tolerance<0)throw new Error('Invalid water-change inputs.');
+  const max=maxChanges==null?10:maxChanges,steps=[];let value=current;
+  if(![current,target,newWater,maxDaily,tolerance].every(Number.isFinite)||current<0||target<0||newWater<0||maxDaily<=0||tolerance<0||!Number.isInteger(max)||max<=0)throw new Error('Invalid water-change inputs.');
   if(current<=target+tolerance)return Object.assign(steps,{reached:true,finalValue:current});
   if(newWater>target+tolerance||newWater>=current)return Object.assign(steps,{reached:false,finalValue:current,reason:'replacement-water-cannot-reach-target'});
   while(value-target>tolerance&&steps.length<max){const gradient=value-newWater,rawFraction=Math.min(.25,maxDaily/gradient,(value-target)/gradient),fraction=Math.floor(rawFraction*1e6)/1e6;if(!(fraction>0))break;steps.push(fraction);value-=gradient*fraction}
