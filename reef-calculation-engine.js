@@ -11,10 +11,19 @@
  'Magnesium chloride hexahydrate (food or lab grade)':.00836,'Magnesium sulfate heptahydrate (food or lab grade)':.01014,
  'Red Sea Reef Foundation C (liquid)':.01,'Red Sea Reef Foundation C (powder)':.006,'Seachem Reef Advantage Magnesium (powder)':.0125
  };
+ const PRODUCT_PARAMETERS={
+  'Sodium bicarbonate (food or lab grade)':'alk','Sodium carbonate, anhydrous (food or lab grade)':'alk',
+  'Red Sea Reef Foundation B (liquid)':'alk','Red Sea Reef Foundation B (powder)':'alk','Seachem Reef Builder (powder)':'alk',
+  'Calcium chloride dihydrate (food or lab grade)':'ca','Calcium chloride anhydrous (food or lab grade)':'ca',
+  'Red Sea Reef Foundation A (liquid)':'ca','Red Sea Reef Foundation A (powder)':'ca','Seachem Reef Advantage Calcium (powder)':'ca',
+  'Magnesium chloride hexahydrate (food or lab grade)':'mg','Magnesium sulfate heptahydrate (food or lab grade)':'mg',
+  'Red Sea Reef Foundation C (liquid)':'mg','Red Sea Reef Foundation C (powder)':'mg','Seachem Reef Advantage Magnesium (powder)':'mg'
+ };
  function maxDailyIncrease(k,name){if(!Object.prototype.hasOwnProperty.call(PARAMETER_DAILY_LIMITS,k))return 0;return k==='mg'&&/Seachem Reef Advantage Magnesium/i.test(name||'')?25:PARAMETER_DAILY_LIMITS[k]}
  function planDose(k,delta,litres,name){
   if(!Object.prototype.hasOwnProperty.call(PURE_FACTORS,k)||!Number.isFinite(delta)||delta<0||!Number.isFinite(litres)||litres<=0)throw new Error('A valid parameter, non-negative change and positive system volume are required.');
   if(name!=null&&name!==''&&!Object.prototype.hasOwnProperty.call(PRODUCT_FACTORS,name))throw new Error('Unknown dosing product. Select a recognised product or leave the product blank for the pure-compound estimate.');
+  if(name!=null&&name!==''&&PRODUCT_PARAMETERS[name]!==k)throw new Error('The selected dosing product is not compatible with this parameter.');
   const hasProduct=Object.prototype.hasOwnProperty.call(PRODUCT_FACTORS,name),factor=hasProduct?PRODUCT_FACTORS[name]:PURE_FACTORS[k],unit=hasProduct&&/liquid/i.test(name)?'mL':'g',limit=maxDailyIncrease(k,name);
   if(!(limit>0))throw new Error('No safe planning limit is defined for this parameter.');
   const days=Math.max(1,Math.ceil(delta/limit-1e-9)),total=delta*litres*factor;
@@ -40,6 +49,6 @@
   tests.push({name:'Water change reports completion',pass:typeof wc.reached==='boolean',actual:wc.reached,expected:'boolean'});
   return {passed:tests.filter(t=>t.pass).length,failed:tests.filter(t=>!t.pass).length,tests};
  }
- root.ReefCalc={version:'1.0.0',PURE_FACTORS,PARAMETER_DAILY_LIMITS,PRODUCT_FACTORS,maxDailyIncrease,planDose,waterChangePlan,runSelfTests};
+ root.ReefCalc={version:'1.0.0',PURE_FACTORS,PARAMETER_DAILY_LIMITS,PRODUCT_FACTORS,PRODUCT_PARAMETERS,maxDailyIncrease,planDose,waterChangePlan,runSelfTests};
  if(typeof module!=='undefined'&&module.exports)module.exports=root.ReefCalc;
 })(typeof window!=='undefined'?window:globalThis);
