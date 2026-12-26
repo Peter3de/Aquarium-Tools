@@ -19,6 +19,11 @@
  ok('Powder product unit is g',powder.unit==='g',powder.unit,'g');
  let threw=false;try{ReefCalc.planDose('unknown',1,100,'x')}catch(e){threw=true}
  ok('Reject unknown parameter',threw);
+ threw=false;try{ReefCalc.planDose('ca',1,100,'Not a real product')}catch(e){threw=true}
+ ok('Reject unknown product with otherwise valid inputs',threw);
+ const pure=ReefCalc.planDose('ca',0,100,'');
+ eq('Zero-change pure estimate remains zero',pure.total,0);
+ ok('Zero-change estimate has one planning day',pure.days===1,pure.days,1);
  threw=false;try{ReefCalc.planDose('ca',-1,100,'x')}catch(e){threw=true}
  ok('Reject negative dose change',threw);
  threw=false;try{ReefCalc.planDose('ca',1,0,'x')}catch(e){threw=true}
