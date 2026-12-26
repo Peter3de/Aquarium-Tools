@@ -21,6 +21,8 @@
  ok('Reject unknown parameter',threw);
  threw=false;try{ReefCalc.planDose('ca',1,100,'Not a real product')}catch(e){threw=true}
  ok('Reject unknown product with otherwise valid inputs',threw);
+ threw=false;try{ReefCalc.planDose('ca',1,100,'Red Sea Reef Foundation B (liquid)')}catch(e){threw=true}
+ ok('Reject product selected for the wrong parameter',threw);
  const pure=ReefCalc.planDose('ca',0,100,'');
  eq('Zero-change pure estimate remains zero',pure.total,0);
  ok('Zero-change estimate has one planning day',pure.days===1,pure.days,1);
