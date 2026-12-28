@@ -19,7 +19,10 @@ on:
       - 'reef-tools.html'
       - 'sw.js'
       - '.github/workflows/data-transfer-tests.yml'
-  pull_request:\n    paths:\n      - 'reef-calculation-engine.js'\n      - 'reef-calculation-tests.js'\n
+  pull_request:
+    paths:
+      - 'reef-calculation-engine.js'
+      - 'reef-calculation-tests.js'
       - 'reef-data-transfer-core.js'
       - 'reef-data-transfer-tests.js'
       - 'reef-storage-core.js'
