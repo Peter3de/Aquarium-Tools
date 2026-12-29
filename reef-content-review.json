@@ -4,11 +4,11 @@
   "policy": "Do not mark a species record reviewed until its taxonomy, adult size, minimum tank guidance, diet, behaviour/compatibility, and husbandry claims have been checked against appropriate sources. Record source URLs, access date, and reviewer for each claim group.",
   "summary": {
     "corals": 42,
-    "fish": 30,
+    "fish": 49,
     "inverts": 18,
-    "total": 90,
+    "total": 109,
     "reviewed": 0,
-    "pending": 90
+    "pending": 109
   },
   "records": [
     {
@@ -1889,6 +1889,405 @@
       "sources": [],
       "lastReviewed": null,
       "reviewNotes": "Species-specific care claims have not yet been individually checked against and linked to primary or specialist sources.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-031",
+      "page": "reef-fish-guide.html",
+      "commonName": "Kole yellow-eye tang",
+      "scientificName": "Ctenochaetus strigosus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-032",
+      "page": "reef-fish-guide.html",
+      "commonName": "Tomini tang",
+      "scientificName": "Ctenochaetus tominiensis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-033",
+      "page": "reef-fish-guide.html",
+      "commonName": "Scopas tang",
+      "scientificName": "Zebrasoma scopas",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-034",
+      "page": "reef-fish-guide.html",
+      "commonName": "Sailfin tang",
+      "scientificName": "Zebrasoma veliferum",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-035",
+      "page": "reef-fish-guide.html",
+      "commonName": "Powder blue tang",
+      "scientificName": "Acanthurus leucosternon",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-036",
+      "page": "reef-fish-guide.html",
+      "commonName": "Powder brown tang",
+      "scientificName": "Acanthurus japonicus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-037",
+      "page": "reef-fish-guide.html",
+      "commonName": "Naso tang",
+      "scientificName": "Naso lituratus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-038",
+      "page": "reef-fish-guide.html",
+      "commonName": "Achilles tang",
+      "scientificName": "Acanthurus achilles",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-039",
+      "page": "reef-fish-guide.html",
+      "commonName": "Gem tang",
+      "scientificName": "Zebrasoma gemmatum",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-040",
+      "page": "reef-fish-guide.html",
+      "commonName": "Emperor angelfish",
+      "scientificName": "Pomacanthus imperator",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-041",
+      "page": "reef-fish-guide.html",
+      "commonName": "Regal angelfish",
+      "scientificName": "Pygoplites diacanthus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-042",
+      "page": "reef-fish-guide.html",
+      "commonName": "Majestic angelfish",
+      "scientificName": "Pomacanthus navarchus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-043",
+      "page": "reef-fish-guide.html",
+      "commonName": "Blueface angelfish",
+      "scientificName": "Pomacanthus xanthometopon",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-044",
+      "page": "reef-fish-guide.html",
+      "commonName": "French angelfish",
+      "scientificName": "Pomacanthus paru",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-045",
+      "page": "reef-fish-guide.html",
+      "commonName": "Bicolor angelfish",
+      "scientificName": "Centropyge bicolor",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-046",
+      "page": "reef-fish-guide.html",
+      "commonName": "Potter’s angelfish",
+      "scientificName": "Centropyge potteri",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-047",
+      "page": "reef-fish-guide.html",
+      "commonName": "Rusty angelfish",
+      "scientificName": "Centropyge ferrugata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-048",
+      "page": "reef-fish-guide.html",
+      "commonName": "Multicolor angelfish",
+      "scientificName": "Centropyge multicolor",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-049",
+      "page": "reef-fish-guide.html",
+      "commonName": "Watanabei angelfish",
+      "scientificName": "Genicanthus watanabei",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
       "reviewer": null,
       "nextReviewDue": null,
       "claimGroups": {
