@@ -5,10 +5,10 @@
   "summary": {
     "corals": 42,
     "fish": 63,
-    "inverts": 18,
-    "total": 123,
+    "inverts": 28,
+    "total": 133,
     "reviewed": 0,
-    "pending": 123
+    "pending": 133
   },
   "records": [
     {
@@ -2582,6 +2582,216 @@
       "sources": [],
       "lastReviewed": null,
       "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-019",
+      "page": "reef-invert-guide.html",
+      "commonName": "Common brittle star",
+      "scientificName": "Ophiocoma spp.",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-020",
+      "page": "reef-invert-guide.html",
+      "commonName": "Tiger serpent star",
+      "scientificName": "Ophiolepis superba",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-021",
+      "page": "reef-invert-guide.html",
+      "commonName": "Red Fromia sea star",
+      "scientificName": "Fromia milleporella",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-022",
+      "page": "reef-invert-guide.html",
+      "commonName": "Blue Linckia sea star",
+      "scientificName": "Linckia laevigata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-023",
+      "page": "reef-invert-guide.html",
+      "commonName": "Chocolate chip sea star",
+      "scientificName": "Protoreaster nodosus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-024",
+      "page": "reef-invert-guide.html",
+      "commonName": "Green brittle star",
+      "scientificName": "Ophiarachna incrassata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-025",
+      "page": "reef-invert-guide.html",
+      "commonName": "Peacock mantis shrimp",
+      "scientificName": "Odontodactylus scyllarus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-026",
+      "page": "reef-invert-guide.html",
+      "commonName": "Green mantis shrimp",
+      "scientificName": "Gonodactylellus viridis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-027",
+      "page": "reef-invert-guide.html",
+      "commonName": "Caribbean rock mantis shrimp",
+      "scientificName": "Neogonodactylus wennerae",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "invert-028",
+      "page": "reef-invert-guide.html",
+      "commonName": "Zebra mantis shrimp",
+      "scientificName": "Lysiosquillina maculata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New sea star or mantis shrimp entry. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual species-level review before being marked verified.",
       "reviewer": null,
       "nextReviewDue": null,
       "claimGroups": {
