@@ -4,11 +4,11 @@
   "policy": "Do not mark a species record reviewed until its taxonomy, adult size, minimum tank guidance, diet, behaviour/compatibility, and husbandry claims have been checked against appropriate sources. Record source URLs, access date, and reviewer for each claim group.",
   "summary": {
     "corals": 42,
-    "fish": 49,
+    "fish": 63,
     "inverts": 18,
-    "total": 109,
+    "total": 123,
     "reviewed": 0,
-    "pending": 109
+    "pending": 123
   },
   "records": [
     {
@@ -2288,6 +2288,300 @@
       "sources": [],
       "lastReviewed": null,
       "reviewNotes": "New species entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour and compatibility claims still require individual source review.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-050",
+      "page": "reef-fish-guide.html",
+      "commonName": "McCosker’s flasher wrasse",
+      "scientificName": "Paracheilinus mccoskeri",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-051",
+      "page": "reef-fish-guide.html",
+      "commonName": "Filamented flasher wrasse",
+      "scientificName": "Paracheilinus filamentosus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-052",
+      "page": "reef-fish-guide.html",
+      "commonName": "Lubbock’s fairy wrasse",
+      "scientificName": "Cirrhilabrus lubbocki",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-053",
+      "page": "reef-fish-guide.html",
+      "commonName": "Exquisite fairy wrasse",
+      "scientificName": "Cirrhilabrus exquisitus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-054",
+      "page": "reef-fish-guide.html",
+      "commonName": "Scott’s fairy wrasse",
+      "scientificName": "Cirrhilabrus scottorum",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-055",
+      "page": "reef-fish-guide.html",
+      "commonName": "Melanurus wrasse",
+      "scientificName": "Halichoeres melanurus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-056",
+      "page": "reef-fish-guide.html",
+      "commonName": "Radiant wrasse",
+      "scientificName": "Halichoeres iridis",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-057",
+      "page": "reef-fish-guide.html",
+      "commonName": "Ornate leopard wrasse",
+      "scientificName": "Macropharyngodon ornatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-058",
+      "page": "reef-fish-guide.html",
+      "commonName": "Blue star leopard wrasse",
+      "scientificName": "Macropharyngodon bipartitus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-059",
+      "page": "reef-fish-guide.html",
+      "commonName": "Yellow band possum wrasse",
+      "scientificName": "Wetmorella nigropinnata",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-060",
+      "page": "reef-fish-guide.html",
+      "commonName": "Pink-streaked wrasse",
+      "scientificName": "Pseudocheilinops ataenia",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-061",
+      "page": "reef-fish-guide.html",
+      "commonName": "Mystery wrasse",
+      "scientificName": "Pseudocheilinus ocellatus",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-062",
+      "page": "reef-fish-guide.html",
+      "commonName": "Eightline wrasse",
+      "scientificName": "Pseudocheilinus octotaenia",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "fish-063",
+      "page": "reef-fish-guide.html",
+      "commonName": "Birdnose wrasse",
+      "scientificName": "Gomphosus varius",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "New wrasse entry. Species-specific taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source review before publication as verified guidance.",
       "reviewer": null,
       "nextReviewDue": null,
       "claimGroups": {
