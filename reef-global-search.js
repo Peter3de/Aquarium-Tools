@@ -27,6 +27,7 @@ var css=`
 #reef-gs-results b{display:block;font-weight:800}
 #reef-gs-results small{display:block;color:var(--ac,#d6226f);font-size:12px;margin:2px 0 3px}
 #reef-gs-results span{display:block;color:var(--mu,#51708f);font-size:13px}
+mark.reef-search-hit{background:#ffe36e;color:#17202a;border-radius:3px;padding:0 .08em;box-shadow:0 0 0 1px #e5bd36}
 @media(max-width:600px){#reef-gs-launch{right:12px;bottom:12px}#reef-gs-panel{right:8px;bottom:66px;width:calc(100vw - 16px);max-height:75vh}}
 `;
 var style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
