@@ -278,7 +278,7 @@ function advice(k){var c=S.placed[k],j=c.j,p=parAt(c.x,c.d),st=stat(j,p),r=PP[j]
  return t}
 function showDetail(){var el=$('detail');if(sel<0||!S.placed[sel]){el.innerHTML='<h3>Selected coral</h3><p>Add a coral, then drag it into place. Select a coral to see advice for that spot.</p>';return}
  var c=S.placed[sel],cc=C[c.j],p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(sel);
- var h='<h3>'+esc(cc[0])+'</h3><p class="sci">'+esc(cc[1])+' · '+esc(cc[2])+'</p><dl><dt>Position</dt><dd>'+Math.round(c.x)+' cm from the left, '+Math.round(c.d)+' cm down</dd><dt>Estimated light here</dt><dd>about '+Math.round(p)+' PAR ('+st.t.toLowerCase()+')</dd><dt>Needs</dt><dd>'+PP[c.j][0]+'–'+PP[c.j][1]+' PAR</dd><dt>Flow</dt><dd>'+esc(cc[8])+'</dd></dl><p>'+advice(sel)+'</p>';
+ var h='<h3>'+esc(cc[0])+'</h3><p class="sci">'+esc(cc[1])+' · '+esc(cc[2])+'</p><dl><dt>Position</dt><dd>'+fmtLen(c.x)+' from the left, '+fmtLen(c.d)+' down</dd><dt>Estimated light here</dt><dd>about '+Math.round(p)+' PAR ('+st.t.toLowerCase()+')</dd><dt>Needs</dt><dd>'+PP[c.j][0]+'–'+PP[c.j][1]+' PAR</dd><dt>Flow</dt><dd>'+esc(cc[8])+'</dd></dl><p>'+advice(sel)+'</p>';
  if(nb.length)h+='<p><b>Too close:</b> '+nb.map(function(n){return esc(n.n)+' ('+fmtLen(n.dist)+' away, keep '+fmtLen(n.r)+' or more)'}).join('; ')+'.</p>';
  h+='<p class="mu">'+esc(N[CL[c.j]]||'')+'</p><div class="row"><button class="btn" id="rm" type="button">Remove this coral</button></div>';
  el.innerHTML=h;$('rm').onclick=function(){S.placed.splice(sel,1);sel=-1;save();render()}}
