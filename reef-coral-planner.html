@@ -288,7 +288,7 @@ function showList(){
  var h='<div class="w"><table><tr><th>Coral</th><th>Depth</th><th>From left</th><th>Estimated PAR</th><th>Status</th></tr>';
  S.placed.forEach(function(c,k){
   var p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(k).length;
-  h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+fmtLen(c.d)+'</td><td>'+fmtLen(c.x)+'</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb?', crowded':'')+'</td></tr>';
+  h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+fmtLen(c.d)+'</td><td>'+fmtLen(c.x)+'</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb ? ', crowded' : '')+'</td></tr>';
  });
  el.innerHTML=h+'</table></div>';
 }
