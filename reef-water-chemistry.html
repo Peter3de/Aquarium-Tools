@@ -32,6 +32,7 @@ main{max-width:900px;margin:0 auto;padding:16px}
 p{margin:0 0 8px}.mu{color:var(--mu);font-size:13px}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+#interactions{grid-template-columns:1fr}
 .grid .card{margin:0}
 .card b{color:var(--ac)}
 .w{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:4px 10px}
@@ -80,7 +81,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="card"><h3>A sensible diagnostic sequence</h3>
 <div class="flow"><span>Verify test & salinity</span><i>→</i><span>Assess each parameter</span><i>→</i><span>Check interactions</span><i>→</i><span>Investigate pH</span></div>
 <p class="mu">This is a troubleshooting sequence, not a mandatory dosing order. Confirm unusual results and consider the size and urgency of each deviation. Calcium and alkalinity can need independent correction; correct salinity errors before interpreting concentration readings.</p></div>
-<div class="grid">
+<div class="grid" id="interactions">
 <div class="card"><h3>Salinity: the baseline</h3><p>Calcium, magnesium and alkalinity are all concentrations, so they rise and fall with salinity. A tank at 38 ppt reads high on everything; one at 30 ppt reads low. Test salinity first. A 35 ppt seawater calibration standard corresponds to approximately SG 1.0264 (instrument reference conventions vary). Calibrate with a 35 ppt seawater standard rather than relying on RO/DI-only calibration, and prefer ppt when comparing readings from different instruments.</p><p>Evaporation removes only water, so top up with RODI and never salt water. Keep swings small: under 1 ppt (about 0.001 SG) per day.</p></div>
 <div class="card"><h3>Temperature: stability matters</h3><p>Many reef aquariums are maintained around 24–28 °C (75–82 °F), but suitable conditions depend on the species and the tank’s stability and oxygenation. Treat the ranges in the Tracker as practical starting targets, not universal biological limits. Avoid rapid swings, check heater and controller accuracy, and investigate repeated daily peaks or drops rather than chasing small fluctuations.</p></div>
 <div class="card"><h3>Magnesium: the stabiliser</h3><p>Magnesium helps inhibit unwanted calcium-carbonate precipitation. If it is low, precipitation may become more likely, especially when calcium and alkalinity are also elevated.</p><p>Natural seawater has a magnesium-to-calcium ratio close to 3:1, but this is a comparison rather than a strict target. Keep magnesium within a suitable range for your aquarium and test before dosing.</p></div>
