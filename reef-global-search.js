@@ -47,7 +47,8 @@ function highlightDoc(doc,q){
  if(!doc||!doc.body||!q)return 0;
  var terms=plain(q).toLowerCase().split(/\\s+/).filter(function(t){return t.length>1});
  if(!terms.length)return 0;
- var nf=(doc.defaultView&&doc.defaultView.NodeFilter)||window.NodeFilter;\n var walker=doc.createTreeWalker(doc.body,nf.SHOW_TEXT,{acceptNode:function(n){
+ var nf=(doc.defaultView&&doc.defaultView.NodeFilter)||window.NodeFilter;
+ var walker=doc.createTreeWalker(doc.body,nf.SHOW_TEXT,{acceptNode:function(n){
   var p=n.parentElement;if(!p||p.closest('script,style,textarea,input,select,button,mark,[contenteditable="true"]'))return nf.FILTER_REJECT;
   return terms.some(function(t){return n.nodeValue.toLowerCase().indexOf(t)>=0})?nf.FILTER_ACCEPT:nf.FILTER_REJECT;
  }});
