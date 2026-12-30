@@ -44,6 +44,9 @@ document.addEventListener('pointerdown',function(e){if(panel.classList.contains(
 function plain(s){return String(s||'').replace(/\\s+/g,' ').trim()}
 function extract(html,page){
  var doc=new DOMParser().parseFromString(html,'text/html');
+ var scriptText=Array.from(doc.querySelectorAll('script')).map(function(s){return s.textContent||''}).join(' ');
+ var literals=scriptText.match(/'(?:\\.|[^'\\\\])*'|"(?:\\.|[^"\\\\])*"/g)||[];
+ var dataText=literals.map(function(x){return x.slice(1,-1)}).filter(function(x){return x.length>2}).join(' · ');
  doc.querySelectorAll('script,style,nav,footer,noscript,svg,button,input,select,textarea').forEach(function(n){n.remove()});
  var title=plain(doc.querySelector('h1')&&doc.querySelector('h1').textContent)||page.title;
  var current=title,items=[];
@@ -53,8 +56,18 @@ function extract(html,page){
   if(el.closest('[hidden]'))return;
   items.push({page:page,text:t,section:current,title:title});
  });
+ if(dataText)items.push({page:page,text:dataText,section:'Species & care records',title:title,source:true});
  if(!items.length){var t=plain(doc.body.textContent);if(t)items.push({page:page,text:t.slice(0,900),section:title,title:title})}
  return items;
+}
+function makeSnippet(r,terms){
+ if(!r.source)return r.text.length>180?r.text.slice(0,177)+'…':r.text;
+ var lower=r.text.toLowerCase(),at=-1;
+ for(var i=0;i<terms.length;i++){at=lower.indexOf(terms[i]);if(at>=0)break}
+ if(at<0)return 'Species names and care details in this guide.';
+ var a=Math.max(0,at-65),b=Math.min(r.text.length,at+150);
+ var s=(a?'…':'')+r.text.slice(a,b).replace(/\\s+/g,' ').replace(/['"`\\[\\]{}]/g,' ').replace(/\\s*[,;·]\\s*/g,' · ').replace(/\\s+/g,' ').trim()+(b<r.text.length?'…':'');
+ return s;
 }
 function buildIndex(){
  if(index)return Promise.resolve(index);if(building)return building;
@@ -88,7 +101,7 @@ function search(q){
    var b=document.createElement('button');b.type='button';
    var title=document.createElement('b');title.textContent=r.section;
    var small=document.createElement('small');small.textContent=r.page.title;
-   var span=document.createElement('span');span.textContent=r.text.length>180?r.text.slice(0,177)+'…':r.text;
+   var span=document.createElement('span');span.textContent=makeSnippet(r,terms);
    b.append(title,small,span);
    b.addEventListener('click',function(){
     panel.classList.remove('open');launch.setAttribute('aria-expanded','false');
