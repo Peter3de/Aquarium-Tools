@@ -27,11 +27,14 @@
     color: #ffffff !important;
   }
 
-  /* Page headers: plain background on every page, no gradient */
+  /* Keep each page title and its search/filter controls visible while scrolling. */
   html body header {
-    position: static !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
     background: var(--bg) !important;
     color: var(--tx) !important;
     box-shadow: none !important;
+    border-bottom: 1px solid var(--ln);
   }
 }
