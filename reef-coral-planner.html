@@ -93,10 +93,10 @@ header{position:static}
 <main>
 <section class="rps" aria-label="Tank and lighting">
 <div class="rpg">
-<label>Tank length (cm)<input id="len" type="number" min="20" max="400" step="1"></label>
-<label>Water depth (cm)<input id="dep" type="number" min="15" max="150" step="1"></label>
+<label>Tank length (cm; results also show inches)<input id="len" type="number" min="20" max="400" step="1"></label>
+<label>Water depth (cm; results also show inches)<input id="dep" type="number" min="15" max="150" step="1"></label>
 <label>Number of lights<input id="nl" type="number" min="1" max="8" step="1"></label>
-<label>Light height above water (cm)<input id="hh" type="number" min="5" max="80" step="1"></label>
+<label>Light height above water (cm; results also show inches)<input id="hh" type="number" min="5" max="80" step="1"></label>
 <label>Light<select id="lsel"></select></label>
 <label id="pw">Intensity (%)<input id="pct" type="number" min="5" max="150" step="5"></label>
 <label id="mw">Surface PAR from your meter<input id="par" type="number" min="20" max="2000" step="10"></label>
@@ -203,7 +203,7 @@ var N={E:"Sweeper tentacles can reach about 10 cm (4 in) at night, and further f
 var K=.008,CUST=LT.length-1;
 var S={len:122,dep:61,n:2,H:24,li:CUST,pct:100,par:300,lx:null,placed:[],ov:55,gd:true,bg:null};
 var own={},undo=null,sel=-1,drag=null,db=null,dbAdapter=null,GL=null,reefLocal=ReefStorageCore.createLocalAdapter(localStorage);
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function safePhoto(s){return typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)?s:''}
+function fmtLen(v){return (Math.round(v*10)/10)+' cm ('+(Math.round(v/2.54*10)/10)+' in)'}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}function safePhoto(s){return typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s)?s:''}
 // ---------- Coral Guide settings ----------
 function readGuide(){try{var g=JSON.parse(localStorage.getItem('reefdata')||'null');return g&&typeof g==='object'?g:null}catch(e){return null}}
 function applyGuide(){GL=readGuide();own={};
@@ -273,18 +273,18 @@ function render(){clampAll();rescale();initSvg();drawHeat();drawCorals();drawLeg
 function advice(k){var c=S.placed[k],j=c.j,p=parAt(c.x,c.d),st=stat(j,p),r=PP[j],t='';
  if(st.k==='ok')t='Estimated light here is about '+Math.round(p)+' PAR, inside this coral’s range of '+r[0]+'–'+r[1]+'.';
  else{t='Estimated light here is about '+Math.round(p)+' PAR, but it needs '+r[0]+'–'+r[1]+'. ';var dr=depthRange(j,c.x);
-  if(dr)t+='At this spot along the tank, try '+dr[0]+'–'+dr[1]+' cm below the surface.';
-  else{var b=bestSpot(j,k);t+='No depth here suits it. Try about '+Math.round(b.x)+' cm from the left and '+Math.round(b.d)+' cm down.'}}
+  if(dr)t+='At this spot along the tank, try '+dr[0]+'–'+dr[1]+' cm ('+(Math.round(dr[0]/2.54*10)/10)+'–'+(Math.round(dr[1]/2.54*10)/10)+' in) below the surface.';
+  else{var b=bestSpot(j,k);t+='No depth here suits it. Try about '+Math.round(b.x)+' cm ('+(Math.round(b.x/2.54*10)/10)+' in) from the left and '+Math.round(b.d)+' cm ('+(Math.round(b.d/2.54*10)/10)+' in) down.'}}
  return t}
 function showDetail(){var el=$('detail');if(sel<0||!S.placed[sel]){el.innerHTML='<h3>Selected coral</h3><p>Add a coral, then drag it into place. Select a coral to see advice for that spot.</p>';return}
  var c=S.placed[sel],cc=C[c.j],p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(sel);
  var h='<h3>'+esc(cc[0])+'</h3><p class="sci">'+esc(cc[1])+' · '+esc(cc[2])+'</p><dl><dt>Position</dt><dd>'+Math.round(c.x)+' cm from the left, '+Math.round(c.d)+' cm down</dd><dt>Estimated light here</dt><dd>about '+Math.round(p)+' PAR ('+st.t.toLowerCase()+')</dd><dt>Needs</dt><dd>'+PP[c.j][0]+'–'+PP[c.j][1]+' PAR</dd><dt>Flow</dt><dd>'+esc(cc[8])+'</dd></dl><p>'+advice(sel)+'</p>';
- if(nb.length)h+='<p><b>Too close:</b> '+nb.map(function(n){return esc(n.n)+' ('+Math.round(n.dist)+' cm away, keep '+n.r+' cm or more)'}).join('; ')+'.</p>';
+ if(nb.length)h+='<p><b>Too close:</b> '+nb.map(function(n){return esc(n.n)+' ('+fmtLen(n.dist)+' away, keep '+fmtLen(n.r)+' or more)'}).join('; ')+'.</p>';
  h+='<p class="mu">'+esc(N[CL[c.j]]||'')+'</p><div class="row"><button class="btn" id="rm" type="button">Remove this coral</button></div>';
  el.innerHTML=h;$('rm').onclick=function(){S.placed.splice(sel,1);sel=-1;save();render()}}
 function showList(){var el=$('list');if(!S.placed.length){el.innerHTML='';return}
  var h='<div class="w"><table><tr><th>Coral</th><th>Depth</th><th>From left</th><th>Estimated PAR</th><th>Status</th></tr>';
- S.placed.forEach(function(c,k){var p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(k).length;h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+Math.round(c.d)+' cm</td><td>'+Math.round(c.x)+' cm</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb?', crowded':'')+'</td></tr>'});
+ S.placed.forEach(function(c,k){var p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(k).length;h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+fmtLen(c.d)+'</td><td>'+fmtLen(c.x)</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb?', crowded':'')+'</td></tr>'});
  el.innerHTML=h+'</table></div>'}
 function fields(){$('len').value=S.len;$('dep').value=S.dep;$('nl').value=S.n;$('hh').value=S.H;$('lsel').value=S.li;$('pct').value=S.pct;$('par').value=S.par;$('ov').value=S.ov;
  var cu=S.li<0||S.li>=CUST;$('pw').style.display=cu?'none':'';$('mw').style.display=cu?'':'none';
