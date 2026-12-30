@@ -19,6 +19,12 @@ on:
       - 'reef-tools.html'
       - 'index.html'
       - 'reef-fish-health.html'
+      - 'reef-specialist-animals.html'
+      - 'reef-eel-guide.html'
+      - 'reef-octopus-guide.html'
+      - 'reef-shark-guide.html'
+      - 'how-to-use.html'
+      - 'reef-content-review.json'
       - 'sw.js'
       - '.github/workflows/data-transfer-tests.yml'
   pull_request:
