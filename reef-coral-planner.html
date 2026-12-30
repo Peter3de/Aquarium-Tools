@@ -282,10 +282,16 @@ function showDetail(){var el=$('detail');if(sel<0||!S.placed[sel]){el.innerHTML=
  if(nb.length)h+='<p><b>Too close:</b> '+nb.map(function(n){return esc(n.n)+' ('+fmtLen(n.dist)+' away, keep '+fmtLen(n.r)+' or more)'}).join('; ')+'.</p>';
  h+='<p class="mu">'+esc(N[CL[c.j]]||'')+'</p><div class="row"><button class="btn" id="rm" type="button">Remove this coral</button></div>';
  el.innerHTML=h;$('rm').onclick=function(){S.placed.splice(sel,1);sel=-1;save();render()}}
-function showList(){var el=$('list');if(!S.placed.length){el.innerHTML='';return}
+function showList(){
+ var el=$('list');
+ if(!S.placed.length){el.innerHTML='';return}
  var h='<div class="w"><table><tr><th>Coral</th><th>Depth</th><th>From left</th><th>Estimated PAR</th><th>Status</th></tr>';
- S.placed.forEach(function(c,k){var p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(k).length;h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+fmtLen(c.d)+'</td><td>'+fmtLen(c.x)</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb ? ", crowded" : "")+'</td></tr>'});
- el.innerHTML=h+'</table></div>'}
+ S.placed.forEach(function(c,k){
+  var p=parAt(c.x,c.d),st=stat(c.j,p),nb=neigh(k).length;
+  h+='<tr data-k="'+k+'" style="cursor:pointer"><td>'+esc(C[c.j][0])+'</td><td>'+fmtLen(c.d)+'</td><td>'+fmtLen(c.x)+'</td><td>'+Math.round(p)+'</td><td class="'+st.k+'">'+st.t+(nb?', crowded':'')+'</td></tr>';
+ });
+ el.innerHTML=h+'</table></div>';
+}
 function fields(){$('len').value=S.len;$('dep').value=S.dep;$('nl').value=S.n;$('hh').value=S.H;$('lsel').value=S.li;$('pct').value=S.pct;$('par').value=S.par;$('ov').value=S.ov;
  var cu=S.li<0||S.li>=CUST;$('pw').style.display=cu?'none':'';$('mw').style.display=cu?'':'none';
  $('src').textContent=S.gd?(GL&&GL.L?'Tank size and lighting come from your Coral Guide. Change any box to override them.':'No saved Coral Guide settings found, so these are defaults. Change any box to set your own.'):'Using your own settings. Select “Use Coral Guide settings” to go back to the Guide’s.';var pe=$('parprov'),ef=S.li<0?null:(S.li===CUST?CUSTOMFX:FX[S.li]);if(pe){pe.textContent=ef?'PAR data confidence: '+ef.c+'. '+ef.q:'Choose a light to see the source basis and confidence of its PAR estimate.';if(ef&&ef.ref){var pa=document.createElement('a');pa.href=ef.ref;pa.target='_blank';pa.rel='noopener';pa.textContent=' Open source';pe.appendChild(pa);}}}
