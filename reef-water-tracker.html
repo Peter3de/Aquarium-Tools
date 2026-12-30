@@ -362,4 +362,5 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   const t=[H,...rows].map(r=>r.map(q).join(',')).join('\r\n');
   msg(dl('reef-water-tracker-log-'+stamp()+'.csv','\ufeff'+t,'text/csv')?'CSV downloaded. Salinity is in ppt. If no file appeared, your browser may block downloads.':'The download could not start.')};
 })();
-</script></body></html>
+</script><script src="reef-global-search.js" defer></script>
+</body></html>
