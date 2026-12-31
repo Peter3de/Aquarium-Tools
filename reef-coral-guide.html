@@ -355,7 +355,6 @@ document.getElementById("ow").onchange=function(){var old=own[i];if(this.checked
 document.getElementById("fv").onclick=function(){var old=fav[i];if(fav[i])delete fav[i];else fav[i]=1;if(!save()){if(old===undefined)delete fav[i];else fav[i]=old;msg('Could not save this saved-coral change. Check browser storage and try again.');return}d.close();draw()}}
 document.getElementById("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 document.getElementById("q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();draw()});
-chips();draw();
 (function(){try{var raw=localStorage.getItem("lt"),s=raw===null||raw===""?null:JSON.parse(raw);if(s!==null){if(!validSavedLayout(s))throw new Error("invalid layout");L=cleanL(s)}}catch(e){startupDataBad=true}
 var sel=document.getElementById("ls"),lp=document.getElementById("lp"),lc=document.getElementById("lc"),lm=document.getElementById("lm"),lw=document.getElementById("lw"),lpw=document.getElementById("lpw"),lv=document.getElementById("lv"),sm=document.getElementById("lsum"),ln=document.getElementById("ln"),lnw=document.getElementById("lnw"),ts=document.getElementById("lts"),ll=document.getElementById("ll"),lwd=document.getElementById("lwd"),nt=document.getElementById("lnote"),lhh=document.getElementById("lhh");
 ts.innerHTML='<option value="-1">Custom size</option>'+TK.map(function(x,n){return '<option value="'+n+'">'+x[0]+'</option>'}).join("");
@@ -364,6 +363,7 @@ function ui(){sel.value=L.i;lp.value=L.pct;lv.textContent=L.pct+"%";ll.value=L.l
 function ch(){L.i=+sel.value;L.pct=+lp.value;if(this===ts&&+ts.value>=0){var q=TK[+ts.value];L.len=q[1];L.wid=q[2];L.cm=q[3]}else{L.len=Math.max(20,+ll.value||60);L.wid=Math.max(20,+lwd.value||45);L.cm=Math.max(20,+lc.value||45)}L.par=Math.max(10,+lm.value||300);L.n=+ln.value||1;if(this===sel)L.h=-1;else if(this===lhh)L.h=lhh.value===""?-1:Math.min(80,Math.max(0,+lhh.value));persist();ui()}
 document.getElementById("lrec").onclick=function(){var g=grid();ln.value=Math.min(12,g[0]*g[1]);ch()};
 [sel,ln,lp,ts,ll,lwd,lc,lm,lhh].forEach(function(e){e.addEventListener("input",ch)});UI=ui;ui()})();
+chips();draw();
 bindData();loadP();addEventListener("pagehide",persist);document.addEventListener("visibilitychange",function(){if(document.visibilityState=="hidden")persist()});
 </script>
 <script src="pwa-register.js"></script>
