@@ -24,7 +24,7 @@ h1{font:800 26px/1.1 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 10px;le
 h1 span{color:var(--ac)}
 input[type=search]{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit}
 input:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:10px 0 2px}
 .chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 main{max-width:900px;margin:0 auto;padding:16px}
@@ -336,7 +336,7 @@ document.getElementById('va').onclick=add;inp.onkeydown=function(e){if(e.key==='
 box.onclick=function(e){var b=e.target.closest&&e.target.closest('.vx');if(!b)return;var oldVr=vr[i],a=(vr[i]||[]).slice();a.splice(+b.getAttribute('data-n'),1);if(a.length)vr[i]=a;else delete vr[i];m.textContent='';if(!save()){if(oldVr===undefined)delete vr[i];else vr[i]=oldVr;m.textContent='Could not save this change. Check browser storage and try again.';return}draw();box.innerHTML=vlist(i);inp.focus()}}
 function draw(){var g=document.getElementById("grid");g.innerHTML="";var n=0;
 C.forEach(function(c,i){
-if(grp=="Saved"?!fav[i]:grp=="Owned"?!own[i]:(grp!="All"&&c[2]!=grp))return;
+if(grp=="Saved"?!fav[i]:grp=="Owned"?!own[i]:(grp=="Anemones"?c[2]!="Anemone":(grp!="All"&&c[2]!=grp)))return;
 if(term&&(c[0]+" "+c[1]+" "+(vr[i]||[]).join(" ")).toLowerCase().indexOf(term)<0)return;n++;
 var b=document.createElement("button");b.className="card";
 b.innerHTML=pic(c,i)+'<div class="t"><b>'+c[0]+(fav[i]?" ★":"")+'</b><i>'+c[1]+'</i><br><span class="pill">'+c[2]+" · "+c[6]+'</span>'+vcard(i)+'</div>';
