@@ -52,7 +52,7 @@
   const wc=waterChangePlan(10,8,7,1,.05);
   const displayFraction=waterChangeDisplayFraction(1/15);
   tests.push({name:'Displayed water-change percentage never exceeds calculated fraction',pass:displayFraction<=1/15,actual:displayFraction,expected:'<= 0.066666...'});
-  tests.push({name:'Displayed water-change percentage preserves daily reduction cap',pass:(10-7)*displayFraction<=1+1e-9,actual:(10-7)*displayFraction,expected:'<= 1'});
+  tests.push({name:'Displayed water-change percentage preserves daily reduction cap at boundary',pass:15*displayFraction<=1+1e-9,actual:15*displayFraction,expected:'<= 1'});
   tests.push({name:'Water change daily cap',pass:wc.every(p=>(10-7)*p<=1+1e-9),actual:wc,expected:'each daily reduction <= 1'});
   tests.push({name:'Water change reports completion',pass:typeof wc.reached==='boolean',actual:wc.reached,expected:'boolean'});
   return {passed:tests.filter(t=>t.pass).length,failed:tests.filter(t=>!t.pass).length,tests};
