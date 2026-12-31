@@ -33,6 +33,12 @@
  ok('Reject negative dose change',threw);
  threw=false;try{ReefCalc.planDose('ca',1,0,'x')}catch(e){threw=true}
  ok('Reject non-positive system volume',threw);
+ const rounded=ReefCalc.waterChangeDisplayFraction(1/15);
+ ok('Displayed water-change percentage rounds down',rounded<=1/15,rounded,'<= 0.066666...');
+ ok('Displayed water-change percentage respects daily cap',3*rounded<=1+1e-9,3*rounded,'<= 1');
+ eq('Displayed water-change percentage is two decimal places',rounded*100,6.66,1e-9);
+ let displayThrew=false;try{ReefCalc.waterChangeDisplayFraction(1.1)}catch(e){displayThrew=true}
+ ok('Reject invalid display fraction',displayThrew);
  const plan=ReefCalc.waterChangePlan(15,8,7,1,.05,10);
  let value=15,capSafe=true,quantized=true;
  plan.forEach(function(fraction){
