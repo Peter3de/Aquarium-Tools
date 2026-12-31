@@ -49,6 +49,8 @@
   eq('Seachem magnesium daily limit',maxDailyIncrease('mg','Seachem Reef Advantage Magnesium (powder)'),25);
   eq('Seachem Mg 100 ppm in 500 L',planDose('mg',100,500,'Seachem Reef Advantage Magnesium (powder)').total,625);
   eq('Pure alkalinity factor',PURE_FACTORS.alk,.030);
+  const replacementAtTolerance=waterChangePlan(10,8,8.05,1,.05);
+  tests.push({name:'Replacement water at target tolerance cannot reach target in finite changes',pass:replacementAtTolerance.reached===false&&replacementAtTolerance.reason==='replacement-water-cannot-reach-target',actual:replacementAtTolerance.reason,expected:'replacement-water-cannot-reach-target'});
   const wc=waterChangePlan(10,8,7,1,.05);
   const displayFraction=waterChangeDisplayFraction(1/15);
   tests.push({name:'Displayed water-change percentage never exceeds calculated fraction',pass:displayFraction<=1/15,actual:displayFraction,expected:'<= 0.066666...'});
