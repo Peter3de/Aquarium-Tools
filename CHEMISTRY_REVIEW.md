@@ -90,6 +90,8 @@ The shared engine caps daily changes and reports whether the target was reached 
 
 **Action:** Verify dilution math, rounding, replacement-water assumptions and all edge cases. Keep recommendations parameter-specific; a single universal safe percentage or daily change is not appropriate for every situation.
 
+**Tracker volume import correction:** The Water Tracker stores the known total system volume as `litL` and the operating sump volume as `sumpL`, both in litres so they remain stable when the display units change. Water Chemistry previously looked for legacy `lit` and `sump` fields, so a current Tracker backup could fall back to a rough display-dimensions estimate and omit the explicitly entered sump volume. The import now reads `litL` and `sumpL` first, with legacy-field fallbacks retained. The Tracker stores display dimensions in centimetres, so its dimensions-based fallback remains in litres and adds the operating sump volume. Source-level checks confirm the producer and consumer field names match. A full browser round-trip test remains outstanding.
+
 ## Claim-level review register
 
 For each claim, record:
