@@ -287,6 +287,24 @@
       ],
       "use": "Current manufacturer concentration states that 1 g of powder raises magnesium by 1.34 ppm in 100 L; used to derive the product-specific factor of 1/(100 × 1.34) g/L per ppm.",
       "caution": "Confirm the exact regional product label and formulation supplied to the aquarist; manufacturer formulations and labels may change."
+    },
+    {
+      "id": "RHF-MG-IONIC-BALANCE-2006",
+      "author": "Randy Holmes-Farley",
+      "title": "Do-It-Yourself Magnesium Supplements for the Reef Aquarium",
+      "publisher": "Reefkeeping.com",
+      "url": "https://reefkeeping.com/issues/2006-07/rhf/index.php",
+      "topics": [
+        "magnesium",
+        "magnesium chloride",
+        "magnesium sulfate",
+        "chloride",
+        "sulfate",
+        "ionic balance",
+        "supplementation method"
+      ],
+      "use": "Explain why magnesium chloride and magnesium sulfate recipes must account for chloride/sulfate additions and why the appropriate mixture depends on whether calcium chloride is also used.",
+      "caution": "Do not publish one fixed chloride/sulfate ratio as universal. The appropriate recipe depends on the wider supplementation method and the starting ionic balance."
     }
   ],
   "claimReviewStatus": "Preliminary nutrient and export guidance review implemented; not a completed claim-by-claim validation. See CHEMISTRY_REVIEW.md."
