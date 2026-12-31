@@ -38,3 +38,49 @@
     border-bottom: 1px solid var(--ln);
   }
 }
+
+
+/* Compact, accessible expandable guidance used across Reef Tools pages. */
+.reef-callout {
+  margin: 10px 0;
+  border: 1px solid var(--ln);
+  border-left: 3px solid var(--mu);
+  border-radius: 10px;
+  background: transparent;
+  overflow: clip;
+}
+.reef-callout > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  color: var(--mu);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.reef-callout > summary::-webkit-details-marker { display: none; }
+.reef-callout > summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 500;
+}
+.reef-callout[open] > summary::after { content: "−"; }
+.reef-callout.warning { border-left-color: var(--bad, #b3261e); }
+.reef-callout.warning > summary { color: var(--bad, #b3261e); }
+.reef-callout.caution { border-left-color: var(--high, #a96500); }
+.reef-callout.caution > summary { color: var(--high, #a96500); }
+.reef-callout.note { border-left-color: var(--low, #51708f); }
+.reef-callout.note > summary { color: var(--low, #51708f); }
+.reef-callout > .reef-callout-body {
+  padding: 0 12px 10px;
+  color: var(--tx);
+  font-weight: 400;
+}
+.reef-callout > .reef-callout-body > :last-child { margin-bottom: 0; }
+.reef-callout > summary:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: -3px;
+}
