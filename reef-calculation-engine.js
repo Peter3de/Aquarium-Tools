@@ -37,6 +37,11 @@
   while(value-target>tolerance&&steps.length<max){const gradient=value-newWater,rawFraction=Math.min(.25,maxDaily/gradient,(value-target)/gradient),fraction=Math.floor(rawFraction*1e6)/1e6;if(!(fraction>0))break;steps.push(fraction);value-=gradient*fraction}
   return Object.assign(steps,{reached:value-target<=tolerance,finalValue:value,reason:value-target>tolerance?'maximum-changes-reached':null});
  }
+ function waterChangeDisplayFraction(fraction){
+  if(!Number.isFinite(fraction)||fraction<0||fraction>1)throw new Error('Water-change fraction must be between 0 and 1.');
+  // UI displays percentages to two decimal places; always round down so the displayed instruction cannot exceed the calculated safe fraction.
+  return Math.floor(fraction*10000)/10000;
+ }
  function runSelfTests(){
   const tests=[];const eq=(name,a,e,t)=>tests.push({name,pass:Math.abs(a-e)<=(t||1e-9),actual:a,expected:e});
   eq('Red Sea Foundation C powder label factor',PRODUCT_FACTORS['Red Sea Reef Foundation C (powder)'],1/134,1e-12);
@@ -45,10 +50,13 @@
   eq('Seachem Mg 100 ppm in 500 L',planDose('mg',100,500,'Seachem Reef Advantage Magnesium (powder)').total,625);
   eq('Pure alkalinity factor',PURE_FACTORS.alk,.030);
   const wc=waterChangePlan(10,8,7,1,.05);
+  const displayFraction=waterChangeDisplayFraction(1/15);
+  tests.push({name:'Displayed water-change percentage never exceeds calculated fraction',pass:displayFraction<=1/15,actual:displayFraction,expected:'<= 0.066666...'});
+  tests.push({name:'Displayed water-change percentage preserves daily reduction cap',pass:(10-7)*displayFraction<=1+1e-9,actual:(10-7)*displayFraction,expected:'<= 1'});
   tests.push({name:'Water change daily cap',pass:wc.every(p=>(10-7)*p<=1+1e-9),actual:wc,expected:'each daily reduction <= 1'});
   tests.push({name:'Water change reports completion',pass:typeof wc.reached==='boolean',actual:wc.reached,expected:'boolean'});
   return {passed:tests.filter(t=>t.pass).length,failed:tests.filter(t=>!t.pass).length,tests};
  }
- root.ReefCalc={version:'1.0.0',PURE_FACTORS,PARAMETER_DAILY_LIMITS,PRODUCT_FACTORS,PRODUCT_PARAMETERS,maxDailyIncrease,planDose,waterChangePlan,runSelfTests};
+ root.ReefCalc={version:'1.0.0',PURE_FACTORS,PARAMETER_DAILY_LIMITS,PRODUCT_FACTORS,PRODUCT_PARAMETERS,maxDailyIncrease,planDose,waterChangePlan,waterChangeDisplayFraction,runSelfTests};
  if(typeof module!=='undefined'&&module.exports)module.exports=root.ReefCalc;
 })(typeof window!=='undefined'?window:globalThis);
