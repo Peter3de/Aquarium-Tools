@@ -17,8 +17,8 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.5 Figtree,system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--ln)}
+/* Header stays in normal document flow; no fixed safe-area overlay is needed. */
+header{position:relative;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--ln)}
 .back{display:inline-block;margin:0 0 6px;color:var(--ac);font-weight:600;font-size:14px;text-decoration:none}.back:hover{text-decoration:underline}
 h1{font:800 26px/1.1 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 10px}h1 span{color:var(--ac)}
 h2{font:800 20px/1.2 "Bricolage Grotesque",Figtree,sans-serif;margin:26px 0 8px}
