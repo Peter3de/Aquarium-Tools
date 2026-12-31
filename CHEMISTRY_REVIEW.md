@@ -72,11 +72,11 @@ The page uses approximately 7 ppm calcium per 1 dKH alkalinity as an ongoing cal
 
 **Action:** Keep it as an approximate maintenance relationship, never as a rule that every one-off correction must be paired. Cross-reference Randy's article *When Do Calcium and Alkalinity Demand Not Exactly Balance?*
 
-### 5. pH explanation needs precise wording
+### 5. pH explanation and status bands
 
-The page currently describes pH as mostly an outcome of alkalinity and room-air CO₂. This is directionally useful but should not suggest alkalinity alone determines pH.
+The Water Chemistry page now explains that pH is influenced by alkalinity, dissolved CO₂, gas exchange, photosynthesis/respiration, temperature and additives. It distinguishes the group-specific preferred band from a broad reef-aquarium acceptable guide of 7.8–8.5, based on Randy Holmes-Farley's published range. A reading such as pH 8.0 is labelled acceptable but below preferred, not Low; only readings below 7.8 or above 8.5 trigger an out-of-band status. The page also describes the inside-air/outside-air aeration comparison for diagnosing persistent low pH and cautions against large temperature differences during the test.
 
-**Action:** Explain the carbonate system, dissolved CO₂, gas exchange, photosynthesis/respiration, dosing chemistry and test calibration. Avoid recommending buffers as a general low-pH cure.
+**Remaining action:** Verify the pH measurement method and probe calibration guidance against additional sources; retain the caveat that 7.8–8.5 is a broad guide rather than a guarantee for every species or system. Avoid recommending buffers as a general low-pH cure.
 
 ### 6. Dosing engine factors
 
