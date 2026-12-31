@@ -9,7 +9,7 @@
  'Calcium chloride dihydrate (food or lab grade)':.00367,'Calcium chloride anhydrous (food or lab grade)':.00277,
  'Red Sea Reef Foundation A (liquid)':.005,'Red Sea Reef Foundation A (powder)':.00278,'Seachem Reef Advantage Calcium (powder)':.00278,
  'Magnesium chloride hexahydrate (food or lab grade)':.00836,'Magnesium sulfate heptahydrate (food or lab grade)':.01014,
- 'Red Sea Reef Foundation C (liquid)':.01,'Red Sea Reef Foundation C (powder)':.006,'Seachem Reef Advantage Magnesium (powder)':.0125
+ 'Red Sea Reef Foundation C (liquid)':.01,'Red Sea Reef Foundation C (powder)':1/134,'Seachem Reef Advantage Magnesium (powder)':.0125
  };
  const PRODUCT_PARAMETERS={
   'Sodium bicarbonate (food or lab grade)':'alk','Sodium carbonate, anhydrous (food or lab grade)':'alk',
