@@ -4,11 +4,12 @@
   "policy": "Do not mark a species record reviewed until its taxonomy, adult size, minimum tank guidance, diet, behaviour/compatibility, and husbandry claims have been checked against appropriate sources. Record source URLs, access date, and reviewer for each claim group.",
   "summary": {
     "corals": 42,
+    "anemones": 5,
     "fish": 64,
     "inverts": 31,
-    "total": 137,
+    "total": 142,
     "reviewed": 0,
-    "pending": 137
+    "pending": 142
   },
   "records": [
     {
@@ -2876,6 +2877,111 @@
       "sources": [],
       "lastReviewed": null,
       "reviewNotes": "Profile was present in the guide but missing from the review register. Record remains pending until its taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims are individually sourced and checked.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "anemone-001",
+      "page": "reef-coral-guide.html",
+      "commonName": "Bubble-tip anemone",
+      "scientificName": "Entacmaea quadricolor",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Anemone profile is intentionally tracked separately from corals. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source checks before verification.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "anemone-002",
+      "page": "reef-coral-guide.html",
+      "commonName": "Long-tentacle anemone",
+      "scientificName": "Macrodactyla doreensis (also published as Heteractis doreensis)",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Anemone profile is intentionally tracked separately from corals. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source checks before verification.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "anemone-003",
+      "page": "reef-coral-guide.html",
+      "commonName": "Sebae anemone",
+      "scientificName": "Heteractis crispa",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Anemone profile is intentionally tracked separately from corals. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source checks before verification.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "anemone-004",
+      "page": "reef-coral-guide.html",
+      "commonName": "Haddon’s carpet anemone",
+      "scientificName": "Stichodactyla haddoni",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Anemone profile is intentionally tracked separately from corals. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source checks before verification.",
+      "reviewer": null,
+      "nextReviewDue": null,
+      "claimGroups": {
+        "taxonomy": "pending",
+        "adultSize": "pending",
+        "tankSuitability": "pending",
+        "diet": "pending",
+        "behaviour": "pending",
+        "compatibility": "pending",
+        "husbandry": "pending"
+      }
+    },
+    {
+      "id": "anemone-005",
+      "page": "reef-coral-guide.html",
+      "commonName": "Tube anemone",
+      "scientificName": "Ceriantharia (commonly Cerianthus spp.; trade identification often uncertain)",
+      "reviewStatus": "pending",
+      "sources": [],
+      "lastReviewed": null,
+      "reviewNotes": "Anemone profile is intentionally tracked separately from corals. Taxonomy, adult size, tank suitability, diet, behaviour, compatibility and husbandry claims require individual source checks before verification.",
       "reviewer": null,
       "nextReviewDue": null,
       "claimGroups": {
