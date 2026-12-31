@@ -253,8 +253,8 @@ function applyTracker(log,t,manual,src){
  if(t){
   if(R[t.gp]){GP=t.gp;parts.push('coral group')}
   if(t.su==='sg'||t.su==='ppt'){SU=t.su;$('su').value=SU;$('i_sal').step=SU==='sg'?.001:.1}
-  let V=parseFloat(t.lit);
-  if(!(V>0)&&Array.isArray(t.D)&&t.D.length===3&&t.D.every(x=>x>0))V=t.D[0]*t.D[1]*t.D[2]/1000*.9+(parseFloat(t.sump)||0);
+  let V=parseFloat(t.litL??t.lit);
+  if(!(V>0)&&Array.isArray(t.D)&&t.D.length===3&&t.D.every(x=>x>0))V=t.D[0]*t.D[1]*t.D[2]/1000*.9+(parseFloat(t.sumpL??t.sump)||0);
   let kept=false;try{kept=!manual&&!!localStorage.getItem('rc-vol')}catch(e){}
   if(V>0&&!kept){$('cv').value=Math.round(V);parts.push('system litres');if(manual)try{localStorage.removeItem('rc-vol')}catch(e){}}
  }
