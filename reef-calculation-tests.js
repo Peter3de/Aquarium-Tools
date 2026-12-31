@@ -9,6 +9,9 @@
  const base=ReefCalc.runSelfTests(); checks.push.apply(checks,base.tests);
  const dose=ReefCalc.planDose('mg',100,500,'Seachem Reef Advantage Magnesium (powder)');
  eq('Seachem magnesium total',dose.total,625);
+ const redSeaMg=ReefCalc.planDose('mg',1,100,'Red Sea Reef Foundation C (powder)');
+ eq('Red Sea Foundation C powder label factor',ReefCalc.PRODUCT_FACTORS['Red Sea Reef Foundation C (powder)'],1/134,1e-12);
+ eq('Red Sea Foundation C powder 1 ppm in 100 L',redSeaMg.total,100/134,1e-9);
  eq('Seachem magnesium days',dose.days,4);
  eq('Seachem magnesium daily amount',dose.perDay,156.25);
  const liquid=ReefCalc.planDose('alk',2,100,'Red Sea Reef Foundation B (liquid)');
