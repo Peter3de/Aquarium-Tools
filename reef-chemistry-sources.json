@@ -177,7 +177,7 @@
         "product concentration",
         "dosing limits"
       ],
-      "use": "Verify product composition, dose calculation and maximum daily increase.",
+      "use": "Verify product composition, dose calculation, maximum daily increase and separation from carbonate supplements; current instructions specify 5 g/80 L raises Mg about 5 ppm and no more than 25 g/80 L/day.",
       "caution": "Use the current label directions and product formulation; do not apply pure-salt factors to a commercial blend."
     },
     {
@@ -188,9 +188,11 @@
       "url": "https://www.seachem.com/reef-advantage-calcium.php",
       "topics": [
         "calcium",
-        "product concentration"
+        "product concentration",
+        "maximum daily dose",
+        "supplement spacing"
       ],
-      "use": "Verify product-specific calcium dosing factor and label instructions.",
+      "use": "Verify product-specific calcium dosing factor, maximum daily product dose and separation from carbonate supplements; current instructions specify 5 g/150 L raises Ca about 12 ppm and no more than 10 g/150 L/day.",
       "caution": "Confirm the current product label before publishing calculated amounts."
     },
     {
@@ -201,9 +203,11 @@
       "url": "https://www.seachem.com/reef-builder.php",
       "topics": [
         "alkalinity",
-        "product concentration"
+        "product concentration",
+        "maximum daily dose",
+        "supplement spacing"
       ],
-      "use": "Verify product-specific alkalinity dosing factor and label instructions.",
+      "use": "Verify product-specific alkalinity dosing factor, maximum daily product dose and separation from calcium, magnesium and strontium supplements; current instructions specify 3 g/150 L raises alkalinity about 0.25 meq/L and no more than 12 g/150 L/day.",
       "caution": "Confirm the current product label before publishing calculated amounts."
     },
     {
