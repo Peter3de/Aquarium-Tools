@@ -72,3 +72,5 @@
  if(typeof module!=='undefined'&&module.exports){console.log(JSON.stringify(result,null,2));if(failed.length)process.exitCode=1}
  return result;
 })(typeof globalThis!=='undefined'?globalThis:this);
+
+// Product factors are regression-checked against the current manufacturer label concentrations.
