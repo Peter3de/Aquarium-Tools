@@ -80,9 +80,9 @@ The page currently describes pH as mostly an outcome of alkalinity and room-air 
 
 ### 6. Dosing engine factors
 
-The shared engine currently includes pure-chemical factors and product-specific factors. The prior audit corrected Red Sea Foundation C powder and Seachem Reef Advantage Magnesium powder factors and applied a 25 ppm/day Seachem magnesium product limit.
+The shared engine includes pure-chemical factors and product-specific factors. A source cross-check found that the Red Sea Foundation C powder factor of 0.006 g/L per ppm did not match Red Sea's current stated concentration: 1 g per 100 L raises magnesium by 1.34 ppm. The matching factor is 1/(100 × 1.34) = 0.0074626866 g/L per ppm. The engine now uses that factor, and regression tests check both the manufacturer-derived factor and a 1 ppm increase in 100 L. Seachem Reef Advantage Magnesium remains at 0.0125 g/L per ppm, with its product-specific maximum of 25 g/80 L/day (about +25 ppm/day).
 
-**Action:** Independently recalculate every factor from chemical composition/hydration state or current manufacturer concentration. Record units, assumptions, product formulation, source URL, date checked and any uncertainty. Product-specific label limits must override generic parameter limits. Do not infer that all products with similar names have the same formulation.
+**Action:** Continue independently recalculating every factor from chemical composition/hydration state or current manufacturer concentration. Record units, assumptions, product formulation, source URL, date checked and any uncertainty. Product-specific label limits must override generic parameter limits. Do not infer that all products with similar names have the same formulation.
 
 ### 7. Water-change model and safety
 
