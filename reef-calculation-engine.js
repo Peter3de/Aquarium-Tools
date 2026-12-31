@@ -39,7 +39,7 @@
  }
  function runSelfTests(){
   const tests=[];const eq=(name,a,e,t)=>tests.push({name,pass:Math.abs(a-e)<=(t||1e-9),actual:a,expected:e});
-  eq('Red Sea Foundation C powder',PRODUCT_FACTORS['Red Sea Reef Foundation C (powder)'],.006);
+  eq('Red Sea Foundation C powder label factor',PRODUCT_FACTORS['Red Sea Reef Foundation C (powder)'],1/134,1e-12);
   eq('Seachem Reef Advantage Magnesium',PRODUCT_FACTORS['Seachem Reef Advantage Magnesium (powder)'],.0125);
   eq('Seachem magnesium daily limit',maxDailyIncrease('mg','Seachem Reef Advantage Magnesium (powder)'),25);
   eq('Seachem Mg 100 ppm in 500 L',planDose('mg',100,500,'Seachem Reef Advantage Magnesium (powder)').total,625);
