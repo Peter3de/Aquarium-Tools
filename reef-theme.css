@@ -27,11 +27,11 @@
     color: #ffffff !important;
   }
 
-  /* Keep each page title and its search/filter controls visible while scrolling. */
+  /* Keep page headers in normal document flow so content can scroll past them. */
   html body header {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 20 !important;
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
     background: var(--bg) !important;
     color: var(--tx) !important;
     box-shadow: none !important;
