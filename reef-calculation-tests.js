@@ -61,6 +61,8 @@
  ok('Pure magnesium schedule respects daily increase limit',mgSchedule.perDay/100/.00836<=50+1e-9,mgSchedule.perDay/100/.00836,50);
  const noChange=ReefCalc.waterChangePlan(8,8,7,1,.05);
  ok('Water change does not run when already at target',noChange.length===0&&noChange.reached===true,noChange.length,0);
+ const replacementAtBoundary=ReefCalc.waterChangePlan(10,8,8.05,1,.05);
+ ok('Water change rejects replacement water exactly at target tolerance',replacementAtBoundary.reached===false&&replacementAtBoundary.reason==='replacement-water-cannot-reach-target',replacementAtBoundary.reason,'replacement-water-cannot-reach-target');
  const replacementTooHigh=ReefCalc.waterChangePlan(10,8,8.1,1,.05);
  ok('Water change rejects replacement water above target',replacementTooHigh.reached===false&&replacementTooHigh.reason==='replacement-water-cannot-reach-target',replacementTooHigh.reason,'replacement-water-cannot-reach-target');
  const alreadyWithinTolerance=ReefCalc.waterChangePlan(8.04,8,7,1,.05);
