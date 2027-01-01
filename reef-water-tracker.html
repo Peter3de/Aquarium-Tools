@@ -105,9 +105,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="ph" id="gp"><h3>Trends</h3><div class="chips" id="gr" style="margin:0 0 8px"></div><p class="mu" style="margin:0 0 6px">Charts to show. Temperature, pH and salinity change slowly, so they start hidden. Tap a name to show or hide it.</p><div class="chips" id="gt" style="margin:0 0 8px"></div><div class="gg" id="gc"></div><p class="mu">Each dot is one saved reading. Dates are the day you entered them, so the graph is not shifted by time zone.</p></div>
 
 <details class="lt"><summary>My log</summary><div class="lb"><div class="scroll" id="log"></div>
-<div class="bk" id="bkwrap"><p class="mu"><a href="reef-data-transfer.html">Back up or restore all Reef Tools data</a> — one file for your readings, settings, planner and saved livestock/photos.</p><button class="btn" id="bk" type="button">Download backup</button><button class="btn" id="bkc" type="button">Copy backup</button><button class="btn" id="rs" type="button">Restore backup</button><button class="btn" id="csv" type="button">Export CSV</button></div>
-<input id="rsf" type="file" accept=".json,application/json" hidden>
-<textarea id="bkt" hidden aria-label="Backup text" placeholder="Paste a backup here, then select Restore backup."></textarea>
+<div class="bk" id="bkwrap"><p class="mu"><a href="reef-data-transfer.html">Back up or restore all Reef Tools data</a> — one file for your readings, settings, planner and saved livestock/photos.</p><button class="btn" id="csv" type="button">Export CSV</button></div>
 <p class="mu" id="bkm" role="status" style="margin:0 0 8px"></p>
 <p>Saved on this device only. With two or more entries, the tracker estimates how fast alkalinity, calcium and magnesium are used.</p></div></details>
 </main>
@@ -408,38 +406,19 @@ labels();showDims();syncPre();ranges();renderLog();loadLast();update();
 P.forEach(p=>$('i_'+p.k).addEventListener('input',()=>{$('ln').textContent=''}));
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-x]');if(a&&window.top===window.self)a.removeAttribute('target')},true);
 
-// ---- Backup, restore and CSV export for the log ----
+// ---- CSV export for the log ----
 (function(){
- const KEYS=P.map(p=>p.k),msg=t=>{$('bkm').textContent=t};
+ const msg=t=>{$('bkm').textContent=t};
  function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
  const stamp=()=>localDay();
  const sorted=()=>[...LOG].sort((a,b)=>a.d.localeCompare(b.d));
  const dl=(name,text,type)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}};
- const bk=()=>JSON.stringify({app:'reef-water-tracker',version:1,saved:stamp(),log:sorted()},null,1);
- const none=()=>{if(LOG.length)return false;msg('Nothing to back up yet. Save a reading to the log first.');return true};
- $('bk').onclick=()=>{if(none())return;msg(dl('reef-water-tracker-backup-'+stamp()+'.json',bk(),'application/json')?'Backup downloaded. If no file appeared, your browser may block downloads: use Copy backup instead.':'The download could not start. Use Copy backup instead.')};
- $('bkc').onclick=()=>{if(none())return;const t=bk(),x=$('bkt');x.hidden=false;x.value=t;x.select();
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>msg('Backup copied. Paste it somewhere safe.'),()=>msg('Copy the text in the box and keep it somewhere safe.'));
-  else msg('Copy the text in the box and keep it somewhere safe.')};
- function clean(o){const arr=Array.isArray(o)?o:(o&&Array.isArray(o.log)?o.log:null);if(!arr)return null;const m=new Map();
-  arr.forEach(e=>{if(!e||typeof e.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.d)||!e.v||typeof e.v!=='object')return;const v={};
-   KEYS.forEach(k=>{const raw=e.v[k];if(raw===null||raw===undefined||raw==='')return;const n=typeof raw==='number'?raw:parseFloat(raw);if(isFinite(n))v[k]=n});
-   if(Object.keys(v).length)m.set(e.d,{d:e.d,v})});
-  return m.size?[...m.values()]:null}
- function restore(txt){let o;try{o=JSON.parse(txt)}catch(e){msg('That is not a Reef Water Tracker backup.');return}
-  const en=clean(o);if(!en){msg('No readings were found in that backup.');return}
-  const ds=new Set(en.map(e=>e.d)),prior=LOG;LOG=LOG.filter(e=>!ds.has(e.d)).concat(en);if(!persist()){LOG=prior;renderLog();update();msg('Restore failed: the browser could not save the restored log. Your existing log was kept.');return}renderLog();update();
-  $('bkt').value='';$('bkt').hidden=true;
-  msg('Restored '+en.length+(en.length===1?' entry':' entries')+'. Any entries with the same date were replaced.')}
- $('rs').onclick=()=>{const x=$('bkt');if(!x.hidden&&x.value.trim()){restore(x.value);return}
-  x.hidden=false;msg('Choose a backup file, or paste a backup into the box and select Restore backup again.');$('rsf').click()};
- $('rsf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restore(String(r.result));r.readAsText(f);e.target.value=''};
  $('csv').onclick=()=>{if(!LOG.length){msg('Nothing to export yet. Save a reading to the log first.');return}
   const q=x=>/[",\r\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;
   const H=['Date',...P.map(p=>p.n+(p.k==='sal'?' (ppt)':p.u?' ('+p.u+')':''))];
   const rows=sorted().map(e=>[e.d,...P.map(p=>e.v[p.k]==null?'':String(e.v[p.k]))]);
   const t=[H,...rows].map(r=>r.map(q).join(',')).join('\r\n');
   msg(dl('reef-water-tracker-log-'+stamp()+'.csv','\ufeff'+t,'text/csv')?'CSV downloaded. Salinity is in ppt. If no file appeared, your browser may block downloads.':'The download could not start.')};
-})();
+})();;
 </script><script src="reef-global-search.js" defer></script>
 </body></html>
