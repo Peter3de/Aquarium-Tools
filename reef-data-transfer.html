@@ -63,7 +63,8 @@ async function makeExport(){return{app:'reef-tools-data',version:2,exported:new 
 function count(x){var log=[],cph={};try{log=JSON.parse(x.local['reef-log']||'[]')}catch(e){}try{cph=JSON.parse(x.local.cph||'{}')}catch(e){}
  var fish=(x.idb['reef-fish']||{}).all||[],inv=(x.idb['reef-inverts']||{}).all||[],bg=(x.idb['reef-planner']||{}).bg;
  var pl=function(n,w){return n+' '+w+(n===1?'':'s')};
- return [pl(log.length,'saved day'),pl(Object.keys(cph).length,'Coral Guide photo'),pl(fish.length,'fish photo'),pl(inv.length,'invert photo'),bg?'a Coral Planner tank photo':'no Coral Planner tank photo']}
+ var coralPhotoCount=Object.keys(cph).reduce(function(n,k){var v=cph[k];return n+(Array.isArray(v)?v.length:(v?1:0))},0);
+ return [pl(log.length,'saved day'),pl(coralPhotoCount,'Coral Guide photo'),pl(fish.length,'fish photo'),pl(inv.length,'invert photo'),bg?'a Coral Planner tank photo':'no Coral Planner tank photo']}
 $('dl').onclick=async function(){try{var x=await makeExport();save('reef-tools-data-'+stamp()+'.json',x);MSG('Downloaded reef-tools-data-'+stamp()+'.json. Keep it somewhere safe.')}catch(e){MSG('Could not create the file: '+e.message)}};
 (async function(){try{var x=await makeExport();$('sum').textContent='This browser has: '+count(x).join(', ')+'.'}catch(e){$('sum').textContent='Could not check this browser’s data.'}})();
 function fromHtml(t){var doc=new DOMParser().parseFromString(t,'text/html'),e=doc.getElementById('emb');if(!e)return null;try{return JSON.parse(e.textContent)}catch(x){return null}}
