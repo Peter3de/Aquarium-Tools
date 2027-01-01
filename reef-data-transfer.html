@@ -25,19 +25,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:
 <h1>Move my Reef Tools data</h1>
 <p>This page puts everything the Reef Tools pages have saved in this browser into one file: water readings and tank settings, Water Chemistry settings, Coral Guide selections and photos, your Coral Planner layout and tank photo, and owned fish and inverts with their photos. The file is made on this device. Nothing is uploaded.</p>
 
-<h2>1. Download all my data</h2>
+<h2>1. First, download a backup</h2>
 <div class="card">
 <button class="btn p" id="dl" type="button">Download all my data</button>
 <p class="mu" id="sum">Checking this browser…</p>
 <p class="mu">Each browser and device keeps its own data. If you use Reef Tools on more than one, for example a phone and a computer, download from each.</p>
 </div>
 
-<h2>2. Import a data file</h2>
+<h2>2. Then import that backup</h2>
 <div class="card">
-<p>Use this to load a file into this browser, for example after Reef Tools moves to a new address.</p>
-<p><b>A full file replaces all Reef Tools data in this browser.</b> Before it changes anything, the page downloads a safety copy of your current data. Close other Reef Tools tabs first, because open pages save when they close and can overwrite the import. Reload the Reef Tools pages afterwards.</p>
+<p>On the browser or device that currently contains your Reef Tools data, first choose <b>Download all my data</b> above. Keep the downloaded <code>reef-tools-data-…json</code> file safe. On the browser or device where you want the data, choose that saved JSON backup here.</p>
+<p><b>Only select a backup file previously created with “Download all my data”.</b> An empty file, or a file that contains no Reef Tools backup, cannot restore your data. A full backup replaces all Reef Tools data in this browser. Before it changes anything, the page downloads a safety copy of your current data. Close other Reef Tools tabs first, because open pages save when they close and can overwrite the import. Reload the Reef Tools pages afterwards.</p>
 <p class="mu">Older backups from the Water Tracker, Coral Guide, Fish Guide and Invert Guide can also be imported. These only add to or update that tool's data. Coral Planner backups are restored on the Coral Planner page with its own Restore backup button.</p>
-<button class="btn" id="imp" type="button">Choose a file to import</button>
+<button class="btn" id="imp" type="button">Choose my backup file</button>
 <input type="file" id="file" accept=".json,.html,application/json,text/html" hidden>
 </div>
 <p id="msg" role="status"></p>
@@ -119,6 +119,7 @@ async function importFull(o){
  return {skipped:0};
 }
 async function handle(txt,name){
+ if(!String(txt||'').trim()){MSG('This file is empty. Go back to the browser that contains your Reef Tools data, choose “Download all my data”, then select the downloaded JSON backup here.');return}
  var o=/^\s*</.test(txt)?fromHtml(txt):null;
  if(!o){try{o=JSON.parse(txt)}catch(e){}}
  if(!o||typeof o!=='object'){MSG('That file is not a Reef Tools data file.');return}
@@ -133,7 +134,7 @@ async function handle(txt,name){
   else if(o.app==='reef-invert-guide') mergeOwned('inv-own',o.owned,'inverts');
   else if(o.app==='reef-coral-planner') MSG('This is a Coral Planner backup. Restore it on the Coral Planner page with its own Restore backup button.');
   else if(o.fav!==undefined&&o.own!==undefined) applyCoral(o);
-  else MSG('That file was not recognised.');
+  else MSG('This file is not a recognised Reef Tools backup. Choose the JSON file created by “Download all my data”.');
  }catch(e){MSG('Import failed: '+e.message)}
 }
 $('imp').onclick=function(){$('file').click()};
