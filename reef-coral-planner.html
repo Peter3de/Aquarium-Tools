@@ -282,7 +282,7 @@ function drawCorals(){var g=$('cz');if(!g)return;var fs=+$('svg').style.getPrope
  S.placed.forEach(function(c,k){var cc=C[c.j],p=parAt(c.x,c.d),st=stat(c.j,p),col=st.k==='ok'?'#2fb37a':st.k==='warn'?'#e0a21b':'#d6362a',bad=neigh(k).length>0;
  o+='<g data-k="'+k+'" style="cursor:grab;touch-action:none"><circle cx="'+c.x+'" cy="'+c.d+'" r="'+r+'" fill="'+cc[4]+'" stroke="'+col+'" stroke-width="'+(r*.28)+'"'+(bad?' stroke-dasharray="'+(r*.5)+' '+(r*.3)+'"':'')+'/>'
  +(k===sel?'<circle cx="'+c.x+'" cy="'+c.d+'" r="'+(r*1.45)+'" fill="none" stroke="currentColor" stroke-width="'+(r*.12)+'"/>':'')
- +'<text x="'+c.x+'" y="'+(c.d+r+fs*1.1)+'" font-size="'+fs+'" text-anchor="middle" fill="currentColor" stroke="#0b2a52" stroke-width="'+(fs/6)+'" paint-order="stroke" style="pointer-events:none">'+esc(cc[0].split(' ').slice(0,2).join(' '))+'</text></g>'});
+ +'<text x="'+c.x+'" y="'+(c.d+r+fs*1.1)+'" font-family="Figtree,system-ui,sans-serif" font-size="'+fs+'" font-weight="400" text-anchor="middle" fill="currentColor" style="pointer-events:none">'+esc(cc[0].split(' ').slice(0,2).join(' '))+'</text></g>'});
  g.innerHTML=o}
 function drawLegend(){$('leg').innerHTML=[['#3b4a6b','Estimated under 50 PAR'],['#2f9e8f','Estimated 50–150: soft and LPS'],['#d9a21b','Estimated 150–250: Montipora and bright LPS'],['#d6226f','Estimated 250–450: Acropora and SPS'],['#8a1fa8','Estimated over 450']].map(function(a){return '<span><i style="background:'+a[0]+'"></i>'+a[1]+'</span>'}).join('')+'<span>Ring: green good, amber slightly off, red wrong. Dashed ring: too close to a neighbour.</span>'}
 function render(){clampAll();rescale();initSvg();drawHeat();drawCorals();drawLegend();showDetail();showList();fields()}
