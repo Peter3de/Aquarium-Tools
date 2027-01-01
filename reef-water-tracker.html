@@ -13,8 +13,8 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.5 Figtree,system-ui,sans-serif;min-height:100%}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--ln)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:relative;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--ln)}
+/* Header stays in normal document flow; no fixed safe-area overlay is needed. */
 h1{font:800 26px/1.1 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 10px;letter-spacing:-.01em}
 h1 span{color:var(--ac)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
@@ -77,7 +77,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 </style>
 <link rel="stylesheet" href="reef-theme.css">
 </head><body>
-<!--reef-nav--><style>.rnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--ln)}.rnav a{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:600 14px/1.3 Figtree,system-ui,sans-serif;text-decoration:none}.rnav a:hover{border-color:var(--ac)}.rnav a[aria-current=page]{background:var(--ac);border-color:var(--ac);color:#fff}.rnav a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}</style><nav class="rnav" aria-label="Reef Tools"><a href="index.html">Home</a><a href="reef-water-tracker.html" aria-current="page">Water Tracker</a><a href="reef-water-chemistry.html">Water Chemistry</a><a href="reef-coral-guide.html">Coral Guide</a><a href="reef-coral-planner.html">Coral Planner</a><a href="reef-fish-guide.html">Fish Guide</a><a href="reef-invert-guide.html">Invert Guide</a><a href="how-to-use.html">How to use</a></nav><script>(function(){var c=document.querySelector(".rnav [aria-current]");if(c&&c.scrollIntoView)c.scrollIntoView({inline:"center",block:"nearest"})})()</script><!--/reef-nav-->
+<!--reef-nav--><style>.rnav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--ln)}.rnav a{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:600 14px/1.3 Figtree,system-ui,sans-serif;text-decoration:none}.rnav a:hover{border-color:var(--ac)}.rnav a[aria-current=page]{background:var(--ac);border-color:var(--ac);color:#fff}.rnav a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}</style><nav class="rnav" aria-label="Reef Tools"><a href="index.html">Home</a><a href="reef-water-tracker.html" aria-current="page">Water Tracker</a><a href="reef-water-chemistry.html">Water Chemistry</a><a href="reef-coral-guide.html">Coral Guide</a><a href="reef-coral-planner.html">Coral Planner</a><a href="reef-fish-guide.html">Fish Guide</a><a href="reef-invert-guide.html">Invert Guide</a><a href="reef-pests.html">Aquarium Pests</a><a href="reef-specialist-animals.html">Specialist Animals</a><a href="how-to-use.html">How to use</a></nav><!--/reef-nav-->
 
 <header>
 <h1>Reef <span>Water</span> Tracker</h1>
@@ -89,15 +89,15 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <label>Units<select id="un"><option value="metric">Metric: °C, cm, litres, grams</option><option value="us">US: °F, inches, US gallons, ounces</option></select></label>
 <label>Tank size<select id="pre"></select></label>
 <div class="dm"><label><span>Length (<span id="uL">cm</span>)</span><input id="L" type="number" step="any"></label><label><span>Width (<span id="uW">cm</span>)</span><input id="W" type="number" step="any"></label><label><span>Depth (<span id="uH">cm</span>)</span><input id="H" type="number" step="any"></label></div>
-<div class="two"><label><span>Sump or extra water (<span id="uS">litres</span>)</span><input id="sump" type="number" min="0" step="any" value="0"></label><label><span>Or enter total volume in <span id="uT">litres</span> (optional)</span><input id="lit" type="number" min="0" step="any" placeholder="Overrides the size above"></label></div>
+<div class="two"><label><span>Sump operating water (<span id="uS">litres</span>)</span><input id="sump" type="number" min="0" step="any" value="0"></label><label><span>Known total system water (<span id="uT">litres</span>; includes sump)</span><input id="lit" type="number" min="0" step="any" placeholder="Overrides display estimate and sump"></label></div>
 <p class="vol" id="vol"></p>
-<p>Working volume is an estimate. It uses a flat 10% allowance for rock and sand and does not account for the water actually displaced by your rock, substrate and equipment. If you know your real system volume, enter it as total volume. Your tank settings are saved on this device. Choose the coral group above to match your tank. Ranges come from the Reef Coral Guide. Units only change what you see and type in; readings, backups and CSV exports are always stored in metric.</p></div></details>
+<details class="reef-callout note"><summary>Note: How water volume is estimated and what tank presets include</summary><div class="reef-callout-body"><p>For generic tanks, estimated system water = 90% of the display dimensions plus the sump operating water you enter; the 10% allowance is only a rough estimate. Manufacturer presets with a published combined volume use that figure directly, so the sump is not added a second time. Red Sea REEFER presets use each model's published total system volume (display + operating sump); the XL 425 V1 is 332 L + 90 L = 422 L, and G2+ and G3+ models are listed separately by generation. G3+ REEFER, REEFER-S and Peninsula presets use Red Sea's published total system water volumes (display + operating sump); the earlier Peninsula 500/650 models are also listed separately. MAX NANO G2 presets use Red Sea's published total system water volume including the rear filtration compartment; their separate freshwater ATO reservoirs are excluded; CADE S2 presets use the manufacturer’s stated total-system capacities. Waterbox INFINIA 150.4 and 190.5 figures are total volume less the separate ATO reservoir (540 L and 679 L respectively). Aqua One 300/400 figures add the published 75 L sump maximum-water-level volume to the display volume; these are nominal maximum figures, not a measured running-water volume. NYOS OPUS G2 presets use manufacturer-published gross display volume plus gross sump volume at the stated 21 cm water level; separate refill/ATO reservoirs are excluded. These are nominal gross figures, so adjust the known total down for rock, sand and equipment displacement. Fluval Sea EVO 5, EVO 13.5 and Flex Saltwater 32.5 presets use the manufacturer-stated nominal aquarium capacity; their rear filtration is integrated into the all-in-one aquarium, so no separate sump volume is added. These are nominal gross capacities, not measured net water after substrate, rock and equipment displacement; reduce the known total to your best estimate for dosing. D-D Reef-Pro 600/900/1200/1500S/1800 presets use manufacturer-published display dimensions only. D-D's current specification table and individual model pages show conflicting water-volume figures for some models; enter the actual operating sump water volume yourself and use a measured or otherwise reliable total system-water figure for dosing. Do not include the ATO reservoir. Fiji Cube INT-M 32/48/57/76 and EXT 48/57/76/95 presets use published display dimensions only. Sump operating water level is adjustable; enter the actual running sump water volume. Exclude the separate freshwater reservoir. Waterbox INFINIA Reef 230.6 and INFINIA FRAG 125.4/155.5/175.6 presets use manufacturer-published display dimensions only; enter the actual operating sump water volume. The separate ATO reservoir is excluded. Innovative Marine NUVO INT and EXT presets use manufacturer-published display dimensions only; enter the actual operating sump water volume yourself. The displayed working volume uses the tracker’s rough 90% display estimate plus that sump entry. No ATO reservoir is included. If you measure or calculate a reliable net volume, enter it here; a known total replaces the display estimate and sump entry. Your tank settings are saved on this device. Choose the coral group above to match your tank. Ranges come from the Reef Coral Guide. Units only change what you see and type in; readings, backups and CSV exports are always stored in metric. Salinity in SG is an approximation anchored at 35 ppt = 1.0264; actual SG depends on the instrument’s calibration/reference temperature. For best accuracy, use ppt and calibrate with a 35 ppt seawater standard.</p></div></details><details class="reef-callout caution"><summary>Caution: Important: use actual water volume for dosing</summary><div class="reef-callout-body"><p>Rock, sand, substrate and equipment displace water. Manufacturer capacities are often nominal or gross figures, not the amount of water actually in your system. For dosing calculations, reduce the estimate to account for displacement, or enter a measured/reliable net total in <b>Known total system water</b>. That value includes the sump and overrides the display estimate and sump entry.</p></div></details></div></details>
 
 <div class="ph"><h3>Tank parameters</h3>
 <label class="mu" style="display:flex;gap:10px;align-items:center;margin:0 0 8px">Test date<input id="dt" type="date" style="width:auto"></label>
 <p class="mu" id="ln" style="margin:0 0 8px"></p>
 <div class="w"><table><tr><th>Parameter</th><th>Your reading</th><th>Ideal</th><th>Tolerated</th><th>Status</th></tr><tbody id="rows"></tbody></table></div>
-<p><span id="gn"></span>Ideal is where to aim. Tolerated is what the coral can survive for short periods, so a reading outside it is flagged as very low or very high. Stability matters more than hitting exact numbers: avoid swings in alkalinity of more than 1 dKH per day, and in temperature of more than <span id="dr">1 °C</span> per day.</p>
+<p><span id="gn"></span>Ideal is a practical operating target, not a biological boundary. Tolerated ranges are broad warning guides, not guarantees of safety for every species. Stability and gradual acclimation matter more than chasing a decimal value. For nitrate and phosphate, a single low or undetectable result is not automatically a problem; confirm the trend and consider coral condition, feeding and the wider system before changing nutrients.  Do not chase a fixed nitrate-to-phosphate ratio. <a href="https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/" target="_blank" rel="noopener">Randy Holmes-Farley’s 2025 nutrient discussion</a> illustrates how broad the workable range can be for a mature mixed reef; the narrower bands here are practical starting points, not a universal consensus. Avoid rapid temperature changes; the daily 1 °C figure is a conservative alert guide, not a universal safe-change threshold.</p>
 <div class="row"><button class="btn p" id="save" type="button">Save to log</button></div></div>
 
 <div class="ph"><h3>What to do, in order of priority</h3><div id="out"></div></div>
@@ -105,18 +105,23 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="ph" id="gp"><h3>Trends</h3><div class="chips" id="gr" style="margin:0 0 8px"></div><p class="mu" style="margin:0 0 6px">Charts to show. Temperature, pH and salinity change slowly, so they start hidden. Tap a name to show or hide it.</p><div class="chips" id="gt" style="margin:0 0 8px"></div><div class="gg" id="gc"></div><p class="mu">Each dot is one saved reading. Dates are the day you entered them, so the graph is not shifted by time zone.</p></div>
 
 <details class="lt"><summary>My log</summary><div class="lb"><div class="scroll" id="log"></div>
-<div class="bk" id="bkwrap"><button class="btn" id="bk" type="button">Download backup</button><button class="btn" id="bkc" type="button">Copy backup</button><button class="btn" id="rs" type="button">Restore backup</button><button class="btn" id="csv" type="button">Export CSV</button></div>
-<input id="rsf" type="file" accept=".json,application/json" hidden>
-<textarea id="bkt" hidden aria-label="Backup text" placeholder="Paste a backup here, then select Restore backup."></textarea>
+<div class="bk" id="bkwrap"><p class="mu"><a href="reef-data-transfer.html">Back up or restore all Reef Tools data</a> — one file for your readings, settings, planner and saved livestock/photos.</p><button class="btn" id="csv" type="button">Export CSV</button></div>
 <p class="mu" id="bkm" role="status" style="margin:0 0 8px"></p>
 <p>Saved on this device only. With two or more entries, the tracker estimates how fast alkalinity, calcium and magnesium are used.</p></div></details>
 </main>
 <footer>Guidelines only. Dose amounts are the pure-chemical equivalents; for commercial products follow the label. Change parameters slowly, retest after each adjustment, and confirm odd readings with a second test kit. SG and ppt are converted at about 25 °C (1.025 SG is roughly 34 ppt).<br><!--reef-contact--><span class="rcon">Questions or feedback? <button type="button" class="rmail">Email Peter</button> · <button type="button" class="rcopy">Copy address</button> <span class="rst" role="status" aria-live="polite"></span></span><style>.rcon button{background:none;border:0;padding:0;margin:0;color:var(--ac);font:600 13px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer}.rcon button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.rcon .rst{margin-left:6px}</style><script>(function(){var r=function(x){return x.split("").reverse().join("")},A=function(){return r("ede.retep")+"@"+r("moc.liamg")},b=document.querySelector(".rcon");if(!b)return;b.querySelector(".rmail").addEventListener("click",function(){var t=document.createElement("a");t.href="mailto:"+A()+"?subject="+encodeURIComponent("Reef Tools");document.body.appendChild(t);t.click();t.remove()});b.querySelector(".rcopy").addEventListener("click",function(){var s=b.querySelector(".rst"),d=function(m){s.textContent=m;setTimeout(function(){s.textContent=""},2500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(A()).then(function(){d("Address copied.")},function(){d("Could not copy.")});else d("Could not copy.")})})()</script><noscript> (Turn on JavaScript to show the contact options.)</noscript><!--/reef-contact--><br>© 2026 Peter Ede</footer>
+<script src="reef-calculation-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+let storageNoticeEl;
+function storageNotice(message){
+ if(!storageNoticeEl){storageNoticeEl=document.createElement('p');storageNoticeEl.id='storage-notice';storageNoticeEl.setAttribute('role','alert');storageNoticeEl.setAttribute('aria-live','assertive');storageNoticeEl.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid var(--bad);border-radius:10px;background:var(--badbg);color:var(--bad);font-weight:600';const main=document.querySelector('main');if(main)main.prepend(storageNoticeEl)}
+ storageNoticeEl.textContent=message;
+}
 const localDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const GURL='reef-coral-guide.html';
-const K=.00074,s2p=g=>(g-1)/K;
+// Approximate reef-aquarium conversion anchored to 35 ppt = SG 1.0264. SG depends on instrument reference/calibration temperature; prefer ppt or calibrate with a 35 ppt seawater standard.
+const K=.0264/35,s2p=g=>(g-1)/K;
 const P=[{k:'sal',n:'Salinity',u:'ppt'},{k:'temp',n:'Temperature',u:'°C',s:.1},{k:'ph',n:'pH',u:'',s:.01},{k:'alk',n:'Alkalinity',u:'dKH',s:.1},{k:'ca',n:'Calcium',u:'ppm',s:1},{k:'mg',n:'Magnesium',u:'ppm',s:5},{k:'no3',n:'Nitrate',u:'ppm',s:.5},{k:'po4',n:'Phosphate',u:'ppm',s:.01},{k:'nh3',n:'Ammonia',u:'ppm',s:.01},{k:'no2',n:'Nitrite',u:'ppm',s:.01}];
 const N={nh3:[0,.05,0,.1],no2:[0,.05,0,.1]};
 // [ideal low, ideal high, tolerated low, tolerated high] (Soft, LPS, SPS from the Reef Coral Guide)
@@ -124,11 +129,90 @@ const R={
 soft:{...N,temp:[24,26,22,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.3,7.9,8.4],alk:[7,11,6,12,7,9],ca:[400,440,380,460],mg:[1280,1380,1200,1420],no3:[2,10,.5,20],po4:[.03,.1,.01,.2]},
 lps:{...N,temp:[24,26,23,28],sal:[34,35,s2p(1.024),s2p(1.027)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,9],ca:[400,450,380,470],mg:[1280,1380,1250,1420],no3:[2,10,1,15],po4:[.03,.1,.02,.15]},
 sps:{...N,temp:[25,26,24,27],sal:[34,35,s2p(1.024),s2p(1.026)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,8.5],ca:[420,450,400,470],mg:[1300,1400,1280,1420],no3:[1,5,.5,10],po4:[.01,.05,.005,.1]},
-mixed:{...N,temp:[25,26,24,27],sal:[34,35,s2p(1.024),s2p(1.026)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,8.5],ca:[420,440,400,460],mg:[1300,1380,1280,1420],no3:[2,5,1,10],po4:[.03,.05,.02,.1]},
-fowlr:{...N,temp:[24,27,23,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.4,8,8.5],alk:[7,11,6,12],ca:[380,450,350,480],mg:[1250,1400,1200,1450],no3:[0,20,0,40],po4:[0,.2,0,.5]}};
+mixed:{...N,temp:[25,26,24,27],sal:[34,35,s2p(1.024),s2p(1.026)],ph:[8.1,8.3,8,8.4],alk:[7,11,6,12,7,8.5],ca:[420,440,400,460],mg:[1300,1380,1280,1420],no3:[2,10,1,10],po4:[.03,.1,.02,.1]},
+fowlr:{...N,temp:[24,27,23,28],sal:[34,35,s2p(1.023),s2p(1.027)],ph:[8.1,8.4,8,8.5],alk:[7,11,6,12],ca:[350,450,350,480],mg:[1150,1350,1150,1450],no3:[0,20,0,40],po4:[0,.2,0,.5]}};
 const G=[['mixed','Mixed reef'],['soft','Soft corals'],['lps','LPS'],['sps','SPS'],['fowlr','Fish only']];
-const TK=[["30 × 30 × 30 cm nano cube",30,30,30],["45 × 45 × 45 cm cube",45,45,45],["60 × 45 × 45 cm",60,45,45],["90 × 45 × 45 cm",90,45,45],["120 × 50 × 50 cm",120,50,50],["4 × 2 × 2 ft (122 × 61 × 61 cm)",122,61,61],["5 × 2 × 2 ft (152 × 61 × 61 cm)",152,61,61],["6 × 2 × 2 ft (183 × 61 × 61 cm)",183,61,61],["6 × 3 × 2.5 ft (183 × 91 × 76 cm)",183,91,76],["8 × 3 × 2.5 ft (244 × 91 × 76 cm)",244,91,76]];
-const F={alk:.030,ca:.00367,mg:.00836},M={alk:1,ca:20,mg:50};
+const TK=[["30 × 30 × 30 cm (11.8 × 11.8 × 11.8 in) nano cube",30,30,30],["45 × 45 × 45 cm (17.7 × 17.7 × 17.7 in) cube",45,45,45],["60 × 45 × 45 cm (23.6 × 17.7 × 17.7 in)",60,45,45],["90 × 45 × 45 cm (35.4 × 17.7 × 17.7 in)",90,45,45],["120 × 50 × 50 cm (47.2 × 19.7 × 19.7 in)",120,50,50],["4 × 2 × 2 ft (122 × 61 × 61 cm)",122,61,61],["5 × 2 × 2 ft (152 × 61 × 61 cm)",152,61,61],["6 × 2 × 2 ft (183 × 61 × 61 cm)",183,61,61],["6 × 3 × 2.5 ft (183 × 91 × 76 cm)",183,91,76],["8 × 3 × 2.5 ft (244 × 91 × 76 cm)",244,91,76],
+["Red Sea REEFER XL 425 V1 — 332 L display + 90 L sump = 422 L total",120,57.5,55,422,90],
+["Red Sea REEFER 170 G2+ — 128 L display + 37 L sump = 165 L total",60,50,51,165,37],
+["Red Sea REEFER 200 G2+ — 158 L display + 42 L sump = 200 L total",60,57.5,53,200,42],
+["Red Sea REEFER 250 G2+ — 203 L display + 42 L sump = 245 L total",90,50,53,245,42],
+["Red Sea REEFER 300 G2+ — 246 L display + 54 L sump = 300 L total",90,57.5,55,300,54],
+["Red Sea REEFER 350 G2+ — 273 L display + 69 L sump = 342 L total",120,50,53,342,69],
+["Red Sea REEFER 425 G2+ — 343 L display + 90 L sump = 433 L total",120,60,55,433,90],
+["Red Sea REEFER 525 G2+ — 423 L display / 116 L sump / 540 L total",150,60,55,540,116],
+["Red Sea REEFER 625 G2+ — 497 L display + 123 L sump = 620 L total",150,65,60,620,123],
+["Red Sea REEFER 750 G2+ — 600 L display + 150 L sump = 750 L total",180,65,60,750,150],
+["Red Sea REEFER 900 G2+ — 720 L display + 180 L sump = 900 L total",200,65,65,900,180],
+["Red Sea REEFER-S 850 G2+ — 680 L display + 170 L sump = 850 L total",180,68,65,850,170],
+["Red Sea REEFER-S 1000 G2+ — 795 L display + 205 L sump = 1000 L total",210,68,65,1000,205],
+["Red Sea MAX NANO G2 Cube — 62 L display / 75 L total system (rear sump)",45,45,45,75],
+["Red Sea MAX NANO G2 Peninsula — 87 L display / 100 L total system (rear sump)",45,58.5,45,100],
+["Red Sea MAX NANO G2 XL — 111 L display / 125 L total system (rear sump)",50,60,50,125],
+["Red Sea MAX NANO G2 XXL — 169 L display / 200 L total system (rear sump)",90,55,50,200],
+
+["Red Sea REEFER 200 G3+ — 158 L display + 42 L sump = 200 L total",60,57.4,53.1,200,42],
+["Red Sea REEFER 300 G3+ — 246 L display + 54 L sump = 300 L total",89.9,57.4,55.1,300,54],
+["Red Sea REEFER 425 G3+ — 343 L display + 90 L sump = 433 L total",119.9,59.9,55.1,433,90],
+["Red Sea REEFER 625 G3+ — 497 L display + 123 L sump = 620 L total",150.1,65,59.9,620,123],
+["Red Sea REEFER 750 G3+ — 600 L display + 150 L sump = 750 L total",180.1,65,59.9,750,150],
+["Red Sea REEFER-S 550 G3+ — 448 L display + 101 L sump = 549 L total",119.9,68.1,65,549,101],
+["Red Sea REEFER-S 700 G3+ — 564 L display + 135 L sump = 699 L total",150.1,68.1,65,699,135],
+["Red Sea REEFER-S 850 G3+ — 680 L display + 170 L sump = 850 L total",180.1,68.1,65,850,170],
+["Red Sea REEFER-S 1000 G3+ — 795 L display + 205 L sump = 1000 L total",210,68.1,65,1000,205],
+["Red Sea REEFER Peninsula 350 G3+ — 278 L display / 75 L sump / 352 L total",96,63.5,60,352,75],
+["Red Sea REEFER Peninsula 500 G3+ — 412 L display + 107 L sump = 519 L total",125,63.5,60,519,107],
+["Red Sea REEFER Peninsula S-700 G3+ — 568 L display + 137 L sump = 705 L total",150.9,68.1,65,705,137],
+["Red Sea REEFER Peninsula S-950 G3+ — 757 L display + 190 L sump = 947 L total",199.9,68.1,65,947,190],
+["Red Sea REEFER Peninsula 500 (original generation) — 398 L display + 102 L sump = 500 L total",125,60,60,500,102],
+["Red Sea REEFER Peninsula 650 (original generation) — 528 L display + 134 L sump = 662 L total",160,64,60,662,134],
+["NYOS OPUS G2 200 — 166 L gross display + 35 L sump at 21 cm = 201 L; ATO excluded",55,55,53,201,35],
+["NYOS OPUS G2 250 — 204 L gross display + 42 L sump at 21 cm = 246 L; ATO excluded",70,55,53,246,42],
+["NYOS OPUS G2 300 — 262 L gross display + 52 L sump at 21 cm = 314 L; ATO excluded",90,55,53,314,52],
+["NYOS OPUS G2 440 — 378 L gross display + 62 L sump at 21 cm = 440 L; ATO excluded",125,55,55,440,62],
+["Fluval Sea EVO 5 — 19 L nominal all-in-one capacity; rear filtration integrated",52,29.5,19,19],
+["Fluval Sea EVO 13.5 — 52 L nominal all-in-one capacity; rear filtration integrated",56,38.5,29,52],
+["Fluval Flex Saltwater 32.5 — 123 L nominal all-in-one capacity; rear filtration integrated",82,40,39,123],
+["Innovative Marine NUVO INT 50 — 29.92 × 23.62 × 16.14 in display; enter operating sump water",76,60,41],
+["Innovative Marine NUVO INT 75 — 35.4 × 23.6 × 19.7 in display; enter operating sump water",89.9,59.9,50],
+["Innovative Marine NUVO INT 100 — 47.3 × 23.6 × 19.7 in display; enter operating sump water",120.1,59.9,50],
+["Innovative Marine NUVO INT 112 — 35.4 × 35.4 × 19.7 in display; enter operating sump water",89.9,89.9,50],
+["Innovative Marine NUVO INT 150 — 47.3 × 35.4 × 19.7 in display; enter operating sump water",120.1,89.9,50],
+["Innovative Marine NUVO INT 170 — 59 × 30 × 21.7 in display; enter operating sump water",149.9,76.2,55.1],
+["Innovative Marine NUVO INT 200 — 70.9 × 30 × 21.7 in display; enter operating sump water",180.1,76.2,55.1],
+["Innovative Marine NUVO INT 200 Peninsula — 30 × 70.9 × 21.7 in display; enter operating sump water",76.2,180.1,55.1],
+["Innovative Marine NUVO INT 240 — 82.7 × 30 × 21.7 in display; enter operating sump water",210.1,76.2,55.1],
+["Innovative Marine NUVO EXT 50 — 30 × 23.6 × 16.1 in display; enter operating sump water",76.2,59.9,40.9],
+["Innovative Marine NUVO EXT 75 — 35.4 × 23.6 × 19.7 in display; enter operating sump water",89.9,59.9,50],
+["Innovative Marine NUVO EXT 100 — 47.3 × 23.6 × 19.7 in display; enter operating sump water",120.1,59.9,50],
+["CADE Reef S2 600 — 216 L display / 266 L total system",60,70,60,266],
+["CADE Reef S2 900 — 324 L display / 373 L total system",90,70,60,373],
+["CADE Reef S2 1200 — 432 L display / 512 L total system",120,70,60,512],
+["CADE Reef S2 1500 — 540 L display / 640 L total system",150,70,60,640],
+["CADE Reef S2 1800 — 648 L display + 134 L operating sump = 782 L total; ATO excluded",180,70,60,782],
+["CADE Reef S2 2100 — 887 L display + 182 L operating sump = 1,069 L total; ATO excluded",210,75,65,1069],
+["Waterbox INFINIA Reef 150.4 — 399 L display / approx. 540 L system water (ATO excluded)",122.3,64.3,55,540],
+["Waterbox INFINIA Reef 190.5 — 517 L display / approx. 679 L system water (ATO excluded)",153.6,64.3,57.5,679],
+["Waterbox INFINIA Reef 230.6 — 183.6 × 64.3 × 60 cm; enter operating sump water",183.6,64.3,60],
+["Waterbox INFINIA FRAG 125.4 — 122.3 × 64.3 × 41 cm; enter operating sump water",122.3,64.3,41],
+["Waterbox INFINIA FRAG 155.5 — 153.6 × 64.3 × 41 cm; enter operating sump water",153.6,64.3,41],
+["Waterbox INFINIA FRAG 175.6 — 183.6 × 64.3 × 41 cm; enter operating sump water",183.6,64.3,41],
+["Aqua One AquaReef 300 Series II — 300 L display + 75 L sump = 375 L max-level total",98,50,70,375],
+["Aqua One AquaReef 400 Series II — 400 L display + 75 L sump = 475 L max-level total",127,50,70,475],
+["D-D Reef-Pro 600 — 60 × 60 × 46 cm; enter operating sump water",60,60,46],
+["D-D Reef-Pro 900 — 90 × 60 × 46 cm; enter operating sump water",90,60,46],
+["D-D Reef-Pro 1200 — 120 × 60 × 46 cm; enter operating sump water",120,60,46],
+["D-D Reef-Pro 1500S — 150 × 60 × 56 cm; enter operating sump water",150,60,56],
+["D-D Reef-Pro 1800 — 180 × 60 × 56 cm; enter operating sump water",180,60,56],
+["Fiji Cube INT-M 32 — 23.62 × 19.69 × 15.75 in; enter operating sump water",60,50,40],
+["Fiji Cube INT-M 48 — 29.92 × 23.62 × 15.75 in; enter operating sump water",76,60,40],
+["Fiji Cube INT-M 57 — 35.43 × 23.62 × 15.75 in; enter operating sump water",90,60,40],
+["Fiji Cube INT-M 76 — 47.24 × 23.62 × 15.75 in; enter operating sump water",120,60,40],
+["Fiji Cube EXT 48 — 29.92 × 23.62 × 15.75 in; enter operating sump water",76,60,40],
+["Fiji Cube EXT 57 — 35.43 × 23.62 × 15.75 in; enter operating sump water",90,60,40],
+["Fiji Cube EXT 76 — 47.24 × 23.62 × 15.75 in; enter operating sump water",120,60,40],
+["Fiji Cube EXT 95 — 59.05 × 23.62 × 15.75 in; enter operating sump water",150,60,40]];
+const F=ReefCalc.PURE_FACTORS,M=ReefCalc.PARAMETER_DAILY_LIMITS;
 const CH={alk:'sodium bicarbonate (food or lab grade)',ca:'calcium chloride dihydrate (food or lab grade)',mg:'magnesium chloride hexahydrate (food or lab grade)'};
 // ---- Units: stored values are always metric; these helpers convert only for display and typed input ----
 const GAL=3.785411784,INCH=2.54,OZ=28.3495,LB=453.592;
@@ -158,14 +242,13 @@ $('dt').value=localDay();
 function labels(){const us=isUS();['uL','uW','uH'].forEach(id=>$(id).textContent=us?'in':'cm');$('uS').textContent=us?'US gal':'litres';$('uT').textContent=us?'US gal':'litres'}
 function showDims(){['L','W','H'].forEach((id,i)=>$(id).value=+outCm(D[i]).toFixed(1))}
 function syncPre(){let t=-1;TK.forEach((x,n)=>{if(x[1]==D[0]&&x[2]==D[1]&&x[3]==D[2])t=n});$('pre').value=t}
-function dimCh(fromPre){if(fromPre&&+$('pre').value>=0){const q=TK[+$('pre').value];D=[q[1],q[2],q[3]];showDims()}else{D=['L','W','H'].map((id,i)=>Math.max(20,inCm(+$(id).value)||[60,45,45][i]));syncPre()}update()}
+function dimCh(fromPre){if(fromPre&&+$('pre').value>=0){const q=TK[+$('pre').value];D=[q[1],q[2],q[3]];showDims();if(q[4]){$('sump').value=+outL(q[5]||0).toFixed(2);$('lit').value=+outL(q[4]).toFixed(2)}else{$('sump').value=0;$('lit').value=''}}else{const selected=+$('pre').value,wasModel=selected>=0&&!!TK[selected][4];D=['L','W','H'].map((id,i)=>Math.max(20,inCm(+$ (id).value)||[60,45,45][i]));if(wasModel){$('sump').value=0;$('lit').value=''}syncPre()}update()}
 function vol(){const l=inL(parseFloat($('lit').value));if(l>0)return l;return D[0]*D[1]*D[2]/1000*.9+(inL(parseFloat($('sump').value))||0)}
 function ranges(){P.forEach(p=>{const r=R[GP][p.k],z=p.k==='nh3'||p.k==='no2';const ue=$('u_'+p.k);if(ue)ue.textContent=un(p);$('ri_'+p.k).textContent=z?'0':rg(p,r[0],r[1])+(r[4]?' (optimal '+rg(p,r[4],r[5])+')':'');$('rt_'+p.k).textContent=z?'under 0.1 ppm':rg(p,r[2],r[3])});
- $('dr').textContent=TD();
- document.querySelectorAll('.chip[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GP));
- const nf=GP==='fowlr'||GP==='mixed';$('gl').href=GURL+(nf?'':'#'+GP);$('gl').textContent=nf?'Coral Guide':'See '+G.find(g=>g[0]===GP)[1]+' in the Guide';$('gn').textContent=GP==='mixed'?'Mixed reef uses the narrowest overlap of the Soft, LPS and SPS ranges, so every coral group is covered. ':''}
+  document.querySelectorAll('.chip[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GP));
+ const nf=GP==='fowlr'||GP==='mixed';$('gl').href=GURL+(nf?'':'#'+GP);$('gl').textContent=nf?'Coral Guide':'See '+G.find(g=>g[0]===GP)[1]+' in the Guide';$('gn').textContent=GP==='mixed'?'Mixed reef uses shared operating ranges intended to suit a range of coral types. Nutrient bands are practical guides, not universal limits. ':GP==='fowlr'?'For fish-only systems, calcium and magnesium are usually monitored rather than routinely dosed. Live rock, coralline algae and calcareous invertebrates can still use them; dose only when reliable tests and livestock demand justify it. ':''}
 
-function dose(k,d,V){const days=Math.max(1,Math.ceil(d/M[k]-1e-9)),tot=d*V*F[k];return{days,tot,per:tot/days}}
+function dose(k,d,V){const p=ReefCalc.planDose(k,d,V);return{days:p.days,tot:p.total,per:p.perDay}}
 function split(k,d,V,u){const o=dose(k,d,V);return `Raise by ${d.toFixed(k==='alk'?1:0)} ${u}. Dissolve about ${f(o.tot)} of ${CH[k]} in total, added over ${o.days} day${o.days>1?'s':''} (${f(o.per)} per day, never more than +${M[k]} ${u} per day). Retest 24 hours after each dose.`}
 
 function rec(p,x,s,V,ex){
@@ -175,13 +258,14 @@ function rec(p,x,s,V,ex){
  else if(k==='temp')m=s==='low'?`Check heater size and thermostat. Raise gradually, no more than ${TD()} per day.`:'Improve cooling: a fan across the surface, lid ventilation, or a chiller. Check pumps and lights for extra heat.';
  else if(k==='ph')m=s==='low'?'Low pH is usually low alkalinity or high indoor CO₂. Ventilate the room, run the skimmer on fresh air, and confirm alkalinity is in range.':'High pH can follow overdosing alkalinity or kalkwasser. Pause dosing and retest.';
  else if(k==='alk'||k==='ca'||k==='mg'){
-  if(s==='low')m=split(k,id-x,V,p.u)+(k==='mg'?' Fix magnesium first; low magnesium stops calcium and alkalinity from holding.':' Dose alkalinity and calcium on separate days or in separate parts of the tank. If magnesium is also low, fix that first.');
-  else{m=`Pause ${p.n.toLowerCase()} dosing until it falls back into range.`;if(ex){const fr={alk:7,ca:420,mg:1290}[k],pc=Math.max(1,Math.floor(Math.min(20,M[k]/(x-fr)*100)));m+=` It’s outside what corals tolerate, so also do ${/^(8|11|18)/.test(String(pc))?'an':'a'} ${pc}% water change (about ${vs(V*pc/100)}) with new salt water, which lowers it by about ${((x-fr)*pc/100).toFixed(k==='alk'?1:0)} ${p.u}. Repeat the next day if it is still too high, and never lower it by more than ${M[k]} ${p.u} in a day.`}}}
+  if(s==='low')m=split(k,id-x,V,p.u)+(k==='mg'?' Check magnesium independently; low magnesium can increase the likelihood of unwanted calcium-carbonate precipitation, but it does not create a mandatory dosing order.':' For ongoing consumption, calcium and alkalinity are generally used together; make separate corrections and never add concentrated solutions together. If magnesium is also low, assess and correct it separately.');
+  else{m=`Pause ${p.n.toLowerCase()} dosing and confirm the result with a repeat test. Assess this parameter independently; do not automatically change the other supplements.`;if(ex)m+=` This is outside the broad tolerated guide. If a water change is appropriate, first measure the freshly mixed salt water for ${p.n.toLowerCase()}: a water change only lowers the tank value when the replacement water is lower. Use the measured new-water value and keep the change gradual; this Tracker does not assume a fixed salt-mix composition.`}}
  else if(k==='no3'){
-  if(s==='high'){const pc=Math.min(30,Math.max(10,Math.round((1-id/x)*100)));m=`Do a ${pc}% water change (about ${vs(V*pc/100)}) and repeat weekly until in range. Also review feeding, skimmer performance and filter socks, and consider carbon.`}
-  else m='Nitrate is low for corals. Feed a little more or add fish food; corals can pale when nitrate and phosphate both bottom out.'}
- else if(k==='po4')m=s==='high'?'Do a 15–20% water change and use phosphate-removing media (GFO) in a reactor. Lower slowly, no faster than about 0.05 ppm per day, to avoid shocking corals.':'Phosphate is low. Feed a little more and ease off GFO, carbon or heavy skimming.';
- else m='Toxic to fish and corals. Do a 25–30% water change now, check for dead livestock or overfeeding, and confirm the biofilter is healthy. Consider an ammonia detoxifier while you fix it.';
+  if(s==='high'){m=ex?'Nitrate is above the broad tolerated guide. Confirm the result, review feeding and accumulated waste, and assess export. If it remains high, plan gradual changes; avoid abrupt reductions or increasing carbon dosing solely from one test.':'Nitrate is above the preferred band but within the broad tolerated guide. Confirm the trend and review feeding and waste export; one reading does not call for an automatic water change or dosing adjustment.'}
+  else m='Nitrate is below the preferred band. A single low or undetectable result is not automatically harmful. Confirm it with repeat testing and consider coral condition, feeding and other nutrient sources before changing anything.'}
+ else if(k==='po4')m=s==='high'?(ex?'Phosphate is above the broad tolerated guide. Confirm the result and trend, then review inputs and export. If reduction is needed, make gradual changes and monitor closely; avoid rapid phosphate removal.':'Phosphate is above the preferred band but within the broad tolerated guide. Confirm the trend before changing media or export; a single result does not require an automatic correction.'):'Phosphate is below the preferred band. A single low or undetectable result is not automatically harmful. Confirm it and consider coral condition and feeding before changing export or adding nutrients.';
+ else if(k==='nh3'){m='Any confirmed detectable ammonia deserves prompt attention. Repeat the test with a reliable method and check whether it reports total ammonia or free ammonia; toxicity depends strongly on pH and temperature. Increase aeration, inspect for dead livestock or trapped waste, check filtration and feeding, and if confirmed or fish are distressed, use a suitably matched partial water change with conditioned, temperature- and salinity-matched water. Do not rely on an ammonia detoxifier as a substitute for correcting the cause, and check whether it interferes with your test method.';}
+ else if(k==='no2'){m='Confirm the result and check the biofilter, recent livestock additions and any ammonia reading. Nitrite is generally less acutely toxic in seawater than in freshwater because chloride competes with nitrite uptake, but a rising reading can still indicate an immature or disrupted biofilter. Maintain aeration and stable conditions; investigate the cause rather than automatically applying a large water change.';}
  if(k==='nh3'||k==='no2')ex=true;
  return{k,ex,c:ex?'bad':c,t:`${ex?'⚠ ':''}${p.n}: ${fx(x)}${u} <span class="st ${ex?'ext':s}">${ex&&k!=='nh3'&&k!=='no2'?'Very ':''}${s==='low'?'Low':'High'}</span> (ideal ${fx(r[0])}–${fx(r[1])})`,m}}
 
@@ -189,7 +273,7 @@ function maint(k,x,V){
  const dt=$('dt').value,prev=LOG.filter(e=>e.d<dt&&e.v[k]!=null).sort((a,b)=>b.d.localeCompare(a.d))[0];
  if(!prev)return null;const days=(new Date(dt)-new Date(prev.d))/864e5;if(days<.5)return null;
  const c=(prev.v[k]-x)/days;if(c<=0)return null;const p=P.find(q=>q.k===k);
- return `${p.n}: dropping about ${c.toFixed(k==='alk'?2:1)} ${p.u} per day since ${prev.d}. Maintenance dose is roughly ${f(c*V*F[k])} of ${CH[k]} per day, split into several small doses or a dosing pump. This assumes you added nothing in between; if you did, real use is higher.`}
+ return `${p.n}: dropping about ${c.toFixed(k==='alk'?2:1)} ${p.u} per day since ${prev.d}. Maintenance dose is roughly ${f(c*V*F[k])} of ${CH[k]} per day, split into several small doses or a dosing pump. This is only a net-change estimate and assumes no dosing, water changes or other inputs/outputs between tests. If anything changed the parameter in between, the estimate may not represent actual biological consumption.`}
 
 function update(){
  const V=vol(),val={},recs=[];
@@ -272,18 +356,18 @@ function buildView(){$('pn').innerHTML='<button class="chip" type="button" data-
 $('pn').onclick=e=>{const t=e.target,d=t.dataset||{};
   if(d.p){Object.keys(PANELS).forEach(k=>VW[k]=d.p==='full')}
   else if(d.k){VW[d.k]=t.checked}else return;
-  try{localStorage.setItem('reef-view',JSON.stringify(VW))}catch(x){}
+  try{localStorage.setItem('reef-view',JSON.stringify(VW))}catch(x){storageNotice('Could not save your panel preferences.')}
   buildView();applyView();drawGraphs()};
 $('gr').onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r==null)return;GR=+r;drawGraphs()};
-$('gt').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;GS[c]=!GS[c];try{localStorage.setItem('reef-charts',JSON.stringify(GS))}catch(x){}drawGraphs()};
+$('gt').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;GS[c]=!GS[c];try{localStorage.setItem('reef-charts',JSON.stringify(GS))}catch(x){storageNotice('Could not save your chart preferences.')}drawGraphs()};
 buildView();applyView();
 function renderLog(){
  if(!LOG.length){$('log').innerHTML='<p class="mu">No saved readings yet. Fill in your results and select Save to log.</p>';return}
  const ab={sal:'Sal',temp:'Temp',ph:'pH',alk:'Alk',ca:'Ca',mg:'Mg',no3:'NO₃',po4:'PO₄',nh3:'NH₃',no2:'NO₂'};
  $('log').innerHTML=[...LOG].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="le"><div class="lh"><b>${e.d}</b><button class="btn s" data-d="${e.d}" aria-label="Delete entry ${e.d}">Delete</button></div><div class="lg">${P.map(q=>`<span title="${q.n}"><i>${ab[q.k]}${q.k==='sal'?' ('+(SU==='sg'?'SG':'ppt')+')':''}</i>${e.v[q.k]==null?'–':ev(q.k,e.v[q.k])}</span>`).join('')}</div></div>`).join('')}
-function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG))}catch(e){}}
+function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG));return true}catch(e){storageNotice('Could not save your water log. Your browser may be out of storage or blocking site data. Download a backup if your existing log is important.');return false}}
 // Tank settings: volumes are stored in litres so they survive a unit change.
-function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}))}catch(e){}}
+function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}));return true}catch(e){storageNotice('Could not save your tank settings. Changes may be lost when you close or reload this page.');return false}}
 function loadTank(){try{const t=JSON.parse(localStorage.getItem('reef-tank')||'null');if(!t)return;
  if(Array.isArray(t.D)&&t.D.length===3&&t.D.every(v=>v>0))D=t.D;
  const sL=t.sumpL??(parseFloat(t.sump)||0);
@@ -306,13 +390,13 @@ $('un').onchange=()=>{
   cv('lit',toUS?(v=>v/GAL):(v=>v*GAL));
  }
  UNIT=toUS?'us':'metric';
- try{localStorage.setItem('reef-units',UNIT)}catch(e){}
+ try{localStorage.setItem('reef-units',UNIT)}catch(e){storageNotice('Could not save your unit preference.')}
  labels();showDims();ranges();renderLog();update();saveTank()};
 $('chips').onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){GP=g;ranges();update()}};
 ['sump','lit','dt',...P.map(p=>'i_'+p.k)].forEach(id=>$(id).oninput=update);
 $('save').onclick=()=>{const v={};P.forEach(p=>{const e=$('i_'+p.k).value;if(e==='')return;const n=parseFloat(e);v[p.k]=p.k==='sal'?+toP(n).toFixed(1):p.k==='temp'?+inC(n).toFixed(2):n});
- if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});persist();renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
-$('log').onclick=e=>{const d=e.target.dataset.d;if(d){LOG=LOG.filter(x=>x.d!==d);persist();renderLog();update()}};
+ if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);const prior=old?{...old.v}:null;if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});if(!persist()){if(old)old.v=prior;else LOG=LOG.filter(e=>e.d!==dy);renderLog();update();$('ln').textContent='Save failed. Your log was not changed.';return}renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
+$('log').onclick=e=>{const d=e.target.dataset.d;if(d){const prior=LOG;LOG=LOG.filter(x=>x.d!==d);if(!persist()){LOG=prior;renderLog();return}renderLog();update()}};
 function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=ev(p.k,v)});$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
 try{UNIT=localStorage.getItem('reef-units')==='us'?'us':'metric'}catch(e){UNIT='metric'}
 $('un').value=UNIT;
@@ -322,37 +406,19 @@ labels();showDims();syncPre();ranges();renderLog();loadLast();update();
 P.forEach(p=>$('i_'+p.k).addEventListener('input',()=>{$('ln').textContent=''}));
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-x]');if(a&&window.top===window.self)a.removeAttribute('target')},true);
 
-// ---- Backup, restore and CSV export for the log ----
+// ---- CSV export for the log ----
 (function(){
- const KEYS=P.map(p=>p.k),msg=t=>{$('bkm').textContent=t};
+ const msg=t=>{$('bkm').textContent=t};
  function localDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
  const stamp=()=>localDay();
  const sorted=()=>[...LOG].sort((a,b)=>a.d.localeCompare(b.d));
  const dl=(name,text,type)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}};
- const bk=()=>JSON.stringify({app:'reef-water-tracker',version:1,saved:stamp(),log:sorted()},null,1);
- const none=()=>{if(LOG.length)return false;msg('Nothing to back up yet. Save a reading to the log first.');return true};
- $('bk').onclick=()=>{if(none())return;msg(dl('reef-water-tracker-backup-'+stamp()+'.json',bk(),'application/json')?'Backup downloaded. If no file appeared, your browser may block downloads: use Copy backup instead.':'The download could not start. Use Copy backup instead.')};
- $('bkc').onclick=()=>{if(none())return;const t=bk(),x=$('bkt');x.hidden=false;x.value=t;x.select();
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>msg('Backup copied. Paste it somewhere safe.'),()=>msg('Copy the text in the box and keep it somewhere safe.'));
-  else msg('Copy the text in the box and keep it somewhere safe.')};
- function clean(o){const arr=Array.isArray(o)?o:(o&&Array.isArray(o.log)?o.log:null);if(!arr)return null;const m=new Map();
-  arr.forEach(e=>{if(!e||typeof e.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.d)||!e.v||typeof e.v!=='object')return;const v={};
-   KEYS.forEach(k=>{const raw=e.v[k];if(raw===null||raw===undefined||raw==='')return;const n=typeof raw==='number'?raw:parseFloat(raw);if(isFinite(n))v[k]=n});
-   if(Object.keys(v).length)m.set(e.d,{d:e.d,v})});
-  return m.size?[...m.values()]:null}
- function restore(txt){let o;try{o=JSON.parse(txt)}catch(e){msg('That is not a Reef Water Tracker backup.');return}
-  const en=clean(o);if(!en){msg('No readings were found in that backup.');return}
-  const ds=new Set(en.map(e=>e.d));LOG=LOG.filter(e=>!ds.has(e.d)).concat(en);persist();renderLog();update();
-  $('bkt').value='';$('bkt').hidden=true;
-  msg('Restored '+en.length+(en.length===1?' entry':' entries')+'. Any entries with the same date were replaced.')}
- $('rs').onclick=()=>{const x=$('bkt');if(!x.hidden&&x.value.trim()){restore(x.value);return}
-  x.hidden=false;msg('Choose a backup file, or paste a backup into the box and select Restore backup again.');$('rsf').click()};
- $('rsf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restore(String(r.result));r.readAsText(f);e.target.value=''};
  $('csv').onclick=()=>{if(!LOG.length){msg('Nothing to export yet. Save a reading to the log first.');return}
   const q=x=>/[",\r\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;
   const H=['Date',...P.map(p=>p.n+(p.k==='sal'?' (ppt)':p.u?' ('+p.u+')':''))];
   const rows=sorted().map(e=>[e.d,...P.map(p=>e.v[p.k]==null?'':String(e.v[p.k]))]);
   const t=[H,...rows].map(r=>r.map(q).join(',')).join('\r\n');
   msg(dl('reef-water-tracker-log-'+stamp()+'.csv','\ufeff'+t,'text/csv')?'CSV downloaded. Salinity is in ppt. If no file appeared, your browser may block downloads.':'The download could not start.')};
-})();
-</script></body></html>
+})();;
+</script><script src="reef-global-search.js" defer></script>
+</body></html>
