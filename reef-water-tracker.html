@@ -98,7 +98,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <p class="mu" id="ln" style="margin:0 0 8px"></p>
 <div class="w"><table><tr><th>Parameter</th><th>Your reading</th><th>Ideal</th><th>Tolerated</th><th>Status</th></tr><tbody id="rows"></tbody></table></div>
 <p><span id="gn"></span>Ideal is a practical operating target, not a biological boundary. Tolerated ranges are broad warning guides, not guarantees of safety for every species. Stability and gradual acclimation matter more than chasing a decimal value. For nitrate and phosphate, a single low or undetectable result is not automatically a problem; confirm the trend and consider coral condition, feeding and the wider system before changing nutrients.  Do not chase a fixed nitrate-to-phosphate ratio. <a href="https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/" target="_blank" rel="noopener">Randy Holmes-Farley’s 2025 nutrient discussion</a> illustrates how broad the workable range can be for a mature mixed reef; the narrower bands here are practical starting points, not a universal consensus. Avoid rapid temperature changes; the daily 1 °C figure is a conservative alert guide, not a universal safe-change threshold.</p>
-<div class="row"><button class="btn p" id="save" type="button">Save to log</button></div></div>
+<div class="row"><button class="btn p" id="save" type="button">Save to log</button><button class="btn" id="cancelEdit" type="button" hidden>Cancel edit</button></div></div>
 
 <div class="ph"><h3>What to do, in order of priority</h3><div id="out"></div></div>
 
@@ -364,7 +364,7 @@ buildView();applyView();
 function renderLog(){
  if(!LOG.length){$('log').innerHTML='<p class="mu">No saved readings yet. Fill in your results and select Save to log.</p>';return}
  const ab={sal:'Sal',temp:'Temp',ph:'pH',alk:'Alk',ca:'Ca',mg:'Mg',no3:'NO₃',po4:'PO₄',nh3:'NH₃',no2:'NO₂'};
- $('log').innerHTML=[...LOG].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="le"><div class="lh"><b>${e.d}</b><button class="btn s" data-d="${e.d}" aria-label="Delete entry ${e.d}">Delete</button></div><div class="lg">${P.map(q=>`<span title="${q.n}"><i>${ab[q.k]}${q.k==='sal'?' ('+(SU==='sg'?'SG':'ppt')+')':''}</i>${e.v[q.k]==null?'–':ev(q.k,e.v[q.k])}</span>`).join('')}</div></div>`).join('')}
+ $('log').innerHTML=[...LOG].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="le"><div class="lh"><b>${e.d}</b><span><button class="btn s" data-edit="${e.d}" aria-label="Edit entry ${e.d}">Edit</button> <button class="btn s" data-d="${e.d}" aria-label="Delete entry ${e.d}">Delete</button></span></div><div class="lg">${P.map(q=>`<span title="${q.n}"><i>${ab[q.k]}${q.k==='sal'?' ('+(SU==='sg'?'SG':'ppt')+')':''}</i>${e.v[q.k]==null?'–':ev(q.k,e.v[q.k])}</span>`).join('')}</div></div>`).join('')}
 function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG));return true}catch(e){storageNotice('Could not save your water log. Your browser may be out of storage or blocking site data. Download a backup if your existing log is important.');return false}}
 // Tank settings: volumes are stored in litres so they survive a unit change.
 function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}));return true}catch(e){storageNotice('Could not save your tank settings. Changes may be lost when you close or reload this page.');return false}}
@@ -394,9 +394,42 @@ $('un').onchange=()=>{
  labels();showDims();ranges();renderLog();update();saveTank()};
 $('chips').onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){GP=g;ranges();update()}};
 ['sump','lit','dt',...P.map(p=>'i_'+p.k)].forEach(id=>$(id).oninput=update);
-$('save').onclick=()=>{const v={};P.forEach(p=>{const e=$('i_'+p.k).value;if(e==='')return;const n=parseFloat(e);v[p.k]=p.k==='sal'?+toP(n).toFixed(1):p.k==='temp'?+inC(n).toFixed(2):n});
- if(!Object.keys(v).length)return;const dy=$('dt').value,old=LOG.find(e=>e.d===dy);const prior=old?{...old.v}:null;if(old)Object.assign(old.v,v);else LOG.push({d:dy,v});if(!persist()){if(old)old.v=prior;else LOG=LOG.filter(e=>e.d!==dy);renderLog();update();$('ln').textContent='Save failed. Your log was not changed.';return}renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.')};
-$('log').onclick=e=>{const d=e.target.dataset.d;if(d){const prior=LOG;LOG=LOG.filter(x=>x.d!==d);if(!persist()){LOG=prior;renderLog();return}renderLog();update()}};
+let editingDate=null;
+function setEditMode(on){editingDate=on?editingDate:null;$('save').textContent=on?'Update log entry':'Save to log';$('cancelEdit').hidden=!on}
+$('cancelEdit').onclick=()=>{setEditMode(false);$('ln').textContent='Edit cancelled.'};
+$('save').onclick=()=>{
+ const dy=$('dt').value;
+ if(!dy){$('ln').textContent='Choose a date first.';return}
+ const v={};P.forEach(p=>{const e=$('i_'+p.k).value;if(e===''){v[p.k]=null;return}const n=parseFloat(e);v[p.k]=p.k==='sal'?+toP(n).toFixed(1):p.k==='temp'?+inC(n).toFixed(2):n});
+ if(!Object.values(v).some(x=>x!=null))return;
+ if(editingDate){
+  const old=LOG.find(e=>e.d===editingDate);
+  if(!old){setEditMode(false);$('ln').textContent='That log entry could not be found. Refresh the log and try again.';return}
+  if(dy!==editingDate&&LOG.some(e=>e.d===dy)){$('ln').textContent='An entry already exists for '+dy+'. Choose a different date to avoid overwriting it.';return}
+  const prior={d:old.d,v:{...old.v}},idx=LOG.indexOf(old);
+  LOG[idx]={d:dy,v};
+  if(!persist()){LOG[idx]=prior;renderLog();update();$('ln').textContent='Update failed. Your log was not changed.';return}
+  setEditMode(false);renderLog();update();$('ln').textContent='Log entry for '+dy+' updated.';
+ }else{
+  const old=LOG.find(e=>e.d===dy),prior=old?{...old.v}:null;
+  if(old)Object.assign(old.v,Object.fromEntries(Object.entries(v).filter(([,x])=>x!=null)));else LOG.push({d:dy,v});
+  if(!persist()){if(old)old.v=prior;else LOG=LOG.filter(e=>e.d!==dy);renderLog();update();$('ln').textContent='Save failed. Your log was not changed.';return}
+  renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.');
+ }
+};
+$('log').onclick=e=>{
+ const edit=e.target.dataset.edit;
+ if(edit){
+  const entry=LOG.find(x=>x.d===edit);if(!entry)return;
+  $('dt').value=entry.d;P.forEach(p=>{$('i_'+p.k).value=entry.v[p.k]==null?'':ev(p.k,entry.v[p.k])});
+  editingDate=edit;setEditMode(true);$('ln').textContent='Editing '+edit+'. Clear a field to remove that parameter reading, then select Update log entry.';
+  $('dt').scrollIntoView({behavior:'smooth',block:'center'});return;
+ }
+ const d=e.target.dataset.d;
+ if(d&&confirm('Delete the entire log entry for '+d+'? This cannot be undone unless you have a backup.')){
+  const prior=LOG;LOG=LOG.filter(x=>x.d!==d);if(!persist()){LOG=prior;renderLog();return}renderLog();update()
+ }
+};
 function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=ev(p.k,v)});$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
 try{UNIT=localStorage.getItem('reef-units')==='us'?'us':'metric'}catch(e){UNIT='metric'}
 $('un').value=UNIT;
