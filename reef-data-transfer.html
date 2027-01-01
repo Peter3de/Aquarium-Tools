@@ -138,6 +138,6 @@ async function handle(txt,name){
  }catch(e){MSG('Import failed: '+e.message)}
 }
 $('imp').onclick=function(){$('file').click()};
-$('file').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){handle(String(r.result),f.name)};r.readAsText(f)};
+$('file').onchange=function(){var f=this.files[0];this.value='';if(!f)return;MSG('Reading '+f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)…');var r=new FileReader();r.onload=function(){MSG('File read. Checking backup…');Promise.resolve(handle(String(r.result),f.name)).catch(function(e){MSG('Import failed: '+(e&&e.message?e.message:'Unexpected error'))})};r.onerror=function(){MSG('Could not read the selected file. Please check that it is available and try selecting it again.')};r.onabort=function(){MSG('Reading the backup was cancelled.')};try{r.readAsText(f)}catch(e){MSG('Could not open the selected file: '+(e&&e.message?e.message:'File error'))}};
 })();
 </script></body></html>
