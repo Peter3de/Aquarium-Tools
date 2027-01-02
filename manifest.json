@@ -2,8 +2,8 @@
   "name": "Reef Tools",
   "short_name": "Reef Tools",
   "description": "Marine aquarium tools and practical husbandry guides.",
-  "id": "./",
-  "start_url": "./",
+  "id": "./reef-tools.html",
+  "start_url": "./reef-tools.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
