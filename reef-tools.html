@@ -49,6 +49,7 @@ function make(name,hash){
  if(frames[name])frames[name].remove();
  var f=document.createElement('iframe'),html=PG[name];
  f.title=TITLE[name];f.setAttribute('allow','clipboard-write; clipboard-read');
+ html=html.replace('<head>','<head><style>.rnav{display:none!important}</style>');
  if(hash)html=html.replace('<head>','<head><script>location.hash='+JSON.stringify(hash)+'<\/script>');
  f.srcdoc=html;
  if(name==='chemistry')f.addEventListener('load',liveFill);
