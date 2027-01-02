@@ -343,7 +343,7 @@ function add(){var v=inp.value.replace(/\s+/g,' ').trim().slice(0,40);m.textCont
 document.getElementById('va').onclick=add;inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();add()}};
 box.onclick=function(e){var b=e.target.closest&&e.target.closest('.vx');if(!b)return;var oldVr=vr[i],a=(vr[i]||[]).slice();a.splice(+b.getAttribute('data-n'),1);if(a.length)vr[i]=a;else delete vr[i];m.textContent='';if(!save()){if(oldVr===undefined)delete vr[i];else vr[i]=oldVr;m.textContent='Could not save this change. Check browser storage and try again.';return}draw();box.innerHTML=vlist(i);inp.focus()}}
 function draw(){var g=document.getElementById("grid");g.innerHTML="";var n=0;
-C.forEach(function(c,i){
+C.map(function(c,i){return {c:c,i:i}}).sort(function(a,b){return a.c[0].localeCompare(b.c[0])}).forEach(function(x){var c=x.c,i=x.i;
 if(grp=="Saved"?!fav[i]:grp=="Owned"?!own[i]:(grp=="Anemones"?c[2]!="Anemone":(grp!="All"&&c[2]!=grp)))return;
 if(term&&(c[0]+" "+c[1]+" "+(vr[i]||[]).join(" ")).toLowerCase().indexOf(term)<0)return;n++;
 var b=document.createElement("button");b.className="card";
