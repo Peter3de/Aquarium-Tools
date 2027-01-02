@@ -115,7 +115,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="ph" id="gp"><h3>Trends</h3><div class="chips" id="gr" style="margin:0 0 8px"></div><p class="mu" style="margin:0 0 6px">Charts to show. Temperature, pH and salinity change slowly, so they start hidden. Tap a name to show or hide it.</p><div class="chips" id="gt" style="margin:0 0 8px"></div><div class="gg" id="gc"></div><p class="mu">Each dot is one saved reading. Dates are the day you entered them, so the graph is not shifted by time zone.</p></div>
 
 <details class="lt"><summary>My log</summary><div class="lb"><div class="scroll" id="log"></div>
-<div class="bk" id="bkwrap"><p class="mu"><a href="reef-data-transfer.html">Back up or restore all Reef Tools data</a> — one file for your readings, settings, planner and saved livestock/photos.</p><button class="btn" id="csv" type="button">Export CSV</button></div>
+<div class="bk" id="bkwrap"><button class="btn" id="csv" type="button">Export CSV</button></div>
 <p class="mu" id="bkm" role="status" style="margin:0 0 8px"></p>
 <p>Saved on this device only. With two or more entries, the tracker estimates how fast alkalinity, calcium and magnesium are used.</p></div></details>
 </main>
@@ -321,7 +321,7 @@ let GR=90;
 const GRS=[[30,'1 month'],[90,'3 months'],[365,'1 year'],[0,'All']];
 const GK=['sal','temp','ph','alk','ca','mg','no3','po4'];
 const GDEF={sal:false,temp:false,ph:false,alk:true,ca:true,mg:true,no3:true,po4:true};
-const PANELS={graphs:['Trends graphs',()=>$('gp')],tools:['Backup and CSV tools',()=>$('bkwrap')]};
+const PANELS={graphs:['Trends graphs',()=>$('gp')],tools:['CSV export',()=>$('bkwrap')]};
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 let GS={};
 try{GS=JSON.parse(localStorage.getItem('reef-charts')||'null')||{}}catch(e){GS={}}
