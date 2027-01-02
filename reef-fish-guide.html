@@ -81,6 +81,8 @@ html,body,main,#grid{min-width:0;max-width:100%;}
 main{width:100%;}
 #grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 #grid>.wrap{width:100%;min-width:0;max-width:100%;}
+#grid>.rabbitfish-card{grid-column:1/-1;}
+#grid>.rabbitfish-card .card{width:100%;}
 #grid .card{width:100%;min-width:0;max-width:100%;white-space:normal;}
 #grid .card .t,#grid .card b{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;}
 @media(min-width:640px){#grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
@@ -226,7 +228,7 @@ function match(f,i){var g=G[f[2]];
  if(filt!=='All'&&filt!=='Owned'&&g!==filt)return false;
  if(qs&&(f[0]+' '+f[1]+' '+g).toLowerCase().indexOf(qs)<0)return false;return true}
 function card(f,i){var ph=(photos[f[0]]||[])[0];
- return '<div class="wrap"><label class="own" title="I own this fish"><input type="checkbox" data-o="'+i+'" aria-label="I own '+esc(f[0])+'"'+(own[f[0]]?' checked':'')+'></label><button class="card" data-i="'+i+'" type="button">'+(ph&&safePhoto(ph.d)?'<img class="cph" src="'+safePhoto(ph.d)+'" alt="'+esc(f[0])+'">':art(f,i))+'<span class="t"><b>'+esc(f[0])+'</b><i>'+esc(f[1])+'</i><span class="pill">'+f[5]+'</span> <span class="pill">'+f[4]+' L minimum</span></span></button></div>'}
+ return '<div class="wrap'+(/rabbitfish|foxface/i.test(f[0])?' rabbitfish-card':'')+'"><label class="own" title="I own this fish"><input type="checkbox" data-o="'+i+'" aria-label="I own '+esc(f[0])+'"'+(own[f[0]]?' checked':'')+'></label><button class="card" data-i="'+i+'" type="button">'+(ph&&safePhoto(ph.d)?'<img class="cph" src="'+safePhoto(ph.d)+'" alt="'+esc(f[0])+'">':art(f,i))+'<span class="t"><b>'+esc(f[0])+'</b><i>'+esc(f[1])+'</i><span class="pill">'+f[5]+'</span> <span class="pill">'+f[4]+' L minimum</span></span></button></div>'}
 function chips(){var n=Object.keys(own).filter(function(k){return own[k]}).length;
  $('chips').innerHTML=['All','Owned'].concat(G.slice().sort(function(a,b){return a.localeCompare(b)})).map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===filt)+'">'+esc(c)+(c==='Owned'?' ('+n+')':'')+'</button>'}).join('')}
 function render(){var out=[];F.map(function(f,i){return {f:f,i:i}}).sort(function(a,b){return a.f[0].localeCompare(b.f[0])}).forEach(function(x){if(match(x.f,x.i))out.push(card(x.f,x.i))});
