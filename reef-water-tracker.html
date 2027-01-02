@@ -103,6 +103,8 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 
 <div class="ph"><h3>Tank parameters</h3>
 <label class="mu" style="display:flex;gap:10px;align-items:center;margin:0 0 8px">Test date<input id="dt" type="date" style="width:auto"></label>
+<label style="display:grid;gap:4px;margin:0 0 8px;font-size:14px;font-weight:600">Salinity measurement method<select id="salMethod" aria-label="Salinity measurement method"><option value="hanna">Hanna HI98319 (digital, ATC)</option><option value="digital">Other digital conductivity meter</option><option value="refractATC">Refractometer with ATC</option><option value="refractNoATC">Refractometer without ATC</option><option value="hydrometer">Swing-arm or glass hydrometer</option><option value="other">Other / not sure</option></select></label>
+<p class="mu" id="salMethodNote" role="status" style="margin:0 0 10px">The Hanna HI98319 compensates for temperature internally. Enter its displayed ppt reading directly; Reef Tools Pro will not apply another correction.</p>
 <p class="mu" id="ln" style="margin:0 0 8px"></p>
 <div class="w"><table><tr><th>Parameter</th><th>Your reading</th><th>Ideal</th><th>Tolerated</th><th>Status</th></tr><tbody id="rows"></tbody></table></div>
 <p><span id="gn"></span>Ideal is a practical operating target, not a biological boundary. Tolerated ranges are broad warning guides, not guarantees of safety for every species. Stability and gradual acclimation matter more than chasing a decimal value. For nitrate and phosphate, a single low or undetectable result is not automatically a problem; confirm the trend and consider coral condition, feeding and the wider system before changing nutrients.  Do not chase a fixed nitrate-to-phosphate ratio. <a href="https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/" target="_blank" rel="noopener">Randy Holmes-Farley’s 2025 nutrient discussion</a> illustrates how broad the workable range can be for a mature mixed reef; the narrower bands here are practical starting points, not a universal consensus. Avoid rapid temperature changes; the daily 1 °C figure is a conservative alert guide, not a universal safe-change threshold.</p>
@@ -232,7 +234,9 @@ const inC=x=>isUS()?(x-32)*5/9:x;
 const tnum=c=>String(+(isUS()?c*9/5+32:c).toFixed(1));
 const TD=()=>isUS()?'1.8 °F':'1 °C';
 const vs=L=>{if(isUS()){const g=L/GAL;return (g>=10?Math.round(g):g.toFixed(1))+' US gal'}return (L>=10?Math.round(L):L.toFixed(1))+' L'};
-let D=[122,61,61],LOG=[],SU='ppt',GP='sps';
+let D=[122,61,61],LOG=[],SU='ppt',GP='sps',SM='hanna';
+const SAL_METHODS={hanna:{label:'Hanna HI98319 (digital, ATC)',note:'The Hanna HI98319 compensates for temperature internally. Enter its displayed ppt reading directly; Reef Tools Pro will not apply another correction.'},digital:{label:'Other digital conductivity meter',note:'Digital meters differ. Check whether your model has automatic temperature compensation (ATC) and follow its calibration instructions. Enter the displayed value; this app does not add a second correction.'},refractATC:{label:'Refractometer with ATC',note:'Use the reading according to the refractometer manufacturer’s instructions. ATC does not remove the need for correct seawater-standard calibration; this app will not apply another correction.'},refractNoATC:{label:'Refractometer without ATC',note:'Sample temperature can affect the reading. Use the manufacturer’s temperature-correction chart or method for that specific refractometer; this app does not apply a generic correction.'},hydrometer:{label:'Swing-arm or glass hydrometer',note:'Use the manufacturer’s temperature reference and correction chart for the specific hydrometer and sample temperature. Do not apply a generic correction in this app.'},other:{label:'Other / not sure',note:'Check the instrument instructions for its calibration and temperature-compensation method. Until confirmed, enter the instrument’s displayed result without an extra app correction.'}};
+function setSalMethodNote(){const m=SAL_METHODS[SM]||SAL_METHODS.other;$('salMethodNote').textContent=m.note;}
 try{LOG=JSON.parse(localStorage.getItem('reef-log')||'[]')}catch(e){LOG=[]}
 const sf=v=>SU==='sg'?(1+v*K).toFixed(3):String(+v.toFixed(1));
 const toP=v=>SU==='sg'?s2p(v):v;
@@ -375,7 +379,7 @@ function renderLog(){
  $('log').innerHTML=[...LOG].sort((a,b)=>b.d.localeCompare(a.d)).map(e=>`<div class="le"><div class="lh"><b>${e.d}</b><span><button class="btn s" data-edit="${e.d}" aria-label="Edit entry ${e.d}">Edit</button> <button class="btn s" data-d="${e.d}" aria-label="Delete entry ${e.d}">Delete</button></span></div><div class="lg">${P.map(q=>`<span title="${q.n}"><i>${ab[q.k]}${q.k==='sal'?' ('+(SU==='sg'?'SG':'ppt')+')':''}</i>${e.v[q.k]==null?'–':ev(q.k,e.v[q.k])}</span>`).join('')}</div><p class="mu" style="margin:6px 0 0">Salinity method: ${SAL_METHODS[e.sm]?.label||'Not recorded (older entry)'}</p></div>`).join('')}
 function persist(){try{localStorage.setItem('reef-log',JSON.stringify(LOG));return true}catch(e){storageNotice('Could not save your water log. Your browser may be out of storage or blocking site data. Download a backup if your existing log is important.');return false}}
 // Tank settings: volumes are stored in litres so they survive a unit change.
-function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP}));return true}catch(e){storageNotice('Could not save your tank settings. Changes may be lost when you close or reload this page.');return false}}
+function saveTank(){try{localStorage.setItem('reef-tank',JSON.stringify({D,sumpL:inL(parseFloat($('sump').value))||0,litL:inL(parseFloat($('lit').value))||null,su:SU,gp:GP,sm:SM}));return true}catch(e){storageNotice('Could not save your tank settings. Changes may be lost when you close or reload this page.');return false}}
 function loadTank(){try{const t=JSON.parse(localStorage.getItem('reef-tank')||'null');if(!t)return;
  if(Array.isArray(t.D)&&t.D.length===3&&t.D.every(v=>v>0))D=t.D;
  const sL=t.sumpL??(parseFloat(t.sump)||0);
@@ -383,10 +387,13 @@ function loadTank(){try{const t=JSON.parse(localStorage.getItem('reef-tank')||'n
  const lL=t.litL??parseFloat(t.lit);
  $('lit').value=lL>0?+outL(lL).toFixed(2):'';
  if(R[t.gp])GP=t.gp;
+ if(SAL_METHODS[t.sm])SM=t.sm;
+ $('salMethod').value=SM;setSalMethodNote();
  if(t.su==='sg'){SU='sg';$('su').value='sg';$('i_sal').step=.001}}catch(e){}}
 
 $('pre').onchange=()=>dimCh(true);
 ['L','W','H'].forEach(id=>$(id).oninput=()=>dimCh(false));
+$('salMethod').onchange=()=>{SM=SAL_METHODS[$('salMethod').value]?$('salMethod').value:'other';setSalMethodNote();saveTank();};
 $('su').onchange=()=>{const e=$('i_sal'),old=SU,v=parseFloat(e.value);SU=$('su').value;e.step=SU==='sg'?.001:.1;if(!isNaN(v)){const q=old==='sg'?s2p(v):v;e.value=SU==='sg'?(1+q*K).toFixed(3):q.toFixed(1)}ranges();update();renderLog()};
 $('un').onchange=()=>{
  const toUS=$('un').value==='us';
@@ -414,14 +421,14 @@ $('save').onclick=()=>{
   const old=LOG.find(e=>e.d===editingDate);
   if(!old){setEditMode(false);$('ln').textContent='That log entry could not be found. Refresh the log and try again.';return}
   if(dy!==editingDate&&LOG.some(e=>e.d===dy)){$('ln').textContent='An entry already exists for '+dy+'. Choose a different date to avoid overwriting it.';return}
-  const prior={d:old.d,v:{...old.v}},idx=LOG.indexOf(old);
-  LOG[idx]={d:dy,v};
+  const prior={d:old.d,v:{...old.v},sm:old.sm},idx=LOG.indexOf(old);
+  LOG[idx]={d:dy,v,sm:SM};
   if(!persist()){LOG[idx]=prior;renderLog();update();$('ln').textContent='Update failed. Your log was not changed.';return}
   setEditMode(false);renderLog();update();$('ln').textContent='Log entry for '+dy+' updated.';
  }else{
-  const old=LOG.find(e=>e.d===dy),prior=old?{...old.v}:null;
-  if(old)Object.assign(old.v,Object.fromEntries(Object.entries(v).filter(([,x])=>x!=null)));else LOG.push({d:dy,v});
-  if(!persist()){if(old)old.v=prior;else LOG=LOG.filter(e=>e.d!==dy);renderLog();update();$('ln').textContent='Save failed. Your log was not changed.';return}
+  const old=LOG.find(e=>e.d===dy),prior=old?{v:{...old.v},sm:old.sm}:null;
+  if(old){Object.assign(old.v,Object.fromEntries(Object.entries(v).filter(([,x])=>x!=null)));old.sm=SM}else LOG.push({d:dy,v,sm:SM});
+  if(!persist()){if(old){old.v=prior.v;old.sm=prior.sm}else LOG=LOG.filter(e=>e.d!==dy);renderLog();update();$('ln').textContent='Save failed. Your log was not changed.';return}
   renderLog();update();$('ln').textContent='Saved. Readings for '+dy+(old?' were updated; blank fields kept their earlier values.':' were saved.');
  }
 };
@@ -429,7 +436,7 @@ $('log').onclick=e=>{
  const edit=e.target.dataset.edit;
  if(edit){
   const entry=LOG.find(x=>x.d===edit);if(!entry)return;
-  $('dt').value=entry.d;P.forEach(p=>{$('i_'+p.k).value=entry.v[p.k]==null?'':ev(p.k,entry.v[p.k])});
+  $('dt').value=entry.d;P.forEach(p=>{$('i_'+p.k).value=entry.v[p.k]==null?'':ev(p.k,entry.v[p.k])});if(SAL_METHODS[entry.sm])SM=entry.sm;$('salMethod').value=SM;setSalMethodNote();
   editingDate=edit;setEditMode(true);$('ln').textContent='Editing '+edit+'. Clear a field to remove that parameter reading, then select Update log entry.';
   $('dt').scrollIntoView({behavior:'smooth',block:'center'});return;
  }
@@ -438,7 +445,7 @@ $('log').onclick=e=>{
   const prior=LOG;LOG=LOG.filter(x=>x.d!==d);if(!persist()){LOG=prior;renderLog();return}renderLog();update()
  }
 };
-function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=ev(p.k,v)});$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
+function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!e)return;P.forEach(p=>{const v=e.v[p.k];if(v!=null)$('i_'+p.k).value=ev(p.k,v)});if(SAL_METHODS[e.sm])SM=e.sm;$('salMethod').value=SM;setSalMethodNote();$('ln').textContent='Showing your last saved readings from '+e.d+'. Change them to enter new results.'}
 try{UNIT=localStorage.getItem('reef-units')==='us'?'us':'metric'}catch(e){UNIT='metric'}
 $('un').value=UNIT;
 loadTank();
@@ -456,8 +463,8 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  const dl=(name,text,type)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}};
  $('csv').onclick=()=>{if(!LOG.length){msg('Nothing to export yet. Save a reading to the log first.');return}
   const q=x=>/[",\r\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;
-  const H=['Date',...P.map(p=>p.n+(p.k==='sal'?' (ppt)':p.u?' ('+p.u+')':''))];
-  const rows=sorted().map(e=>[e.d,...P.map(p=>e.v[p.k]==null?'':String(e.v[p.k]))]);
+  const H=['Date','Salinity method',...P.map(p=>p.n+(p.k==='sal'?' (ppt)':p.u?' ('+p.u+')':''))];
+  const rows=sorted().map(e=>[e.d,SAL_METHODS[e.sm]?.label||'Not recorded',...P.map(p=>e.v[p.k]==null?'':String(e.v[p.k]))]);
   const t=[H,...rows].map(r=>r.map(q).join(',')).join('\r\n');
   msg(dl('reef-water-tracker-log-'+stamp()+'.csv','\ufeff'+t,'text/csv')?'CSV downloaded. Salinity is in ppt. If no file appeared, your browser may block downloads.':'The download could not start.')};
 })();;
