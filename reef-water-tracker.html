@@ -104,7 +104,7 @@ footer{color:var(--mu);font-size:13px;text-align:center;padding:24px 16px 32px}
 <div class="ph"><h3>Tank parameters</h3>
 <label class="mu" style="display:flex;gap:10px;align-items:center;margin:0 0 8px">Test date<input id="dt" type="date" style="width:auto"></label>
 <label style="display:grid;gap:4px;margin:0 0 8px;font-size:14px;font-weight:600">Salinity measurement method<select id="salMethod" aria-label="Salinity measurement method"><option value="hanna">Hanna HI98319 (digital, ATC)</option><option value="digital">Other digital conductivity meter</option><option value="refractATC">Refractometer with ATC</option><option value="refractNoATC">Refractometer without ATC</option><option value="hydrometer">Swing-arm or glass hydrometer</option><option value="other">Other / not sure</option></select></label>
-<p class="mu" id="salMethodNote" role="status" style="margin:0 0 10px">The Hanna HI98319 compensates for temperature internally. Enter its displayed ppt reading directly; Reef Tools Pro will not apply another correction.</p>
+<p class="mu" id="salMethodNote" role="status" style="margin:0 0 10px">Select the instrument you used. Reef Tools Pro will show its temperature-compensation guidance and will not apply a generic correction.</p>
 <p class="mu" id="ln" style="margin:0 0 8px"></p>
 <div class="w"><table><tr><th>Parameter</th><th>Your reading</th><th>Ideal</th><th>Tolerated</th><th>Status</th></tr><tbody id="rows"></tbody></table></div>
 <p><span id="gn"></span>Ideal is a practical operating target, not a biological boundary. Tolerated ranges are broad warning guides, not guarantees of safety for every species. Stability and gradual acclimation matter more than chasing a decimal value. For nitrate and phosphate, a single low or undetectable result is not automatically a problem; confirm the trend and consider coral condition, feeding and the wider system before changing nutrients.  Do not chase a fixed nitrate-to-phosphate ratio. <a href="https://www.reef2reef.com/ams/randy%E2%80%99s-thoughts-on-nutrient-target-ranges.1087/" target="_blank" rel="noopener">Randy Holmes-Farley’s 2025 nutrient discussion</a> illustrates how broad the workable range can be for a mature mixed reef; the narrower bands here are practical starting points, not a universal consensus. Avoid rapid temperature changes; the daily 1 °C figure is a conservative alert guide, not a universal safe-change threshold.</p>
@@ -234,7 +234,7 @@ const inC=x=>isUS()?(x-32)*5/9:x;
 const tnum=c=>String(+(isUS()?c*9/5+32:c).toFixed(1));
 const TD=()=>isUS()?'1.8 °F':'1 °C';
 const vs=L=>{if(isUS()){const g=L/GAL;return (g>=10?Math.round(g):g.toFixed(1))+' US gal'}return (L>=10?Math.round(L):L.toFixed(1))+' L'};
-let D=[122,61,61],LOG=[],SU='ppt',GP='sps',SM='hanna';
+let D=[122,61,61],LOG=[],SU='ppt',GP='sps',SM='other';
 const SAL_METHODS={hanna:{label:'Hanna HI98319 (digital, ATC)',note:'The Hanna HI98319 compensates for temperature internally. Enter its displayed ppt reading directly; Reef Tools Pro will not apply another correction.'},digital:{label:'Other digital conductivity meter',note:'Digital meters differ. Check whether your model has automatic temperature compensation (ATC) and follow its calibration instructions. Enter the displayed value; this app does not add a second correction.'},refractATC:{label:'Refractometer with ATC',note:'Use the reading according to the refractometer manufacturer’s instructions. ATC does not remove the need for correct seawater-standard calibration; this app will not apply another correction.'},refractNoATC:{label:'Refractometer without ATC',note:'Sample temperature can affect the reading. Use the manufacturer’s temperature-correction chart or method for that specific refractometer; this app does not apply a generic correction.'},hydrometer:{label:'Swing-arm or glass hydrometer',note:'Use the manufacturer’s temperature reference and correction chart for the specific hydrometer and sample temperature. Do not apply a generic correction in this app.'},other:{label:'Other / not sure',note:'Check the instrument instructions for its calibration and temperature-compensation method. Until confirmed, enter the instrument’s displayed result without an extra app correction.'}};
 function setSalMethodNote(){const m=SAL_METHODS[SM]||SAL_METHODS.other;$('salMethodNote').textContent=m.note;}
 try{LOG=JSON.parse(localStorage.getItem('reef-log')||'[]')}catch(e){LOG=[]}
@@ -449,6 +449,7 @@ function loadLast(){const e=[...LOG].sort((a,b)=>b.d.localeCompare(a.d))[0];if(!
 try{UNIT=localStorage.getItem('reef-units')==='us'?'us':'metric'}catch(e){UNIT='metric'}
 $('un').value=UNIT;
 loadTank();
+$('salMethod').value=SM;setSalMethodNote();
 const hh=location.hash.slice(1).toLowerCase();if(R[hh])GP=hh;
 labels();showDims();syncPre();ranges();renderLog();loadLast();update();
 P.forEach(p=>$('i_'+p.k).addEventListener('input',()=>{$('ln').textContent=''}));
