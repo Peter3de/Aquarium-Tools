@@ -35,6 +35,13 @@ summary h2{display:inline;font:inherit;margin:0}
 footer{color:var(--mu);font-size:13px;margin-top:24px}
 </style>
 <link rel="stylesheet" href="reef-theme.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Reef Tools">
+<script src="pwa-register.js" defer></script>
 </head><body>
 <!--reef-nav--><style>.rnav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--ln)}.rnav a{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:600 14px/1.3 Figtree,system-ui,sans-serif;text-decoration:none}.rnav a:hover{border-color:var(--ac)}.rnav a[aria-current=page]{background:var(--ac);border-color:var(--ac);color:#fff}.rnav a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}</style><nav class="rnav" aria-label="Reef Tools"><a href="index.html">Home</a><a href="reef-beginners-guide.html">Beginner's Guide</a><a href="reef-glossary.html">Glossary</a><a href="reef-water-tracker.html">Water Tracker</a><a href="reef-water-chemistry.html">Water Chemistry</a><a href="reef-coral-guide.html">Coral Guide</a><a href="reef-coral-planner.html">Coral Planner</a><a href="reef-fish-guide.html">Fish Guide</a><a href="reef-invert-guide.html">Invert Guide</a><a href="reef-pests.html">Aquarium Pests</a><a href="reef-specialist-animals.html">Specialist Animals</a><a href="reef-equipment-guide.html">Equipment & Nutrients</a><a href="how-to-use.html" aria-current="page">How to use</a></nav><!--/reef-nav-->
 
@@ -47,6 +54,17 @@ footer{color:var(--mu);font-size:13px;margin-top:24px}
 <p class="mu"><a href="reef-data-transfer.html">Use the central Backup &amp; Restore page</a> to save or restore all Reef Tools data in one file.</p>
 <p class="sub">Reef Tools brings together water testing and chemistry tools, coral planning, and animal-care guides. Start with the water tools, then use the Coral, Fish and Invert Guides for common reef livestock. The Specialist Marine Animals section covers animals with more demanding, species-specific requirements.</p>
 <details class="reef-callout note"><summary>Note: Search all — find guidance across Reef Tools</summary><div class="reef-callout-body"><p><b>Search all:</b> Use the floating <b>Search all</b> control on any page to search across Reef Tools — including livestock names, disease topics, water chemistry, equipment and care guidance. Select a result to open the relevant guide. You can also press <b>Ctrl+K</b> (or <b>⌘K</b> on Mac) to open search.</p></div></details>
+<details id="pwa-installation"><summary><h2>Install Reef Tools and use it offline</h2></summary><div class="b">
+<p><b>Reef Tools can be installed directly from this website</b> on supported phones, tablets and computers. No app store is required. Open the site in your browser and select <b>Install app</b> in the navigation bar. If your browser does not offer an automatic install prompt, the button explains the manual steps for your device.</p>
+<ul>
+<li><b>iPhone or iPad:</b> open Reef Tools in Safari, tap Share, then choose <b>Add to Home Screen</b>.</li>
+<li><b>Android:</b> use the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</li>
+<li><b>Windows or desktop:</b> use the install icon in the browser address bar, or the browser menu's <b>Install</b> option. In Edge, look under <b>Apps</b>.</li>
+</ul>
+<p>After installation, open Reef Tools from its home-screen or desktop icon. The service worker keeps the main pages and essential application files available for offline use after they have been cached. Some browser features or externally hosted resources may still require an internet connection.</p>
+<p><b>Your aquarium data stays in this browser on this device.</b> Installing or updating Reef Tools does not intentionally clear saved readings, livestock records or photos. Clearing browser/site data, changing browser profiles, or removing local browser storage can still remove locally saved information, so use <a href="reef-data-transfer.html">Move or back up my data</a> regularly.</p>
+<p>Offline use does not yet synchronise information between devices. Cross-device cloud synchronisation is a future feature; it will need safe upload queues and conflict handling so offline changes are not silently overwritten.</p>
+</div></details>
 <div class="nav"><a class="chip" href="reef-beginners-guide.html">Beginner's Guide</a><a class="chip" href="#start">Quick start</a><a class="chip" href="#tracker">Water Tracker</a><a class="chip" href="#chemistry">Water Chemistry</a><a class="chip" href="#guide">Coral Guide</a><a class="chip" href="#planner">Coral Planner</a><a class="chip" href="#fish">Fish Guide</a><a class="chip" href="#inverts">Invert Guide</a><a class="chip" href="#specialist">Specialist Animals</a><a class="chip" href="#equipment">Equipment & Nutrients</a><a class="chip" href="#data">Your data</a></div>
 
 <details id="start" open><summary><h2>Quick start</h2></summary><div class="b">
