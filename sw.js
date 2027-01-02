@@ -1,4 +1,4 @@
-const CACHE = 'reef-tools-v58';
+const CACHE = 'reef-tools-v59';
 
 // A release is activated only after every core page and asset is cached.
 // If any required file is unavailable, the new cache is discarded and the
