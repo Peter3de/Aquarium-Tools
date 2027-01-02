@@ -218,7 +218,7 @@ function card(f,i){var ph=(photos[f[0]]||[])[0];
  return '<div class="wrap"><label class="own" title="I own this fish"><input type="checkbox" data-o="'+i+'" aria-label="I own '+esc(f[0])+'"'+(own[f[0]]?' checked':'')+'></label><button class="card" data-i="'+i+'" type="button">'+(ph&&safePhoto(ph.d)?'<img class="cph" src="'+safePhoto(ph.d)+'" alt="'+esc(f[0])+'">':art(f,i))+'<span class="t"><b>'+esc(f[0])+'</b><i>'+esc(f[1])+'</i><span class="pill">'+f[5]+'</span> <span class="pill">'+f[4]+' L minimum</span></span></button></div>'}
 function chips(){var n=Object.keys(own).filter(function(k){return own[k]}).length;
  $('chips').innerHTML=['All','Owned'].concat(G.slice().sort(function(a,b){return a.localeCompare(b)})).map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===filt)+'">'+esc(c)+(c==='Owned'?' ('+n+')':'')+'</button>'}).join('')}
-function render(){var out=[];F.forEach(function(f,i){if(match(f,i))out.push(card(f,i))});
+function render(){var out=[];F.map(function(f,i){return {f:f,i:i}}).sort(function(a,b){return a.f[0].localeCompare(b.f[0])}).forEach(function(x){if(match(x.f,x.i))out.push(card(x.f,x.i))});
  $('grid').innerHTML=out.join('');$('empty').textContent=storageError||'No fish match your search.';$('empty').hidden=storageError?false:out.length>0;chips()}
 function row(k,v){return '<dt>'+k+'</dt><dd>'+esc(v)+'</dd>'}
 function open(i){cur=i;var f=F[i],ps=photos[f[0]]||[];
