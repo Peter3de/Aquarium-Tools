@@ -24,7 +24,7 @@ h1{font:800 26px/1.1 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 10px;le
 h1 span{color:var(--ac)}
 input[type=search]{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:inherit}
 input:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;min-width:0;max-width:100%;padding:10px 0 2px;scrollbar-width:none}
 .chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 main{max-width:900px;margin:0 auto;padding:16px}
