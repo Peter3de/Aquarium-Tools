@@ -99,7 +99,6 @@ header{position:static}
 <p class="mu" id="src"></p><p class="mu" id="parprov" role="status">Choose a light to see the source basis and confidence of its PAR estimate.</p>
 </header>
 <main>
-<details class="lt"><summary>My saved data</summary><div class="lb"><p class="mu"><a href="reef-data-transfer.html">Back up or restore all Reef Tools data</a> — use one file for this tool and the rest of your aquarium data.</p><p class="mu">Your layout and settings stay in this browser. The planner-only text backup below saves layout and settings, but not the tank photo. Use the full backup above to include the photo and all your other Reef Tools data.</p><textarea id="bt" rows="3" aria-label="Backup text" placeholder="Paste a backup here, then select Restore backup."></textarea><div class="row"><button class="btn" id="bc" type="button">Copy backup</button><button class="btn" id="br" type="button">Restore backup</button></div><p class="mu" id="bm" role="status"></p></div></details>
 <section class="rps" aria-label="Tank and lighting">
 <div class="rpg">
 <label>Tank length (cm; results also show inches)<input id="len" type="number" min="20" max="400" step="1"></label>
@@ -350,23 +349,6 @@ window.addEventListener('pointermove',function(e){if(!drag)return;var p=toSvg(e)
 function endDrag(){if(!drag)return;var wasL=drag.t==='l';drag=null;save();if(wasL){fields();render()}}
 window.addEventListener('pointerup',endDrag);
 window.addEventListener('pointercancel',endDrag);
-// ---------- backup and restore ----------
-function snapshot(){return{app:'reef-coral-planner',version:1,settings:{gd:S.gd,len:S.len,dep:S.dep,n:S.n,H:S.H,li:S.li,pct:S.pct,par:S.par,lx:S.gd?null:S.lx,ov:S.ov},corals:S.placed.map(function(c){return{name:C[c.j][0],x:+(+c.x).toFixed(1),d:+(+c.d).toFixed(1)}})}}
-function bmsg(t){$('bm').textContent=t}
-$('bc').onclick=function(){var t=JSON.stringify(snapshot()),x=$('bt');x.value=t;x.select();
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){bmsg('Backup copied. Paste it somewhere safe.')},function(){bmsg('Copy the text in the box and keep it somewhere safe.')});else bmsg('Copy the text in the box and keep it somewhere safe.')};
-$('br').onclick=function(){var o;try{o=JSON.parse($('bt').value)}catch(e){bmsg('That is not a Reef Coral Planner backup.');return}
- if(!o||typeof o!=='object'||!Array.isArray(o.corals)){bmsg('No planner layout was found in that backup.');return}
- var idx={};C.forEach(function(c,j){idx[c[0]]=j});var placed=[],skip=0;
- o.corals.forEach(function(c){var j=c&&typeof c.name==='string'?idx[c.name]:undefined,x=parseFloat(c&&c.x),d=parseFloat(c&&c.d);if(j===undefined||!isFinite(x)||!isFinite(d)){skip++;return}placed.push({j:j,x:x,d:d})});
- if(!placed.length&&o.corals.length){bmsg('None of the corals in that backup were recognised.');return}
- pushUndo();var st=o.settings;
- if(st&&st.gd===false){S.gd=false;['len','dep','n','H','li','pct','par'].forEach(function(k){var v=parseFloat(st[k]);if(isFinite(v))S[k]=v});
-  S.lx=Array.isArray(st.lx)&&st.lx.every(function(v){return isFinite(parseFloat(v))})?st.lx.map(parseFloat):null}
- else{S.gd=true;applyGuide()}
- if(st&&isFinite(parseFloat(st.ov)))S.ov=Math.min(100,Math.max(0,parseFloat(st.ov)));
- S.placed=placed;sel=-1;save();render();fillAdd();
- bmsg('Restored '+placed.length+(placed.length===1?' coral':' corals')+' and your settings.'+(skip?' Skipped '+skip+' that could not be read.':'')+' Select Undo above to bring back your previous layout.')};
 // photo (IndexedDB)
 function dbOpen(){return new Promise(function(resolve,reject){try{var q=indexedDB.open('reef-planner',1);q.onupgradeneeded=function(){if(!q.result.objectStoreNames.contains('b'))q.result.createObjectStore('b')};q.onsuccess=function(){db=q.result;try{dbAdapter=ReefStorageCore.createIndexedDbAdapter(db);resolve()}catch(e){reject(e)}};q.onerror=function(){reject(q.error||new Error('Could not open planner photo storage.'))};q.onblocked=function(){reject(new Error('Planner photo storage is blocked by another open tab.'))}}catch(e){reject(e)}})}
 function dbGet(){if(!dbAdapter)return Promise.reject(new Error('Planner photo storage is not available.'));return dbAdapter.get('b','bg')}
