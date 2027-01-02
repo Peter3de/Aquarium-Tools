@@ -84,3 +84,11 @@
   outline: 3px solid var(--ac);
   outline-offset: -3px;
 }
+
+/* Shared content width across Reef Tools pages; phone layouts remain fluid. */
+html body main {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
